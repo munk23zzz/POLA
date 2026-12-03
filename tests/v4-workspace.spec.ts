@@ -20,7 +20,7 @@ test("supervisor assignment changes queue and technical role cannot view reports
   await expect(page.getByText("Tidak ada aduan yang cocok")).toBeVisible();
   await page.getByLabel("Simulasi peran").selectOption("teknis");
   await expect(
-    page.getByRole("heading", { name: "Kelola akses. Jaga batasnya." }),
+    page.getByRole("heading", { name: "Pengguna", exact: true }),
   ).toBeVisible();
   await expect(page.locator("body")).not.toContainText("SYN-001: Dina");
 });

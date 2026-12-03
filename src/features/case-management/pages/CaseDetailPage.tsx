@@ -32,6 +32,7 @@ export function CaseDetail({
         <div>
           <p>Detail aduan · Data sintetis</p>
           <h1>{c.reference}</h1>
+          <span className={classes("staff-case-excerpt")}>{c.draft.story}</span>
           <span>Ditangani oleh {c.assignee ?? "Nadia"} · Petugas demo</span>
         </div>
         <span className={classes("staff-status-line")}>
@@ -49,9 +50,9 @@ export function CaseDetail({
       </header>
       <nav className={ui.caseTabs} aria-label="Alur pemeriksaan">
         <NavLink to={"/admin/aduan/" + c.reference} end>
-          Ringkasan & review
+          Review aduan
         </NavLink>
-        <NavLink to={"/admin/aduan/" + c.reference + "/bukti"}>Ruang bukti</NavLink>
+        <NavLink to={"/admin/aduan/" + c.reference + "/bukti"}>Verifikasi bukti</NavLink>
         <NavLink to={"/admin/aduan/" + c.reference + "/analisis"}>Analisis kasus</NavLink>
         {(c.reference === "POLA-DEMO-2026" && role === "supervisor") && (
           <NavLink to={"/admin/aduan/" + c.reference + "/temuan"}>Temuan SYN-001</NavLink>

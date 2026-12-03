@@ -81,7 +81,21 @@ export function Staff(props: Props) {
       <StaffSidebar reports={scoped} leave={props.leave} />
       <div className={classes("staff-main")}>
         <div className={classes("staff-topbar")}>
-          <span>Operasional / {reference ? "Detail aduan" : "Antrean aduan"}</span>
+          <span>
+            Operasional /{" "}
+            {reference
+              ? "Detail aduan"
+              : ({
+                  penugasan: "Penugasan",
+                  audit: "Jejak aktivitas",
+                  eskalasi: "Perlu perhatian",
+                  sop: "Pedoman & SOP",
+                  pengguna: "Pengguna",
+                  pengaturan: "Pengaturan",
+                  intelijen: "Intelijen agregat",
+                  temuan: "Review temuan",
+                }[extension ?? ""] ?? "Antrean aduan")}
+          </span>
           <span>
             <i /> Lingkungan demo
           </span>
@@ -126,15 +140,11 @@ export function Staff(props: Props) {
             <>
               <header className={classes("staff-title")}>
                 <div>
-                  <p>Ruang untuk mendengar. Langkah untuk membantu.</p>
                   <h1>Antrean aduan</h1>
                   <span>
                     Periksa informasi, tentukan langkah, dan jaga pelapor tetap mendapat
                     kabar.
                   </span>
-                </div>
-                <div className={classes("staff-date")}>
-                  <Clock size={17} /> Sesi simulasi aktif
                 </div>
               </header>
               <QueueSummary reports={scoped} filter={filter} setFilter={setFilter} />
@@ -145,7 +155,9 @@ export function Staff(props: Props) {
                     <p>Semua aduan di antrean ini adalah data sintetis.</p>
                   </div>
                   <span role="status" aria-live="polite" aria-atomic="true">
-                    {visible.length} aduan · {visible.filter((r) => r.status !== "Ditutup").length} aktif
+                    {visible.length} aduan ·{" "}
+                    {visible.filter((r) => r.status !== "Ditutup").length} aktif ·{" "}
+                    {visible.filter((r) => r.status === "Ditutup").length} ditutup
                   </span>
                 </div>
                 <QueueFilters

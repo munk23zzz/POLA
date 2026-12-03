@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { GitBranch, ShieldCheck, FileSearch, AlertCircle } from "lucide-react";
+import { GitBranch, ShieldCheck, FileSearch, AlertCircle, LockKeyhole } from "lucide-react";
 import { useDemoStore } from "@/app/providers/DemoStoreProvider";
 import { useSessionState } from "@/app/providers/SessionProvider";
 import { useWorkspace } from "@/app/providers/WorkspaceProvider";
@@ -42,7 +42,7 @@ export function FindingsPage() {
   return (
     <div className={s.page}>
       <PageHeading
-        title="Setiap temuan punya pijakan."
+        title="Review temuan"
         tag="Evidence-based findings · P2 demo"
         description="Bandingkan klaim dengan sumbernya, pahami batas dukungannya, lalu ambil keputusan. Tidak ada publikasi atau putusan otomatis."
       />
@@ -213,7 +213,7 @@ export function IntelligencePage() {
   return (
     <div className={s.page}>
       <PageHeading
-        title="Lihat pola. Pertanyakan kesimpulannya."
+        title="Intelijen agregat"
         tag="Systemic intelligence · P2 demo"
         description="Pembacaan agregat pada batch sintetis. Indikasi berulang membantu menyusun pertanyaan; tidak menetapkan penyebab atau menilai individu."
       />
@@ -257,19 +257,26 @@ export function IntelligencePage() {
                 Kelompok dengan kurang dari 5 aduan disembunyikan. Ambang ini hanya
                 konfigurasi demo, bukan jaminan privasi.
               </p>
-              {rows.map((r) => (
-                <div key={r.label}>
-                  <div className={s.row}>
-                    <span>{r.label}</span>
-                    <strong>{r.count ?? "Ditahan"}</strong>
-                  </div>
-                  {r.count !== null && (
-                    <div className={s.bar} aria-hidden="true">
-                      <span style={{ width: `${(r.count / selected.length) * 100}%` }} />
+              {rows
+                .filter((r) => r.count !== null)
+                .map((r) => (
+                  <div key={r.label}>
+                    <div className={s.row}>
+                      <span>{r.label}</span>
+                      <strong>{r.count}</strong>
                     </div>
-                  )}
-                </div>
-              ))}
+                    <div className={s.bar} aria-hidden="true">
+                      <span style={{ width: `${((r.count ?? 0) / selected.length) * 100}%` }} />
+                    </div>
+                  </div>
+                ))}
+              {rows.some((r) => r.count === null) && (
+                <p className={s.suppressed}>
+                  <LockKeyhole size={14} />
+                  {rows.filter((r) => r.count === null).length} kategori lain ditahan
+                  karena berisi &lt;5 aduan.
+                </p>
+              )}
               <details>
                 <summary>Lihat tabel data yang diizinkan</summary>
                 <table className={s.table}>
@@ -280,12 +287,20 @@ export function IntelligencePage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {rows.map((r) => (
-                      <tr key={r.label}>
-                        <td>{r.label}</td>
-                        <td>{r.count ?? "Ditahan"}</td>
+                    {rows
+                      .filter((r) => r.count !== null)
+                      .map((r) => (
+                        <tr key={r.label}>
+                          <td>{r.label}</td>
+                          <td>{r.count}</td>
+                        </tr>
+                      ))}
+                    {rows.some((r) => r.count === null) && (
+                      <tr>
+                        <td>Kategori ditahan (&lt;5 aduan)</td>
+                        <td>{rows.filter((r) => r.count === null).length}</td>
                       </tr>
-                    ))}
+                    )}
                   </tbody>
                 </table>
               </details>

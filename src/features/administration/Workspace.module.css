@@ -702,3 +702,60 @@
   transform: none;
   transition: none;
 }
+
+
+/* SOP ringkas: judul + satu baris ringkasan, bukan kartu kosong besar. */
+.sopText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.sopText strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sopText small {
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
+
+.envList {
+  margin: 4px 0 0;
+}
+
+.envList > div {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--hairline);
+  font-size: 14px;
+}
+
+.envList > div:first-child {
+  border-top: 0;
+}
+
+.envList span:first-child {
+  color: var(--ink-soft);
+}
+
+.suppressed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}

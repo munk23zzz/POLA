@@ -25,13 +25,12 @@ export function PageHeading({
   return (
     <header className={s.heading}>
       <div>
-        <span className={s.kicker}>
-          <ShieldCheck size={16} /> {tag}
-        </span>
         <h1>{title}</h1>
         <p className={s.intro}>{description}</p>
       </div>
-      <span className={s.badge}>Sesi sementara · Data sintetis</span>
+      <span className={s.badge} title={tag}>
+        Data sintetis
+      </span>
     </header>
   );
 }
@@ -61,7 +60,7 @@ export function AssignmentPage() {
   return (
     <div className={s.page}>
       <PageHeading
-        title="Orang yang tepat. Langkah yang jelas."
+        title="Penugasan"
         description="Atur penanggung jawab setiap aduan. Perubahan penugasan tercatat dan memengaruhi antrean petugas dalam sesi ini."
       />
       <div className={s.grid}>
@@ -174,7 +173,7 @@ export function AuditPage() {
   return (
     <div className={s.page}>
       <PageHeading
-        title="Jejak keputusan, bukan sekadar status."
+        title="Jejak aktivitas"
         description="Tinjau siapa melakukan apa dan alasan di baliknya. Catatan internal ini tidak tampil di portal pelapor."
       />
       <label>
@@ -234,7 +233,7 @@ export function EscalationPage() {
   return (
     <div className={s.page}>
       <PageHeading
-        title="Jangan biarkan langkah terhenti."
+        title="Perlu perhatian"
         description="Daftar kebutuhan operasional untuk ditinjau supervisor. Bukan klasifikasi risiko otomatis atau layanan darurat."
       />
       <div className={s.panel}>
@@ -284,7 +283,7 @@ export function SopPage() {
   return (
     <div className={s.page}>
       <PageHeading
-        title="Pedoman di setiap langkah."
+        title="Pedoman &amp; SOP"
         description="Katalog contoh prosedur untuk demonstrasi. Isi berikut belum menjadi SOP layanan resmi."
       />
       <label>
@@ -300,10 +299,13 @@ export function SopPage() {
         .map(([title, text]) => (
           <details className={s.panel} key={title}>
             <summary>
-              <BookOpen size={17} /> {title}{" "}
-              <span className={s.badge}>Draft v1 · 3 Des 2026</span>
+              <BookOpen size={17} />
+              <span className={s.sopText}>
+                <strong>{title}</strong>
+                <small>{text}</small>
+              </span>
+              <span className={s.badge}>Draft v1</span>
             </summary>
-            <p>{text}</p>
             <small>
               Sumber: rancangan demonstrasi berdasarkan alur proposal V4. Memerlukan
               validasi pengelola.
@@ -320,7 +322,7 @@ export function AccountsPage() {
   return (
     <div className={s.page}>
       <PageHeading
-        title="Kelola akses. Jaga batasnya."
+        title="Pengguna"
         description="Akun fiktif untuk demonstrasi administrasi. Pengaturan status ini tidak menonaktifkan akun atau sesi layanan nyata."
       />
       <section className={s.panel}>
@@ -363,7 +365,7 @@ export function SettingsPage() {
   return (
     <div className={s.page}>
       <PageHeading
-        title="Ruang kerja yang terarah."
+        title="Pengaturan"
         description="Konfigurasi sementara untuk demonstrasi. Perubahan disimpan hanya selama sesi dan reset saat halaman dimuat ulang."
       />
       <form
@@ -410,6 +412,27 @@ export function SettingsPage() {
           </p>
         )}
       </form>
+      <section className={s.panel}>
+        <h2>Lingkungan</h2>
+        <div className={s.envList}>
+          <div>
+            <span>Mode data</span>
+            <span>Sintetis (demo)</span>
+          </div>
+          <div>
+            <span>Backend</span>
+            <span>Tidak terhubung</span>
+          </div>
+          <div>
+            <span>Retensi</span>
+            <span>Belum ditetapkan</span>
+          </div>
+          <div>
+            <span>Versi</span>
+            <span>POLA Frontend V4</span>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
