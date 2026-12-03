@@ -97,7 +97,7 @@ test("antrean: cari, filter kosong, validasi, logout dan aksesibilitas", async (
     .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
     .analyze();
   expect(result.violations).toEqual([]);
-  await page.getByRole("button", { name: "Akhiri sesi petugas" }).click();
+  await page.getByRole("button", { name: "Akhiri sesi" }).click();
   await expect(
     page.getByRole("button", { name: "Masuk sebagai petugas demo" }),
   ).toBeVisible();

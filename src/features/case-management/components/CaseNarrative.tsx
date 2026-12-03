@@ -27,7 +27,7 @@ export function CaseNarrative({ c }: { c: Complaint }) {
         </div>
         <div>
           <small>Penanggung jawab</small>
-          <p>Nadia · Petugas demo</p>
+          <p>Nadia · Petugas</p>
         </div>
       </div>
       <div className={classes("staff-uncertainty")}>
@@ -44,7 +44,7 @@ export function CaseNarrative({ c }: { c: Complaint }) {
         {c.draft.messages.length ? (
           c.draft.messages.map((m, i) => (
             <div key={i}>
-              <strong>{m.role === "user" ? "Pelapor" : "Asisten AI demo"}</strong>
+              <strong>{m.role === "user" ? "Pelapor" : "Asisten AI"}</strong>
               <p>{m.text}</p>
             </div>
           ))

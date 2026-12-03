@@ -16,7 +16,6 @@ import s from "./Workspace.module.css";
 export function PageHeading({
   title,
   description,
-  tag = "Operasional demo",
 }: {
   title: string;
   description: string;
@@ -28,9 +27,6 @@ export function PageHeading({
         <h1>{title}</h1>
         <p className={s.intro}>{description}</p>
       </div>
-      <span className={s.badge} title={tag}>
-        Data sintetis
-      </span>
     </header>
   );
 }
@@ -40,7 +36,7 @@ export function Forbidden() {
       <div className={s.empty}>
         <LockKeyhole size={36} />
         <h1>Akses dibatasi untuk peran ini</h1>
-        <p>Gunakan pemilih peran demo untuk mencoba ruang kerja yang sesuai.</p>
+        <p>Peran Anda tidak memiliki akses ke halaman ini.</p>
         <Link className={s.action} to="/admin">
           Kembali ke ruang kerja
         </Link>
@@ -128,7 +124,7 @@ export function AssignmentPage() {
         </section>
         <aside className={s.panel}>
           <h2>
-            <Users size={20} /> Kapasitas tim demo
+            <Users size={20} /> Kapasitas tim
           </h2>
           {["Nadia", "Raka", "Belum ditugaskan"].map((n) => (
             <div className={s.row} key={n}>
@@ -137,7 +133,7 @@ export function AssignmentPage() {
                 <small>
                   {n === "Belum ditugaskan"
                     ? "Memerlukan penanggung jawab"
-                    : "Unit pendampingan demo"}
+                    : "Unit pendampingan"}
                 </small>
               </span>
               <strong>
@@ -165,7 +161,7 @@ export function AuditPage() {
       (c.audit ?? []).map((a) => ({ ...a, reference: c.reference })),
     ),
     ...(role === "supervisor"
-      ? audit.map((a) => ({ ...a, reference: "Workspace", actor: "Supervisor demo" }))
+      ? audit.map((a) => ({ ...a, reference: "Workspace", actor: "Supervisor" }))
       : []),
   ].filter((a) =>
     `${a.title} ${a.note} ${a.reference}`.toLowerCase().includes(query.toLowerCase()),
@@ -284,7 +280,7 @@ export function SopPage() {
     <div className={s.page}>
       <PageHeading
         title="Pedoman &amp; SOP"
-        description="Katalog contoh prosedur untuk demonstrasi. Isi berikut belum menjadi SOP layanan resmi."
+        description="Katalog prosedur layanan. Bagian bertanda draft masih menunggu validasi pengelola."
       />
       <label>
         Cari pedoman
@@ -307,7 +303,7 @@ export function SopPage() {
               <span className={s.badge}>Draft v1</span>
             </summary>
             <small>
-              Sumber: rancangan demonstrasi berdasarkan alur proposal V4. Memerlukan
+              Sumber: rancangan berdasarkan alur proposal V4. Memerlukan
               validasi pengelola.
             </small>
           </details>
@@ -323,7 +319,7 @@ export function AccountsPage() {
     <div className={s.page}>
       <PageHeading
         title="Pengguna"
-        description="Akun fiktif untuk demonstrasi administrasi. Pengaturan status ini tidak menonaktifkan akun atau sesi layanan nyata."
+        description="Akun pada lingkungan ini. Menonaktifkan akun di sini tidak mengakhiri sesi yang sedang aktif."
       />
       <section className={s.panel}>
         {accounts.map((a) => (
@@ -332,7 +328,7 @@ export function AccountsPage() {
             <div style={{ flex: 1 }}>
               <strong>{a.name}</strong>
               <small>
-                {a.role} · {a.active ? "Aktif" : "Nonaktif"} (simulasi)
+                {a.active ? a.role : `${a.role} · ditangguhkan`}
               </small>
             </div>
             <button
@@ -340,10 +336,10 @@ export function AccountsPage() {
                 setAccounts((xs) =>
                   xs.map((x) => (x.name === a.name ? { ...x, active: !x.active } : x)),
                 );
-                log("Status akun demo diubah", a.name);
+                log("Status akun diubah", a.name);
               }}
             >
-              {a.active ? "Simulasikan nonaktif" : "Aktifkan demo"}
+              {a.active ? "Nonaktifkan" : "Aktifkan"}
             </button>
           </div>
         ))}
@@ -366,7 +362,7 @@ export function SettingsPage() {
     <div className={s.page}>
       <PageHeading
         title="Pengaturan"
-        description="Konfigurasi sementara untuk demonstrasi. Perubahan disimpan hanya selama sesi dan reset saat halaman dimuat ulang."
+        description="Konfigurasi ruang kerja. Perubahan berlaku selama sesi ini dan belum tersimpan permanen."
       />
       <form
         className={s.panel}
@@ -374,13 +370,13 @@ export function SettingsPage() {
           e.preventDefault();
           w.setHours(hours);
           w.setP2(p2);
-          w.log("Konfigurasi demo disimpan", "Jam simulasi dan flag P2 diperbarui");
+          w.log("Konfigurasi disimpan", "Jam simulasi dan flag P2 diperbarui");
           setSaved(true);
         }}
       >
-        <h2>Unit pendampingan demo</h2>
+        <h2>Unit pendampingan</h2>
         <label>
-          Jam operasional simulasi
+          Jam operasional
           <input
             required
             value={hours}
@@ -399,13 +395,13 @@ export function SettingsPage() {
               setSaved(false);
             }}
           />
-          Aktifkan layar P2 sintetis (intelijen dan temuan)
+          Aktifkan modul intelijen dan temuan (P2)
         </label>
         <p className={s.note}>
           Tidak ada penyimpanan permanen atau koneksi AI. Retensi produksi dan kebijakan
           pengelola belum ditetapkan.
         </p>
-        <button className={s.primary}>Simpan konfigurasi demo</button>
+        <button className={s.primary}>Simpan konfigurasi</button>
         {saved && (
           <p role="status" className={s.success}>
             Konfigurasi tersimpan untuk sesi ini.
@@ -417,7 +413,7 @@ export function SettingsPage() {
         <div className={s.envList}>
           <div>
             <span>Mode data</span>
-            <span>Sintetis (demo)</span>
+            <span>Sintetis</span>
           </div>
           <div>
             <span>Backend</span>

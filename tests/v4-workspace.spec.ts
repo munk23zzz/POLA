@@ -14,11 +14,13 @@ test("supervisor assignment changes queue and technical role cannot view reports
   await page.getByLabel("Alasan penugasan").fill("Pemerataan kapasitas tim demo.");
   await page.getByRole("button", { name: "Simpan penugasan" }).click();
   await expect(page.getByRole("status")).toContainText("Penugasan tersimpan");
-  await page.getByLabel("Simulasi peran").selectOption("petugas");
+  await page.getByRole("button", { name: "Akhiri sesi" }).click();
+  await enter(page, "petugas");
   await page.getByRole("link", { name: /Antrean aduan/ }).click();
   await page.getByLabel("Cari aduan").fill("POLA-DEMO-2026-B");
   await expect(page.getByText("Tidak ada aduan yang cocok")).toBeVisible();
-  await page.getByLabel("Simulasi peran").selectOption("teknis");
+  await page.getByRole("button", { name: "Akhiri sesi" }).click();
+  await enter(page, "teknis");
   await expect(
     page.getByRole("heading", { name: "Pengguna", exact: true }),
   ).toBeVisible();

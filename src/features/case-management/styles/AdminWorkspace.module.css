@@ -1681,3 +1681,14 @@ body:has(.staff-shell) .footer {
   line-height: 1.55;
   color: var(--ink-soft);
 }
+
+
+/* Satu baris kejujuran di kaki sidebar, bukan pil demo di mana-mana. */
+.staff-build-note {
+  display: block;
+  margin-top: 10px;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--surface) 55%, transparent);
+  text-align: center;
+}

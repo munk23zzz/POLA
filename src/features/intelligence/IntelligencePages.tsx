@@ -24,7 +24,7 @@ export function FindingsPage() {
     return (
       <div className={s.page}>
         <h1>Modul P2 dinonaktifkan</h1>
-        <p>Admin teknis dapat mengaktifkan demonstrasi pada pengaturan.</p>
+        <p>Admin teknis dapat mengaktifkannya melalui Pengaturan.</p>
       </div>
     );
   const f = w.findings.find((f) => f.id === selected)!;
@@ -43,7 +43,6 @@ export function FindingsPage() {
     <div className={s.page}>
       <PageHeading
         title="Review temuan"
-        tag="Evidence-based findings · P2 demo"
         description="Bandingkan klaim dengan sumbernya, pahami batas dukungannya, lalu ambil keputusan. Tidak ada publikasi atau putusan otomatis."
       />
       <div className={s.grid}>
@@ -204,7 +203,7 @@ export function IntelligencePage() {
     return (
       <div className={s.page}>
         <h1>Modul P2 dinonaktifkan</h1>
-        <p>Aktifkan melalui konfigurasi demo.</p>
+        <p>Aktifkan melalui Pengaturan.</p>
       </div>
     );
   const authorized = visibleCases(role, reports);
@@ -214,8 +213,7 @@ export function IntelligencePage() {
     <div className={s.page}>
       <PageHeading
         title="Intelijen agregat"
-        tag="Systemic intelligence · P2 demo"
-        description="Pembacaan agregat pada batch sintetis. Indikasi berulang membantu menyusun pertanyaan; tidak menetapkan penyebab atau menilai individu."
+        description="Pembacaan agregat pada data lingkungan ini. Indikasi berulang membantu menyusun pertanyaan; tidak menetapkan penyebab atau menilai individu."
       />
       <label>
         Batch analisis
@@ -230,7 +228,7 @@ export function IntelligencePage() {
           <ShieldCheck size={34} />
           <h2>Rincian kelompok ditahan</h2>
           <p>
-            Batch berada di bawah ambang demo 5 aduan. Tidak ada grafik atau rincian
+            Batch berada di bawah ambang minimum 5 aduan. Tidak ada grafik atau rincian
             kelompok yang ditampilkan.
           </p>
         </div>
@@ -245,8 +243,7 @@ export function IntelligencePage() {
                   : "Mulai dari apa yang benar-benar tersedia"}
               </h2>
               <p>
-                Desember 2026 · {selected.length} aduan sintetis · Analisis deskriptif
-                demo
+                Desember 2026 · {selected.length} aduan · Analisis deskriptif
               </p>
             </div>
           </div>
@@ -255,7 +252,7 @@ export function IntelligencePage() {
               <h2>Distribusi status penanganan</h2>
               <p className={s.intro}>
                 Kelompok dengan kurang dari 5 aduan disembunyikan. Ambang ini hanya
-                konfigurasi demo, bukan jaminan privasi.
+                ambang minimum, bukan jaminan privasi.
               </p>
               {rows
                 .filter((r) => r.count !== null)

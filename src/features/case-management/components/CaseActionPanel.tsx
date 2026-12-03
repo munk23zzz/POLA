@@ -42,11 +42,11 @@ export function CaseActionPanel({
       const next = staffAction(c, a);
       if (next.audit?.[0])
         next.audit[0].actor =
-          role === "supervisor" ? "Supervisor demo" : "Nadia · Petugas demo";
+          role === "supervisor" ? "Supervisor" : "Nadia · Petugas";
       update(next);
       setSuccess(
         mode === "request"
-          ? "Permintaan terkirim ke pelacakan demo."
+          ? "Permintaan terkirim ke pelacakan."
           : mode === "review"
             ? "Review dicatat. Catatan internal hanya tampil di workspace petugas."
             : "Status dan pesan publik diperbarui.",
@@ -79,10 +79,10 @@ export function CaseActionPanel({
         {c.status === "Ditutup" ? (
           <div className={classes("staff-closed")}>
             <CheckCircle2 size={30} />
-            <h3>Aduan demo ditutup</h3>
+            <h3>Aduan ditutup</h3>
             <p>
               Alasan penutupan tersedia pada timeline. Pembukaan kembali memerlukan SOP
-              dan belum tersedia di demo.
+              dan belum tersedia di lingkungan ini.
             </p>
           </div>
         ) : (
@@ -218,10 +218,10 @@ export function CaseActionPanel({
         )}
       </aside>
       {confirm && (
-        <Modal title="Tutup aduan demo ini?" close={() => setConfirm(false)}>
+        <Modal title="Tutup aduan ini?" close={() => setConfirm(false)}>
           <p>
             Alasan berikut akan tampil kepada pelapor. Tindakan ini mengakhiri alur
-            penanganan demo.
+            penanganan.
           </p>
           <blockquote>{note}</blockquote>
           <div className={classes("actions")}>

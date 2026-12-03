@@ -35,7 +35,7 @@ function useWorkspaceState() {
   const [sourceVersion, setSourceVersion] = useState(1);
   const [followUps, setFollowUps] = useState<FollowUp[]>([]);
   const [p2, setP2] = useState(true);
-  const [hours, setHours] = useState("Senin–Jumat, 09.00–16.00 (simulasi)");
+  const [hours, setHours] = useState("Senin–Jumat, 09.00–16.00");
   const [accounts, setAccounts] = useState([
     { name: "Nadia", role: "Petugas", active: true },
     { name: "Raka", role: "Petugas", active: true },

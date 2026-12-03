@@ -25,13 +25,11 @@ await page.evaluate(() => sessionStorage.setItem("pola-staff", "1"));
 await page.goto(BASE + "/admin", { waitUntil: "networkidle" });
 
 async function setRole(role) {
-  await page.evaluate((r) => {
-    const sel = document.querySelector("select");
-    if (sel) {
-      sel.value = r;
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
-    }
-  }, role);
+  // Peran kini dipilih di gerbang masuk, bukan lewat pemilih di sidebar.
+  const leave = page.getByRole("button", { name: "Akhiri sesi" });
+  if (await leave.count()) await leave.click();
+  await page.getByLabel("Pilih peran demo").selectOption(role);
+  await page.getByRole("button", { name: /Masuk sebagai/ }).click();
   await page.waitForTimeout(250);
 }
 

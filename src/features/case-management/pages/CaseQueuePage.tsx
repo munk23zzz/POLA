@@ -82,7 +82,7 @@ export function Staff(props: Props) {
       <div className={classes("staff-main")}>
         <div className={classes("staff-topbar")}>
           <span>
-            Operasional /{" "}
+            Ruang petugas /{" "}
             {reference
               ? "Detail aduan"
               : ({
@@ -95,9 +95,6 @@ export function Staff(props: Props) {
                   intelijen: "Intelijen agregat",
                   temuan: "Review temuan",
                 }[extension ?? ""] ?? "Antrean aduan")}
-          </span>
-          <span>
-            <i /> Lingkungan demo
           </span>
         </div>
         {panels[extension] ??
@@ -132,7 +129,7 @@ export function Staff(props: Props) {
             ) : (
               <div className={classes("staff-empty")}>
                 <h1>Aduan tidak tersedia</h1>
-                <p>Data demo baru hilang saat halaman dimuat ulang.</p>
+                <p>Data sementara hilang saat halaman dimuat ulang.</p>
                 <button onClick={() => nav("/admin")}>Kembali ke antrean</button>
               </div>
             )
@@ -152,7 +149,7 @@ export function Staff(props: Props) {
                 <div className={classes("staff-queue-heading")}>
                   <div>
                     <h2>Setiap cerita, ditinjau satu per satu.</h2>
-                    <p>Semua aduan di antrean ini adalah data sintetis.</p>
+                    <p>Tinjau kelengkapan sebelum mengambil keputusan.</p>
                   </div>
                   <span role="status" aria-live="polite" aria-atomic="true">
                     {visible.length} aduan ·{" "}

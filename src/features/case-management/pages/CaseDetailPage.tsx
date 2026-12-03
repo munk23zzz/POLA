@@ -30,10 +30,10 @@ export function CaseDetail({
       </NavLink>
       <header className={classes("staff-case-heading")}>
         <div>
-          <p>Detail aduan · Data sintetis</p>
+          <p>Detail aduan</p>
           <h1>{c.reference}</h1>
           <span className={classes("staff-case-excerpt")}>{c.draft.story}</span>
-          <span>Ditangani oleh {c.assignee ?? "Nadia"} · Petugas demo</span>
+          <span>Ditangani oleh {c.assignee ?? "Nadia"} · Petugas</span>
         </div>
         <span className={classes("staff-status-line")}>
           {c.status === "Perlu dilengkapi" ? (
@@ -68,7 +68,7 @@ export function CaseDetail({
             <p>
               <strong>Periksa konteks sebelum mengambil langkah.</strong> Informasi yang
               belum diketahui bukan penilaian atas kebenaran laporan. Tidak ada
-              klasifikasi risiko otomatis pada demo ini.
+              klasifikasi risiko otomatis di lingkungan ini.
             </p>
           </div>
           <div className={classes("staff-tabs")} role="group" aria-label="Bagian detail aduan">

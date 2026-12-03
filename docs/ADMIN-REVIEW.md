@@ -61,3 +61,17 @@ Tanggal: 4 Desember 2026 · Lingkup: 10 rute admin pada 3 peran demo (petugas, s
 - Ringkasan satu baris pada baris tabel (sudah ada), plus penanda bukti terverifikasi.
 - Filter dan ekspor read-only pada Jejak aktivitas.
 - Konfirmasi/diff sebelum menyimpan perubahan status pada detail.
+
+## Pembersihan chrome demo (permintaan lanjutan)
+
+Dihapus dari workspace admin:
+
+- Pil "Data demo" di header admin dan chip "Lingkungan demo" di topbar (duplikat).
+- Badge "Data sintetis" pada setiap kop halaman.
+- **Pemilih peran di sidebar** — peran kini ditentukan saat masuk lewat gerbang `/admin/masuk`; sidebar menampilkan pengguna aktif (Nadia/Rina/Bima) tanpa kontrol ganti peran.
+- Label "demo/simulasi" pada tombol dan salinan: "Simulasikan nonaktif" → "Nonaktifkan", "Simpan konfigurasi demo" → "Simpan konfigurasi", "Jam operasional simulasi" → "Jam operasional", "Unit pendampingan demo" → "Unit pendampingan", "Asisten AI demo" → "Asisten AI", "Aduan demo ditutup" → "Aduan ditutup", tag "P2 demo" dihapus.
+- Nada halaman (kicker "Operasional demo", "Sesi sementara · Data sintetis", slogan) tetap dihapus dari pass sebelumnya.
+
+Satu baris kejujuran tersisa di kaki sidebar: "Data sintetis · bukan layanan produksi" — agar demo tidak diklaim sebagai sistem produksi.
+
+Catatan: referensi aduan seperti `POLA-DEMO-2026` tetap memakai kata DEMO karena itu nilai data, bukan label antarmuka.

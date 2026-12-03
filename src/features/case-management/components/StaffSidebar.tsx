@@ -7,6 +7,11 @@ import { classes } from "@/shared/styles/classes";
 import { ClipboardList, LockKeyhole, ShieldCheck } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
+const staffName: Record<DemoRole, { name: string; initials: string }> = {
+  petugas: { name: "Nadia Anindita", initials: "NA" },
+  supervisor: { name: "Rina Kusuma", initials: "RK" },
+  teknis: { name: "Bima Santoso", initials: "BS" },
+};
 export function StaffSidebar({
   reports,
   leave,
@@ -30,19 +35,9 @@ export function StaffSidebar({
       <div className={classes("staff-workspace-name")}>
         <ShieldCheck size={20} />
         <span>
-          Ruang petugas<small>Unit pendampingan demo</small>
+          Ruang petugas<small>Unit pendampingan</small>
         </span>
       </div>
-      <label className={styles.roleSelect}>
-        Simulasi peran
-        <select value={role} onChange={(e) => setRole(e.target.value as DemoRole)}>
-          {Object.entries(roleNames).map(([id, name]) => (
-            <option value={id} key={id}>
-              {name}
-            </option>
-          ))}
-        </select>
-      </label>
       <button
         className={classes("staff-navigation-toggle")}
         aria-expanded={open}
@@ -96,16 +91,16 @@ export function StaffSidebar({
           <br />
           Keputusan tetap pada manusia.
         </p>
-        <small>Akses berdasarkan peran demo. Jangan masukkan data nyata.</small>
       </div>
       <div className={classes("staff-person")}>
-        <span>NA</span>
+        <span>{staffName[role].initials}</span>
         <div>
-          <strong>{role === "petugas" ? "Nadia Anindita" : roleNames[role]}</strong>
-          <small>{roleNames[role]} demo</small>
+          <strong>{staffName[role].name}</strong>
+          <small>{roleNames[role]}</small>
         </div>
       </div>
-      <button onClick={leave}>Akhiri sesi petugas</button>
+      <button onClick={leave}>Akhiri sesi</button>
+      <small className={classes("staff-build-note")}>Data sintetis · bukan layanan produksi</small>
     </aside>
   );
 }

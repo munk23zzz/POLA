@@ -21,7 +21,7 @@ export function EvidencePanel({ c }: { c: Complaint }) {
             belum diverifikasi. Kutipan ini tidak membuktikan kapan kunjungan terjadi.
           </p>
           <details>
-            <summary>Metadata sumber demo</summary>
+            <summary>Metadata sumber</summary>
             <dl>
               <dt>Jenis</dt>
               <dd>Transkripsi sintetis</dd>
@@ -37,7 +37,7 @@ export function EvidencePanel({ c }: { c: Complaint }) {
         <div className={classes("staff-evidence")}>
           {c.draft.photos.map((p, i) => (
             <figure key={p.id}>
-              <img src={p.url} alt={"Lampiran demo " + p.name} />
+              <img src={p.url} alt={"Lampiran " + p.name} />
               <figcaption>
                 <strong>E-{String(i + 1).padStart(3, "0")} · v1</strong>
                 <span>{p.name}</span>

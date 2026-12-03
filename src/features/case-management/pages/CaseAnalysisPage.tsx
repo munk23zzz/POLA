@@ -11,7 +11,7 @@ export function CaseAnalysis({ c }: { c: Complaint }) {
     <div className={s.page}>
       <PageHeading
         title="Pahami konteks sebelum menyimpulkan."
-        description={`${c.reference} · Ekstraksi sederhana dari data demo, selalu membutuhkan pemeriksaan manusia.`}
+        description={`${c.reference} · Ekstraksi sederhana dari data lingkungan ini, selalu membutuhkan pemeriksaan manusia.`}
       />
       <div className={s.grid}>
         <section className={s.panel}>
@@ -26,12 +26,12 @@ export function CaseAnalysis({ c }: { c: Complaint }) {
               onClick={() =>
                 setJob(
                   fail
-                    ? "Gagal: penyedia demo tidak tersedia. Narasi tetap utuh."
+                    ? "Gagal: penyedia tidak tersedia. Narasi tetap utuh."
                     : "Perlu review manusia",
                 )
               }
             >
-              {job.startsWith("Gagal") ? "Coba lagi" : "Susun analisis demo"}
+              {job.startsWith("Gagal") ? "Coba lagi" : "Susun analisis"}
             </button>
           </div>
           <label style={{ display: "flex", alignItems: "center" }}>
