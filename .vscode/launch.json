@@ -1,0 +1,7 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "POLA: User (jalankan Preview dahulu)", "type": "chrome", "request": "launch", "url": "http://localhost:5187/user", "webRoot": "${workspaceFolder}" },
+    { "name": "POLA: Admin (jalankan Preview dahulu)", "type": "chrome", "request": "launch", "url": "http://localhost:5187/admin", "webRoot": "${workspaceFolder}" }
+  ]
+}

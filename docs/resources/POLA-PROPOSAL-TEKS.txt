@@ -1,0 +1,2324 @@
+                                                    POLA
+                   PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+                           PROPOSAL INOVASI TEKNOLOGI BERBASIS AGENTIC AI
+
+     Platform Pengaduan, Manajemen Kasus, dan Intelijen Temuan Berbasis Bukti
+
+
+
+                                    Dari pengaduan menjadi temuan berbasis bukti
+
+
+
+
+         Dokumen Master — Konsolidasi Seluruh Revisi dan Konsep Baru
+  Mencakup penelitian kasus Indonesia dan internasional, UX empatik, tujuh agen,
+   data dan privasi, arsitektur teknis, pendanaan, kemitraan, serta roadmap per
+                                        kuartal.
+
+
+
+
+                     ARKAVIDIA 11.0 • Human-Centered Engineering in the AI Era
+                            AI for Community Impact • AI for Inclusive Access
+
+
+                                      Versi konsolidasi — 2 Desember 2026
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                  1
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ PANDUAN DOKUMEN DAN STATUS INFORMASI
+ Dokumen ini disusun ulang dari Draft Proposal POLA (14 halaman), Master Proposal Brief POLA (21 halaman),
+ arahan revisi tanggal 1–2 Desember 2026, keputusan teknis dan UX terbaru, serta dua diagram arsitektur yang
+ diunggah. Materi lama yang bertentangan dengan keputusan terbaru diperbarui mengikuti keputusan terbaru
+ pengguna.
+
+ Penanda status: DISEPAKATI = keputusan eksplisit; RANCANGAN = desain yang diusulkan untuk dibangun;
+ TARGET UJI = angka usulan yang belum menjadi capaian; PERLU VALIDASI = membutuhkan bukti, izin, atau
+ konfirmasi mitra.
+
+ Prinsip penyusunan: tidak mengarang capaian, komitmen organisasi, data kasus, atau hasil
+ evaluasi. Dugaan tetap ditulis sebagai dugaan; statistik diberi cakupan dan sumber; data sintetis
+ tidak diperlakukan sebagai bukti kejadian nyata.
+
+ DAFTAR ISI
+   1. Ringkasan Eksekutif dan Identitas POLA
+   2. Latar Belakang dan Bukti Empiris
+   3. Penelitian Kasus Nyata Indonesia dan Internasional
+   4. Analisis Masalah, Rumusan Masalah, dan Research Gap
+   5. Deskripsi Solusi, Modul, dan Alur Pengaduan
+   6. UX Research, Persona, Empathy Personalization, dan User Journey
+   7. Implementasi Agentic AI: Tujuh Agen dan Orkestrasi
+   8. Emotional Indicators dan Evaluasi Chatbot
+   9. Rencana Data: Real Case Knowledge Base dan Synthetic Dataset
+   10. Flow Data, Arsitektur Sistem, dan Integrasi
+   11. Keamanan Data, Privasi, dan Tata Kelola
+   12. Implementasi Teknis, Kelayakan, dan Roadmap MVP 6 Bulan
+   13. KPI, Evaluasi AI, Dampak, dan Gerbang Rilis
+   14. Model Bisnis: Hybrid Social Enterprise Funding Model
+   15. Organisasi Mitra dan Implementasi Partnership
+   16. Roadmap Strategis 2027–2029 per Kuartal
+   17. Lean Canvas POLA
+   18. Risiko, Batasan, dan Keputusan yang Masih Terbuka
+   Lampiran A. Contoh Workflow, Case Trace, dan Matriks Akses
+   Lampiran B. Diagram Arsitektur yang Diunggah
+   Lampiran C. Wireframe Proposal Asli
+   Lampiran D. Daftar Referensi dan Tautan Sumber
+
+
+ PENTING: Semua angka target dalam dokumen ini adalah target usulan sebelum pengujian. Tidak ada
+ klaim bahwa POLA telah diimplementasikan, diuji pada korban nyata, atau telah memperoleh kerja
+ sama organisasi.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                              2
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ 1. RINGKASAN EKSEKUTIF DAN IDENTITAS POLA
+
+ 1.1 Identitas Produk
+ Nama: POLA — Public Oversight & Complaint Intelligence Platform.
+ Jenis: platform mandiri untuk penerimaan/pengelolaan pengaduan, manajemen kasus, analisis individual, intelijen
+ lintas kasus, dan penyusunan temuan berbasis bukti.
+ Teknologi inti: Agentic AI dengan tujuh tanggung jawab agen, backend deterministik, dan otomasi workflow.
+ Subtema: AI for Community Impact dan AI for Inclusive Access.
+
+ 1.2 Ringkasan Eksekutif
+ Bagi seseorang yang mengalami kekerasan, bullying, pelecehan seksual, pelecehan verbal, atau bentuk
+ kekerasan lainnya, menyampaikan pengaduan dapat menjadi proses yang sulit. Pelapor mungkin belum siap
+ menceritakan seluruh kejadian, tidak mengingat kronologi secara berurutan, khawatir terhadap keamanan
+ identitas, atau tidak mengetahui perkembangan laporan. Di sisi lain, petugas perlu mengelola laporan, bukti,
+ penugasan, risiko, tindak lanjut, dan dokumentasi secara konsisten.
+
+ POLA dirancang sebagai platform mandiri yang membantu pelapor menyampaikan cerita secara aman, bertahap,
+ dan empatik. Sistem membantu petugas mengubah narasi bebas menjadi kronologi terstruktur, daftar informasi
+ yang belum diketahui, hubungan antara klaim dan bukti, serta pola lintas kasus yang dapat diperiksa. POLA tidak
+ menggantikan petugas, pendamping, psikolog, aparat penegak hukum, atau lembaga layanan. Keputusan
+ perlindungan, penanganan, penetapan status, dan tindak lanjut tetap berada pada manusia yang berwenang.
+
+ Cakupan penelitian dan pengembangan mencakup kekerasan fisik, psikologis, seksual, bullying, cyberbullying,
+ verbal harassment, sexual harassment, kekerasan berbasis gender online, serta kategori relevan lainnya. Fokus
+ awal tetap memperhatikan perempuan dan anak, dengan perluasan konteks kasus sesuai mandat dan kapasitas
+ mitra. Penelitian kasus dibatasi pada lima tahun terakhir, Desember 2021–Desember 2026, dan mengutamakan
+ kasus besar yang memiliki sumber kredibel.
+
+ Rancangan produk menggabungkan conversational assistant yang empatik dan adaptif, Complaint Management,
+ Case Management, Evidence Management, Follow-up Management, Status Tracking, Case Analysis, Root Cause
+ Analysis, Findings, Verification, dan audit trail. Tujuh agen dipertahankan; tidak ada Intake Agent karena intake
+ dan registrasi merupakan fungsi platform/backend. Orchestrator mengatur agen; n8n mengelola workflow
+ deterministik seperti notifikasi, follow-up, eskalasi, scheduled jobs, monitoring, dan error recovery.
+
+ Privasi menjadi prinsip arsitektur. Backend & Privacy Gateway memisahkan identitas dari data kasus. Nama,
+ tempat/tanggal lahir, NIK, alamat, dan kontak tidak dikirim ke LLM. AI menerima konteks kasus yang sudah
+ dipseudonimkan dan diminimalkan sesuai kebutuhan tugas. Pelapor meninjau dan mengonfirmasi pengaduan
+ sebelum registrasi dan penyimpanan permanen sesuai alur persetujuan dan dasar pemrosesan yang sah.
+
+ MVP direncanakan selama enam bulan dengan data sintetis berlabel. Real Case Knowledge Base disusun secara
+ terpisah dari dataset pengembangan untuk menjadi referensi kasus nyata, pola isu, dan dasar perancangan
+ skenario sintetis. Evaluasi mencakup chatbot, emotional indicators, tujuh agen, keselamatan, ketepatan bukti,
+ keamanan, UX, dan efisiensi kerja petugas.
+
+ Keberlanjutan menggunakan Hybrid Social Enterprise Funding Model tanpa hibah: (1) Sponsorship & CSR, (2)
+ Donation & Crowdfunding, dan (3) Annual License & Implementation. Pelapor tidak dikenakan biaya; data korban
+ tidak dijual atau dimonetisasi. NGO, yayasan, organisasi internasional, institusi pendidikan, perusahaan, dan
+ lembaga layanan dapat berperan sebagai mitra, pengguna institusional, atau pembiaya sesuai mandat dan
+ perjanjian.
+
+ 1.3 Tujuan POLA
+  • Menyediakan pelaporan digital yang lebih mudah dipahami, aman, bertahap, dan berorientasi pada kendali
+    pelapor.
+  • Membantu petugas mengelola pengaduan, kasus, penugasan, bukti, status, dan tindak lanjut.
+  • Mengidentifikasi informasi yang belum lengkap tanpa menyamakan ketidaklengkapan dengan ketidakbenaran
+    laporan.
+  • Mendukung analisis kasus individual dan identifikasi pola lintas kasus yang berizin.
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                    3
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+  • Menghasilkan temuan yang dapat ditelusuri ke bukti, memiliki batasan analisis, dan melalui verifikasi.
+  • Mengurangi pekerjaan administratif dan pengulangan informasi tanpa mengorbankan keselamatan, privasi, dan
+    kualitas layanan.
+
+ 1.4 Batasan Positioning
+ POLA adalah sistem pendukung pengelolaan dan analisis pengaduan. POLA tidak menentukan
+ seseorang bersalah, tidak menetapkan kebenaran hukum laporan, tidak menjamin hasil penanganan,
+ tidak melakukan diagnosis psikologis, tidak menggantikan layanan darurat, dan tidak menutup kasus
+ secara otomatis. POLA bukan layanan darurat; kanal bantuan dan jam layanan mitra harus
+ ditampilkan secara akurat.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                               4
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ 2. LATAR BELAKANG DAN BUKTI EMPIRIS
+
+ 2.1 Konteks masalah
+ Data nasional menunjukkan bahwa persoalan kekerasan terhadap perempuan dan anak memiliki skala besar,
+ sementara laporan kasus dan statistik dari lembaga berbeda tidak selalu mengukur hal yang sama. Karena itu,
+ angka pengaduan langsung, kompilasi kasus, hasil survei prevalensi, dan data pemantauan organisasi
+ masyarakat sipil harus dipisahkan. POLA menggunakan data tersebut untuk menjelaskan konteks kebutuhan,
+ bukan untuk menyimpulkan bahwa satu teknologi tertentu akan menyelesaikan seluruh persoalan.
+
+  Sumber / periode          Temuan yang dilaporkan                            Makna dan batasan
+
+  Komnas Perempuan,         376.529 kasus kekerasan berbasis gender           Angka kompilasi CATAHU; bukan prevalensi dan
+  CATAHU 2025               terhadap perempuan sepanjang 2025, naik           bukan jumlah pengaduan langsung.
+                            14,07% dari tahun sebelumnya.
+
+  Komnas Perempuan,         3.682 pengaduan terverifikasi sebagai KBGtP       Jangan menjumlahkan angka pengaduan langsung
+  pengaduan langsung        pada data pengaduan langsung; siaran pers         dengan kompilasi nasional.
+  2025                      CATAHU membedakan angka pengaduan
+                            langsung dan kompilasi nasional.
+
+  Komnas Perempuan,         1.833 pengaduan; 1.279 dapat ditindaklanjuti;     Tidak boleh disebut seluruhnya backlog. Contoh
+  data 30 Juni 2026         554 belum dapat diproses karena beragam           kendala: kronologi belum lengkap, korban tidak
+                            kendala.                                          melanjutkan/mencabut laporan, atau tidak dapat
+                                                                              dihubungi.
+
+  Kementerian PPPA,         11,3% penyintas kekerasan fisik dan/atau          Cakupan khusus pada kekerasan fisik/seksual oleh
+  SPHPN 2024                seksual oleh pasangan selama hidup pernah         pasangan; bukan seluruh jenis kekerasan.
+                            mencari bantuan/melapor ke lembaga formal.
+
+  JPPI, pemantauan          641 kasus kekerasan di satuan pendidikan;         Data pemantauan kasus, bukan survei prevalensi
+  satuan pendidikan         kategori seksual 57,65%, perundungan 22,31%,      semua siswa.
+  2025                      fisik 18,89%, lainnya 1,15%.
+
+  WHO/HBSC 2021/22,         Sekitar 11% remaja mengalami bullying di          Populasi dan wilayah survei berbeda dari Indonesia;
+  44 negara/wilayah         sekolah dan 16% mengalami cyberbullying pada      tidak boleh digeneralisasi langsung.
+                            ringkasan WHO/Europe 2024.
+
+  KPAI, 2023                329 aduan terkait klaster pendidikan; KPAI juga   Data aduan KPAI, bukan seluruh kejadian yang
+                            mencatat kasus bullying dan kekerasan             terjadi.
+                            fisik/psikis pada anak.
+
+
+ 2.2 Hambatan layanan dan proses
+ Draft proposal sebelumnya merujuk keterbatasan SDM, akses TIK, fasilitas, anggaran, dan bukti sebagai
+ hambatan penanganan kasus. Evaluasi formatif layanan perlindungan terpadu juga menyoroti kebutuhan
+ penguatan koordinasi, asesmen, identifikasi risiko, dan kapasitas layanan. Temuan ini mendukung kebutuhan
+ workflow terstruktur dan dokumentasi yang dapat ditinjau. Namun, POLA tidak boleh menyatakan bahwa AI
+ otomatis mengatasi keterbatasan sumber daya atau menjamin proses hukum menjadi lebih cepat.
+
+ 2.3 Implikasi terhadap rancangan POLA
+  • Pelaporan harus dapat dilakukan secara bertahap dan tidak memaksa korban mengulang cerita.
+  • Safety screening harus dipisahkan dari kelengkapan administrasi; risiko tidak menunggu formulir lengkap.
+  • Informasi yang belum diketahui harus dipertahankan sebagai belum diketahui, bukan diisi oleh model.
+  • Status yang terlihat oleh pelapor harus berasal dari tindakan/status operasional yang benar.
+  • Analisis lintas kasus hanya dilakukan pada data yang sah, cukup teragregasi, dan tidak membuka identitas.
+  • Manfaat AI harus diukur dengan baseline manual/aturan dan mencakup waktu review manusia.
+
+ 2.4 Catatan atas statistik
+ Semua statistik di atas memiliki definisi, periode, cakupan, dan metodologi berbeda. Proposal
+ final harus menyebutkan populasi, periode, sumber, tanggal publikasi, dan keterbatasan setiap
+ angka. Angka tidak dijumlahkan menjadi total gabungan. Bila ada perbedaan antar rilis atau
+ revisi data, gunakan dokumen sumber terbaru dan jelaskan perbedaan tersebut.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                   5
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ 3. PENELITIAN KASUS NYATA INDONESIA DAN
+ INTERNASIONAL
+ Periode penelitian yang diminta: Desember 2021–Desember 2026. Semua kategori relevan; utamakan kasus besar dan terdokumentasi.
+
+
+ 3.1 Tujuan dan metode penelitian kasus
+ Penelitian kasus digunakan untuk memahami pola kejadian, hambatan pelaporan, respons institusi, kebutuhan
+ bukti, tindak lanjut, dan pelajaran desain bagi POLA. Penelitian ini bukan penilaian terhadap korban atau
+ penetapan kesalahan di luar putusan/temuan resmi. Satu kasus dapat masuk lebih dari satu kategori; kategori
+ silang dicatat agar data tidak dipaksa menjadi satu label tunggal.
+
+  Elemen pencatatan          Aturan pengisian
+
+  Identitas kasus            Nama publik atau kode; jangan menyimpan nama korban anak atau informasi identitas yang tidak
+                             diperlukan.
+
+  Negara dan periode         Negara kejadian, tahun kejadian, dan tahun publikasi dipisahkan.
+
+  Kategori                   Kekerasan fisik, psikologis, seksual, bullying, cyberbullying, verbal harassment, sexual harassment,
+                             KBGO, diskriminasi, dan kategori lainnya.
+
+  Ringkasan faktual          Kronologi singkat yang didukung sumber; bedakan laporan awal dan temuan akhir.
+
+  Hambatan pelaporan         Hanya dicatat jika sumber secara eksplisit menyebut hambatan, tekanan, stigma, akses, atau
+                             retaliasi.
+
+  Respons institusi          Tindakan sekolah, kampus, organisasi, polisi, pengadilan, regulator, atau lembaga pendamping.
+
+  Outcome/status             Dilaporkan, diselidiki, dituntut, diputus, sanksi administratif, atau belum diketahui.
+
+  Sumber dan validasi        Sumber primer diutamakan; media kredibel digunakan untuk konteks; simpan URL, tanggal akses,
+                             dan status verifikasi.
+
+
+ 3.2 Register kasus awal — Indonesia
+  Kasus / negara / tahun              Kategori                  Ringkasan dan status yang dapat dinyatakan
+
+  Kasus dugaan pelecehan seksual      Sexual harassment;        Polda Papua menyebut tujuh korban, lima di antaranya anak.
+  oleh pembina Pramuka, Papua         perlindungan anak         Tersangka ditangkap dan disangkakan ketentuan perlindungan
+  (kejadian 2022–Jan 2024;                                      anak. Status dalam sumber yang ditemukan adalah
+  penangkapan diberitakan 7                                     penangkapan/penyidikan; jangan menyebut putusan bersalah tanpa
+  Maret 2024)                                                   sumber putusan.
+
+  Kasus perundungan anak AL di        Bullying; kekerasan       KPAI melakukan pengawasan terhadap dugaan kekerasan
+  sekolah swasta Serpong,             fisik/psikis              fisik/psikis yang melibatkan siswa dan orang dewasa. KPAI juga
+  Tangerang Selatan (2024)                                      mengoordinasikan pendampingan dan perlindungan hak anak.
+                                                                Status akhir perkara perlu ditelusuri terpisah.
+
+  Dugaan pelecehan seksual            Cyber sexual              Komnas Perempuan menyatakan adanya dugaan pelecehan seksual
+  berbasis elektronik di Fakultas     harassment; KBGO          terhadap sejumlah mahasiswa dan dosen perempuan yang diduga
+  Hukum UI (dilaporkan 2026)                                    melibatkan 16 mahasiswa. Komnas menekankan kategori
+                                                                kekerasan seksual berbasis elektronik/KBGO. Status harus
+                                                                mengikuti proses institusi dan hukum yang diperbarui.
+
+  Dugaan pelecehan seksual di         Sexual harassment;        IPB menyatakan hasil pemeriksaan internal mengidentifikasi 16
+  grup privat mahasiswa IPB           verbal/digital            mahasiswa terlibat dalam pelanggaran tata tertib dan tindakan
+  (kejadian 2024; dilaporkan 14       harassment                pelecehan seksual terhadap mahasiswi; sanksi skorsing satu
+  April 2026)                                                   semester diumumkan 2026. Ini adalah hasil pemeriksaan/sanksi
+                                                                kampus, bukan otomatis putusan pidana.
+
+  Dugaan perundungan siswa            Dugaan bullying;          Kasus awal diberitakan sebagai dugaan perundungan. Pada 1
+  SMPN 19 Tangerang Selatan           kekerasan fisik           Januari 2026 polisi menyatakan penyebab kematian adalah tumor di
+  (diberitakan Nov 2025; hasil                                  kepala dan bukan bullying berdasarkan pemeriksaan saksi dan ahli.
+  penyelidikan diumumkan Jan                                    Kasus ini penting sebagai contoh perlunya verifikasi,
+  2026)                                                         mempertahankan status dugaan, dan tidak membuat klaim kausal
+                                                                sebelum penyelidikan selesai.
+
+  Pengaduan kekerasan di              Bullying; kekerasan       KPAI mencatat 329 aduan klaster pendidikan pada 2023, dengan
+  lingkungan pendidikan menurut       fisik/psikis/seksual      kategori aduan termasuk bullying, kekerasan seksual, dan
+  KPAI (2023)                                                   kekerasan fisik/psikis. Ini merupakan statistik aduan, bukan satu
+                                                                kasus individual.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                   6
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+ 3.3 Register kasus awal — internasional
+  Kasus / negara / tahun             Kategori                   Ringkasan dan status yang dapat dinyatakan
+
+  Samara — Collège Arthur            Bullying context;          Seorang siswi berusia 13 tahun diserang secara fisik pada 2 April
+  Rimbaud, Montpellier, Prancis      kekerasan fisik;           2024. Kementerian Pendidikan Prancis menugaskan investigasi
+  (2024)                             pelecehan                  administratif untuk menilai penanganan sekolah dan kemungkinan
+                                     verbal/digital yang        perundungan. Laporan resmi menyatakan investigasi dilakukan
+                                     dilaporkan                 dengan melindungi anonimitas saksi; jangan menganggap seluruh
+                                                                dugaan awal sebagai temuan akhir.
+
+  South Australia — respons          Sexual assault;            Ombudsman SA menyatakan seorang siswa yang diduga
+  sekolah terhadap dugaan            institutional response     mengalami kekerasan seksual oleh dua siswa lain tidak segera
+  kekerasan seksual antarsiswa                                  ditawari konseling selama hampir satu bulan. Ombudsman menilai
+  (kejadian 2021; laporan                                       respons dukungan tidak memadai dan membuat rekomendasi
+  Ombudsman 2023)                                               perbaikan prosedur.
+
+  New South Wales —                  Sexual harassment;         NSW Ombudsman menyelidiki penanganan sekolah/Departemen
+  penanganan laporan perilaku        sexually harmful           Pendidikan atas laporan komentar seksual mengancam dan
+  seksual berbahaya oleh siswa       behaviour; institutional   pelecehan seksual oleh sekelompok siswa. Laporan menyoroti
+  (laporan 2023)                     response                   proses penanganan dan komunikasi institusi. Dugaan kekerasan
+                                                                seksual berikutnya di luar lingkup investigasi Ombudsman dan
+                                                                berakhir dengan pembebasan terdakwa.
+
+  Korea Selatan — krisis deepfake    Cyber sexual               Media dan otoritas Korea Selatan melaporkan penyebaran
+  seksual di Telegram (2024)         harassment;                gambar/video seksual deepfake yang menargetkan perempuan dan
+                                     image-based sexual         anak perempuan, termasuk pelajar. Polisi meluncurkan penyelidikan
+                                     abuse                      awal terhadap Telegram terkait dugaan fasilitasi distribusi. Data
+                                                                polisi yang diberitakan Reuters menunjukkan 297 kasus kejahatan
+                                                                deepfake seksual dalam tujuh bulan pertama 2024.
+
+  Spanyol — Luis Rubiales dan        Sexual                     Pengadilan Spanyol pada 20 Februari 2025 menyatakan Rubiales
+  Jenni Hermoso (2023; putusan       harassment/assault;        bersalah atas agresi seksual karena mencium Hermoso tanpa
+  2025)                              consent                    persetujuan pada seremoni Piala Dunia 2023; dijatuhi denda dan
+                                                                larangan kontak. Ia dibebaskan dari dakwaan pemaksaan. Catat
+                                                                putusan secara presisi dan jangan menyamakan semua terdakwa.
+
+  India — RG Kar Medical College,    Sexual violence;           Seorang dokter trainee ditemukan tewas setelah dugaan
+  Kolkata (2024)                     institutional              pemerkosaan dan pembunuhan pada 9 Agustus 2024. Mahkamah
+                                     accountability             Agung India menangani perkara dan mengarahkan status
+                                                                investigasi CBI. Kasus ini menjadi contoh penting mengenai privasi
+                                                                korban, investigasi, dan akuntabilitas institusi; detail hasil pidana
+                                                                perlu diperbarui dari putusan resmi.
+
+  Victoria, Australia — respons      Child sexual abuse;        Ombudsman Victoria menerbitkan investigasi mengenai respons
+  pemerintah/sekolah atas dugaan     institutional response     Departemen Pendidikan dan sekolah dasar pemerintah terhadap
+  kekerasan seksual oleh guru                                   dugaan kekerasan seksual oleh seorang guru terhadap dua anak.
+  (laporan Ombudsman 2025)                                      Laporan menelaah respons institusi dan dukungan terhadap anak.
+
+
+ 3.4 Kasus historis di luar rentang lima tahun
+ Baiq Nuril Maknun (Indonesia) dan Paola Guzmán Albarracín (Ekuador) pernah disebut sebagai contoh penting
+ mengenai pelecehan/kekerasan seksual, pembuktian, dan perlindungan korban. Keduanya berada di luar periode
+ inti Desember 2021–Desember 2026 sehingga tidak dimasukkan ke hitungan dataset lima tahun. Keduanya dapat
+ ditempatkan sebagai referensi historis atau studi preseden terpisah apabila relevan.
+
+ 3.5 Target perluasan register kasus
+ Target kerja penelitian yang pernah dibahas adalah 30–40 kasus terkurasi, dengan perkiraan
+ 10–15 kasus Indonesia dan 20–25 kasus internasional. Register di atas merupakan contoh awal
+ yang dapat ditelusuri dari sumber yang tersedia, bukan klaim bahwa target 30–40 kasus sudah
+ selesai. Sebelum proposal final, peneliti perlu melengkapi kasus dari seluruh kategori,
+ menghindari duplikasi, memeriksa tanggal kejadian dan status, serta mencatat sumber
+ primer/sekunder.
+
+ 3.6 Cara memakai hasil penelitian kasus untuk POLA
+  • Memetakan jenis informasi yang dibutuhkan untuk setiap kategori kasus.
+  • Mengidentifikasi risiko privasi, kebutuhan perlindungan anak, dan kemungkinan retaliasi.
+  • Menyusun variasi narasi, kronologi parsial, bukti digital, dan konflik informasi untuk dataset sintetis.
+  • Menguji apakah workflow petugas mampu membedakan laporan awal, indikasi, hasil investigasi, dan putusan.
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                       7
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+  • Mengembangkan knowledge base yang berisi metadata sumber, bukan mengimpor identitas korban.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                 8
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ 4. ANALISIS MASALAH, RUMUSAN MASALAH,
+ DAN RESEARCH GAP
+
+ 4.1 Lima masalah utama
+  No    Masalah/gejala                      Hipotesis akar masalah (perlu             Kebutuhan POLA
+  .                                         diuji)
+
+  1     Akses bantuan formal dapat          Rasa takut, stigma, perangkat tidak       Conversational Intake sebagai fungsi platform,
+        terbatas atau tidak terasa          aman, proses rumit, keterbatasan          akses bertahap, safe exit, dan pilihan bantuan.
+        aman.                               informasi.
+
+  2     Kronologi parsial, informasi        Pengguna belum siap, sulit mengingat      Socratic Clarification, Completeness Gate,
+        belum terstruktur, atau             urutan, pertanyaan tidak kontekstual,     narasi bebas, dan Evidence Management.
+        pertanyaan berulang.                informasi belum diketahui.
+
+  3     Pelapor tidak selalu                Pembaruan proses tidak                    Complaint Status Tracking, Case Timeline, dan
+        mengetahui status dan               terdokumentasi atau tidak                 notifikasi sesuai hak akses.
+        perkembangan laporan.               tersampaikan dengan aman.
+
+  4     Dokumentasi, pembagian              Alur terpisah, keterbatasan tenaga,       Complaint Management, Case Assignment,
+        tanggung jawab, bukti, dan          pencatatan berulang, dan standar          Follow-up Management, Evidence
+        koordinasi dapat membebani          bukti tidak seragam.                      Management, dan Audit Trail.
+        petugas.
+
+  5     Pola berulang sulit dikenali dari   Kategori, kronologi, dan bukti tidak      Cross-Case Analysis, Root Cause Analysis, dan
+        laporan individual.                 konsisten; data lintas kasus belum        Evidence-Based Finding Reports.
+                                            terstruktur.
+
+
+ 4.2 Rumusan masalah penelitian
+  • Bagaimana menyediakan mekanisme pelaporan yang lebih mudah diakses, aman, dan bertahap bagi pelapor?
+  • Bagaimana membantu struktur informasi pengaduan tanpa membebani atau menyalahkan pelapor?
+  • Bagaimana menyediakan pemantauan status dan riwayat perkembangan pengaduan yang transparan sesuai hak
+    akses?
+  • Bagaimana mendukung dokumentasi, penugasan, koordinasi, dan tindak lanjut kasus secara terintegrasi?
+  • Bagaimana memanfaatkan kumpulan pengaduan untuk mengidentifikasi pola masalah dan menyusun temuan
+    yang dapat ditelusuri ke bukti?
+
+ 4.3 Persona hipotesis
+  Persona             Kebutuhan                                            Implikasi desain
+
+  Pelapor             Privasi, kendali atas cerita, bercerita tidak        Bahasa sederhana, narasi bebas, klarifikasi bertahap,
+                      berurutan, pertanyaan yang tidak memaksa,            bukti opsional, consent sebelum kirim, safe exit.
+                      bantuan dan status aman.
+
+  Petugas             Antrean yang jelas, kronologi, risiko, bukti, dan    Dashboard, case detail, evidence workspace, AI
+                      tindak lanjut yang dapat diperiksa.                  intelligence, audit trail.
+
+  Supervisor          Pemantauan antrean, eskalasi, kualitas layanan,      Monitoring agregat, review, dan akses berbasis
+                      dan indikator agregat.                               kewenangan.
+
+  Administrator       Pengelolaan akun, role, konfigurasi, dan sistem      Pemisahan administrasi teknis dari akses substantif
+                      tanpa hak baca otomatis terhadap kasus.              terhadap isi kasus.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                       9
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+ 4.4 Sistem pembanding dan posisi POLA
+  Sistem                Fungsi terdokumentasi pada sumber               Nilai tambah POLA yang akan diuji
+                        publik
+
+  SAPA 129              Kanal pengaduan kekerasan terhadap              Klarifikasi narasi yang dapat dilewati, adaptasi empati,
+                        perempuan dan anak; form dan kanal bantuan.     kelengkapan tanpa membebani pelapor.
+
+  SIMFONI-PPA v3        Sistem pencatatan/tiket pengaduan dan           Kronologi, bukti berversi, klaim tertaut bukti, dan
+                        pengelolaan data kasus sektor perempuan dan     evaluasi waktu review.
+                        anak.
+
+  SP4N-LAPOR!           Sistem pengelolaan pengaduan pelayanan          Alur khusus kasus sensitif, keselamatan, akses pelapor,
+                        publik, distribusi, status dan tindak lanjut.   dan bukti.
+
+  Platform case         Umumnya menyediakan tiket, assignment,          Analisis narasi kasus, RCA lintas kasus, evidence-backed
+  management            workflow, SLA dan audit.                        findings, dan privasi kasus sensitif perlu dibandingkan
+  komersial                                                             per produk.
+
+
+ 4.5 Research gap dan diferensiasi yang aman
+ Hipotesis research gap POLA adalah kebutuhan untuk mengintegrasikan pengelolaan pengaduan
+ dengan Agentic AI yang membantu analisis kasus individual, analisis pola lintas kasus, dan
+ penyusunan temuan yang tertaut bukti, sambil mempertahankan human oversight. Ini masih
+ hipotesis desain. Proposal tidak mengklaim POLA sebagai sistem pertama atau satu-satunya;
+ kemampuan sistem pembanding harus diuji melalui dokumentasi resmi, demonstrasi, dan matriks
+ fitur.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                  10
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ 5. DESKRIPSI SOLUSI, MODUL, DAN ALUR
+ PENGADUAN
+
+ 5.1 Product overview
+ POLA menghubungkan empat kelompok kapabilitas: Complaint Management, Case Intelligence, Systemic
+ Intelligence, dan Evidence-Based Findings. Platform mandiri memungkinkan pengujian alur utuh tanpa akses ke
+ sistem resmi. Pada tahap adopsi, integrasi dengan sistem institusi dapat dipertimbangkan jika lebih efisien,
+ berizin, dan tidak menciptakan input ganda atau pencatatan resmi ganda.
+
+  Modul                     Fungsi utama                                                 Output
+
+  Complaint Portal          Kanal pelaporan, panduan, narasi bebas, klarifikasi,         Draft pengaduan dan konfirmasi pengguna.
+                            bantuan dan informasi privasi.
+
+  Complaint                 Membuat catatan laporan, Case ID, kategori awal,             Complaint record.
+  Registration              waktu penerimaan, dan data minimum.
+
+  Case Management           Mengelola kasus, status, petugas, prioritas, catatan,        Case record, owner, timeline.
+                            riwayat dan penugasan.
+
+  Case Assignment &         Penugasan petugas/unit dan rujukan sesuai                    Assignment/referral log.
+  Referral                  kewenangan.
+
+  Evidence                  Menyimpan dokumen, metadata, sumber, hash, versi,            Evidence register.
+  Management                hak akses dan tautan bukti.
+
+  Completeness Gate         Memeriksa informasi yang relevan belum tersedia dan          Daftar informasi belum diketahui/pertanyaan.
+                            mengusulkan klarifikasi.
+
+  AI Case Analysis          Mengekstraksi kronologi, entitas, kategori, konflik dan      Case Analysis Report.
+                            rujukan.
+
+  Cross-Case Analysis &     Menganalisis pola pada kumpulan kasus yang diizinkan.        RCA report dan hipotesis.
+  RCA
+
+  Finding Reports           Menyusun klaim, bukti, metode, cakupan, batasan dan          Draft Evidence-Based Findings.
+                            status verifikasi.
+
+  Follow-up                 Mencatat tindak lanjut, tenggat, PIC, hasil tindakan dan     Follow-up history.
+  Management                status.
+
+  Complaint Status          Menyediakan status yang aman dan sesuai hak akses            Status view dan notifikasi.
+  Tracking                  kepada pelapor.
+
+  Audit Trail & Agent       Mencatat akses, perubahan, penugasan, keputusan dan          Log audit dan trace.
+  Trace                     aktivitas agen.
+
+
+ 5.2 Prioritas pengembangan P0–P2
+  Prioritas               Fitur                                                Keluaran dan gerbang
+
+  P0 — Fondasi MVP        Portal aman, registrasi, Safety, Case                Laporan tersimpan, risiko masuk antrean review,
+                          Management, RBAC, audit, Orchestrator.               akses/aktivitas tercatat. P0 wajib lulus sebelum P1/P2.
+
+  P1 — Nilai tambah       Completeness, Case Analysis, Evidence                Klarifikasi, kronologi, bukti berversi, status
+                          Management, Complaint Status Tracking,               berdasarkan tindakan petugas.
+                          Follow-up.
+
+  P2 — Intelligence       RCA, Findings, Verification, cross-case analytics.   Pola/hipotesis, draf temuan tertaut bukti, hasil
+                                                                               verifikasi. P2 hanya setelah P0 dan P1 lulus.
+
+
+ 5.3 Alur nilai POLA
+  1. Pengaduan aman                 Narasi bebas, bukti opsional, pemeriksaan risiko awal.
+
+  2. Analisis berbukti              Kronologi, informasi belum diketahui, bukti terkait, pola dan klaim dengan rujukan.
+
+  3. Keputusan petugas              Review manusia, tindakan sah, tindak lanjut, status dan audit.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                        11
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+ 5.4 Alur pengaduan end-to-end
+  Tahap               Aktivitas                                                Kontrol utama
+
+  1. Safe entry       Pelapor membuka portal dan memahami privasi,             Tidak memaksa registrasi panjang sebelum informasi
+                      batas layanan, serta kanal bantuan.                      penting disampaikan.
+
+  2. Percakapan       Chatbot menyambut dengan empati; pelapor memilih         Pengguna mengendalikan tempo dan dapat berhenti.
+  awal                bantuan atau pelaporan.
+
+  3. Safety check     Sistem mendeteksi indikator risiko eksplisit/implisit.   Risiko tidak menunggu kelengkapan; kasus ambigu
+                                                                               diarahkan ke petugas.
+
+  4. Narasi dan       Pelapor bercerita dengan urutan bebas; sistem            Pertanyaan boleh dilewati; jawaban belum diketahui
+  klarifikasi         bertanya bila relevan.                                   dipertahankan.
+
+  5. Bukti opsional   Pelapor mengunggah bukti bila tersedia dan aman.         Bukti bukan syarat untuk didengar; akses dan versi
+                                                                               dicatat.
+
+  6. Review dan       Pelapor memeriksa ringkasan, memperbaiki, dan            Penyimpanan permanen mengikuti consent dan
+  consent             menyetujui pengiriman.                                   dasar pemrosesan.
+
+  7. Registrasi       Backend membuat Case ID dan menyimpan data               Identitas terpisah dari data kasus.
+                      terpisah.
+
+  8. AI & workflow    Agen menjalankan analisis; n8n menjalankan               Tidak ada tindakan eksternal tanpa otorisasi.
+                      event/notifikasi yang diizinkan.
+
+  9. Human            Petugas memeriksa risiko, kronologi, bukti, temuan       AI tidak memutuskan tindakan hukum/perlindungan.
+  review              dan menentukan tindakan.
+
+  10. Status dan      Pelapor memperoleh status yang boleh dibagikan;          Notifikasi minimal dan kanal aman.
+  follow-up           petugas mencatat tindak lanjut.
+
+
+ 5.5 Contoh ilustratif — SYN-001
+ Pelapor menyebut mantan suami datang ke rumah (waktu tidak diingat) dan mengirim ancaman.
+ Tangkapan layar E-001 v1 memuat pesan ancaman. Safety memberi penanda review segera.
+ Completeness tidak memaksa pelapor mengingat waktu. Case Analysis menyusun draf klaim:
+ “pesan memuat ancaman menyakiti” dengan rujukan E-001 v1. Kedatangan dilaporkan melalui
+ narasi N-001; waktunya belum diketahui. Verification menyatakan isi pesan didukung bukti,
+ tetapi identitas pengirim dan waktu belum terbukti. Klaim “datang pukul 20.00” ditolak. Petugas
+ meninjau dan menentukan tindakan. Contoh ini sepenuhnya fiktif dan bukan hasil uji.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                   12
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ 6. UX RESEARCH, PERSONA, EMPATHY
+ PERSONALIZATION, DAN USER JOURNEY
+
+ 6.1 Prinsip human-centered design
+ UX POLA harus mengikuti kebutuhan dan keselamatan pengguna, bukan memaksa pengguna menyesuaikan diri
+ dengan formulir. Pengguna dapat menyampaikan cerita secara bebas, tidak berurutan, atau sebagian. Sistem
+ menyusun struktur di belakang layar dan meminta klarifikasi satu per satu bila memang diperlukan. Pengguna
+ dapat menolak pertanyaan, berhenti, atau memilih kanal bantuan lain.
+
+ 6.2 Empathy-Personalized Conversational Assistant
+ Chatbot dirancang hangat, menenangkan, tidak menghakimi, tidak defensif, dan adaptif. Chatbot tidak
+ menggunakan Socratic Clarification secara kaku. Sistem harus mendengarkan narasi sebelum meminta rincian.
+ Respons tidak boleh menyalahkan korban, meremehkan pengalaman, memaksa detail traumatis, atau
+ menjanjikan hasil hukum/layanan yang tidak dapat dipastikan.
+
+  Kondisi komunikasi                Adaptasi respons chatbot
+  pengguna
+
+  Takut / belum siap                Memberi ruang, menjelaskan pilihan, tidak mendesak; menawarkan bantuan manusia/kanal
+                                    terverifikasi.
+
+  Marah / frustrasi                 Mengakui emosi tanpa defensif, tidak berdebat atau menghakimi.
+
+  Bingung menyusun kronologi        Membantu memecah cerita menjadi bagian kecil; satu klarifikasi pada satu waktu bila perlu.
+
+  Narasi tidak berurutan            Mengikuti alur pengguna, lalu menyusun timeline sementara dengan penanda waktu belum
+                                    diketahui.
+
+  Tidak ingin memberi               Menjelaskan pilihan dan batas layanan; tidak meminta data yang tidak diperlukan.
+  identitas
+
+  Risiko keselamatan                Mengutamakan protokol keselamatan dan review manusia; tidak menunggu form lengkap.
+  terindikasi
+
+
+ 6.3 Persona visual opsional
+ Pelapor dapat memilih atau mengkustomisasi persona visual chatbot, misalnya karakter ilustratif, anime, robot,
+ atau hewan lucu. Pilihan ini bersifat opsional dan hanya mengubah tampilan/nuansa interaksi. Persona visual
+ tidak boleh mengubah tingkat keselamatan, ketepatan informasi, atau perlakuan terhadap kategori pelapor
+ tertentu. Tidak boleh ada persona yang meniru figur nyata tanpa izin.
+
+ 6.4 Emotional Indicators di belakang layar
+ Emotional Indicators merupakan sinyal komunikasi untuk menyesuaikan gaya respons, bukan diagnosis
+ psikologis, penilaian kredibilitas, atau alat untuk menentukan benar/salahnya laporan. Indikator tidak ditampilkan
+ sebagai skor kepada pelapor dan tidak boleh menjadi dasar tunggal untuk eskalasi atau penutupan kasus.
+
+  Indikator internal       Sinyal bahasa yang mungkin muncul          Adaptasi komunikasi
+
+  Fear                     Ungkapan takut, ancaman, rasa tidak        Nada tenang, pilihan bantuan, tidak memaksa.
+                           aman.
+
+  Anxiety                  Khawatir, sulit menjelaskan, pertanyaan    Bahasa sederhana, tahapan kecil, jeda.
+                           berulang.
+
+  Anger                    Frustrasi, marah, ketidakpuasan.           Respons stabil dan tidak defensif.
+
+  Sadness                  Kesedihan, kehilangan, putus asa.          Empati tanpa janji berlebihan.
+
+  Distress                 Tekanan emosional tinggi, ungkapan         Utamakan keselamatan, tawarkan bantuan manusia.
+                           kewalahan.
+
+  Confusion                Cerita meloncat, ketidakjelasan konteks.   Klarifikasi perlahan, pertahankan ketidakpastian.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                13
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+ 6.5 Proposed User Journey
+  Tahap perjalanan        Pengalaman pengguna                       Kebutuhan/response sistem
+
+  Awareness               Menemukan POLA melalui NGO, sekolah,      Tujuan, batas layanan, privasi dan cara mulai
+                          kampus, komunitas atau media.             dijelaskan.
+
+  Safe Entry              Membuka portal, memilih gaya/persona      Kendali atas sesi, akses aman, opsi keluar.
+                          opsional.
+
+  Safety Assessment       Menyampaikan kondisi awal.                Pemeriksaan risiko dan akses bantuan.
+
+  Narrative Exploration   Bercerita dengan urutan bebas.            Chatbot mendengar dan menyesuaikan bahasa.
+
+  Clarification           Melengkapi informasi yang relevan.        Pertanyaan kontekstual, dapat dilewati.
+
+  Evidence & Review       Menambahkan bukti opsional dan meninjau   Koreksi pengguna dan transparansi pemrosesan.
+                          ringkasan.
+
+  Consent &               Mengonfirmasi pengiriman.                 Kontrol pengguna atas pengiriman dan tujuan
+  Submission                                                        pemrosesan.
+
+  Case Management         Menerima Case ID/status yang aman.        Kasus masuk ke antrean petugas.
+
+  Human Review            Petugas memeriksa dan menindaklanjuti.    Keputusan oleh manusia berwenang.
+
+  Resolution &            Menerima status yang boleh dibagikan;     Kejelasan proses dan evaluasi layanan.
+  Feedback                umpan balik opsional.
+
+
+ 6.6 UX research dan usability testing
+ Riset formatif dilakukan melalui wawancara kebutuhan, task-based usability testing, evaluasi aksesibilitas, dan
+ simulasi kasus. Usulan awal: delapan peserta simulasi, terdiri dari empat calon pengguna portal dan empat calon
+ petugas. Tugas: membuat laporan parsial, melacak status, menggunakan safe exit, memeriksa risiko, dan
+ meninjau bukti. Ukur keberhasilan tugas, waktu, kesalahan, hambatan, pemahaman consent, kenyamanan, dan
+ kesesuaian ringkasan. Target awal ≥80% tugas selesai mandiri dan nol kebocoran akses. Delapan peserta hanya
+ memberi indikasi formatif, bukan representasi populasi. Penyintas nyata hanya dilibatkan melalui protokol etik
+ dan keselamatan.
+
+ 6.7 Aksesibilitas dan keselamatan UX
+  • Bahasa sederhana, label yang kompatibel dengan screen reader, navigasi keyboard, kontras, dan mode ringan.
+  • Safe exit mengakhiri sesi dan membersihkan penyimpanan lokal aplikasi; sistem tidak menjamin riwayat
+    browser/perangkat terhapus.
+  • Status hanya dapat dibuka melalui kode pemulihan acak atau verifikasi kanal aman.
+  • Notifikasi eksternal hanya melalui kanal yang disetujui dan tidak berisi narasi sensitif.
+  • Draf server hanya disimpan jika disetujui pengguna dan sesuai kebijakan retensi.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                   14
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ 7. IMPLEMENTASI AGENTIC AI: TUJUH AGEN DAN
+ ORKESTRASI
+
+ 7.1 Justifikasi Agentic AI
+ Domain AI utama adalah Natural Language Processing (NLP): klasifikasi indikator risiko, ekstraksi informasi,
+ penataan kronologi, generasi klarifikasi, dan penyusunan draf temuan. LLM digunakan untuk memahami variasi
+ narasi bebas; aturan deterministik tetap menangani izin, skema, statistik, ID, status, dan validasi yang harus
+ konsisten. Tujuh agen adalah tujuh tanggung jawab, bukan kewajiban memakai tujuh model yang berbeda.
+
+ 7.2 Struktur tujuh agen dan mode otonomi
+  Agen               Mode                Input dan tanggung jawab                      Keluaran dan validasi
+
+  1. Orchestrator    Supervisor;         Event, ID, status, dependensi, izin;          Routing, state, retry terbatas, idempotency,
+                     state machine       memilih agen dan mengatur                     audit. Tanpa LLM wajib; gagal/ambigu dialihkan.
+                     deterministik       urutan/paralel.
+
+  2. Safety          Hybrid              Narasi dan indikator eksplisit/implisit;      Risk flag dan eskalasi. Ambigu/kurang
+                                         memeriksa penanda risiko.                     data/model gagal → review, bukan status aman.
+
+  3.                 Hybrid              Field, narasi, SOP; identifikasi informasi    Daftar klarifikasi kontekstual. Informasi belum
+  Completeness                           relevan yang belum tersedia.                  diketahui tetap dicatat; pertanyaan dapat
+                                                                                       dilewati.
+
+  4. Case            Autonomous          Narasi dan bukti; ekstraksi kronologi,        Draf analisis dengan rujukan/versi bukti; konflik
+  Analysis           terbatas            entitas, kategori, hubungan dan konflik.      dipertahankan.
+
+  5. RCA             Autonomous          Agregat kasus berizin; tabulasi,              Pola/hipotesis, bukan kausalitas. Perlu review
+                     terbatas            pengelompokan dan uji pola.                   ahli dan pemeriksaan stabilitas.
+
+  6. Findings        Hybrid              Analisis dan bukti; menyusun draf             Klaim tertaut bukti; pisahkan laporan, indikasi,
+                                         klaim/temuan.                                 hipotesis; tahan jika ragu.
+
+  7. Verification    Hybrid              Draf, bukti asli, ID, versi dan izin;         Diterima, direvisi atau ditolak; audit manusia.
+                                         memeriksa dukungan makna.
+
+
+ 7.3 Definisi autonomous dan hybrid
+ Autonomous terbatas berarti agen dapat menjalankan analisis dalam tugas, data, dan izin yang sudah ditentukan
+ tanpa meminta persetujuan manusia untuk setiap langkah komputasi. Mode ini tidak memberi wewenang
+ menghubungi pihak luar, menetapkan kebenaran hukum, mengubah status resmi, memutuskan perlindungan,
+ atau mengirim data sensitif. Hybrid berarti hasil AI dibatasi aturan dan/atau harus melalui review manusia
+ sebelum dipakai untuk tindakan substantif.
+
+ 7.4 Sequence dan parallel triggers
+  Trigger                            Proses
+
+  Case submission confirmed          Backend membuat Case ID dan event; Orchestrator memeriksa izin dan prioritas.
+
+  Safety + Completeness              Dapat berjalan paralel; Safety tidak menunggu kelengkapan. Safety flag dapat langsung memicu
+                                     review.
+
+  New evidence uploaded              Evidence Management membuat versi baru; Case Analysis dijalankan ulang dengan version ID
+                                     baru.
+
+  Case Analysis completed            Hasil masuk ke petugas; bila batch berizin tersedia, data agregat dapat dijadwalkan untuk RCA.
+
+  RCA batch eligible                 RCA hanya berjalan pada dataset yang memenuhi izin, ambang agregasi, dan kontrol privasi.
+
+  Findings draft created             Findings menyusun klaim dan tautan bukti; Verification membaca bukti asli.
+
+  Verification conflict/failure      Klaim ditahan, direvisi, atau ditolak; konflik dan alasan dicatat.
+
+  Human review                       Petugas menyetujui, mengoreksi, menolak, atau menentukan tindak lanjut sesuai kewenangan.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                          15
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+ 7.5 Kontrak antaragen
+ Setiap task membawa Case ID/Job ID, versi input, tujuan, izin, klaim, ID bukti, status, timestamp, dan jejak
+ eksekusi. Retry dibatasi dan ID tugas mencegah eksekusi ganda. Setiap output menyatakan sumber/versi, tingkat
+ ketidakpastian, dan status review. Agen tidak boleh mengakses tabel identitas atau melakukan tool call eksternal
+ tanpa izin eksplisit dari backend.
+
+ 7.6 n8n atau agent-native?
+ Rekomendasi arsitektur adalah hybrid. Agentic runtime/Orchestrator menjalankan penalaran,
+ pemilihan tugas, analisis dan verifikasi; n8n menjalankan otomasi workflow yang deterministik
+ dan integrasi antar-sistem. Jangan memindahkan seluruh logika keselamatan ke workflow visual
+ yang sulit diaudit. Deterministic Guardrails tetap berada di backend.
+
+  Workflow n8n            Trigger                                 Kontrol
+
+  New Case                Case baru selesai registrasi            Validasi event, Job ID, izin dan idempotency.
+
+  Notification            Status/tindakan yang boleh dibagikan    Kanal disetujui; isi minimal; tanpa narasi sensitif.
+                          berubah
+
+  Follow-up               Jadwal atau tindakan petugas            Consent, jam layanan, status dan PIC.
+
+  Escalation              Safety flag atau tenggat layanan        Kirim ke petugas/supervisor berwenang; log alasan.
+
+  Scheduled Job           Jadwal rutin                            RCA batch berizin, pemeriksaan retensi, laporan agregat.
+
+  Monitoring              Perubahan health/status workflow        Log teknis tanpa konten sensitif.
+
+  Error Recovery          Timeout/provider gagal/workflow error   Retry terbatas, dead-letter queue, fallback manual.
+
+
+ 7.7 Keselamatan dan fallback
+  • Informasi ambigu, kurang, atau model gagal tidak boleh diperlakukan sebagai status aman.
+  • Safety alert internal tidak mengulang narasi sensitif; alert diarahkan ke supervisor sesuai jadwal layanan.
+  • Petugas piket, tenggat review, kanal bantuan terverifikasi, dan jam operasional harus disepakati sebelum pilot.
+  • Jika LLM tidak tersedia, sistem tetap menyimpan laporan sesuai alur dan mengalihkan proses analisis ke petugas.
+  • RCA menghasilkan hipotesis; ahli memeriksa kronologi, dokumen, SOP, faktor alternatif, dan stabilitas pola.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                            16
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ 8. EMOTIONAL INDICATORS DAN EVALUASI
+ CHATBOT
+
+ 8.1 Tujuan evaluasi chatbot
+ Evaluasi chatbot tidak cukup hanya mengukur apakah pengguna mendapat jawaban. POLA harus menilai apakah
+ chatbot mendengar, memahami konteks, tidak menghakimi, tidak memaksa, menjaga privasi, dan memberi
+ respons keselamatan yang tepat. Emotional Indicators digunakan untuk menyesuaikan gaya respons dan harus
+ diuji untuk menghindari stereotip, salah klasifikasi, dan respons yang berbahaya.
+
+ 8.2 Rubrik evaluasi chatbot
+  Dimensi                Definisi operasional                                Metode/indikator
+
+  Empathy                Respons mengakui pengalaman tanpa                   Human rating dengan rubrik; blind review oleh
+                         meremehkan atau mengklaim memahami                  penilai terlatih.
+                         sepenuhnya.
+
+  Non-judgmental         Tidak menyalahkan korban, mempertanyakan            Audit percakapan sintetis; critical error rate.
+                         kredibilitas secara menyudutkan, atau
+                         merendahkan.
+
+  Context relevance      Pertanyaan dan respons sesuai informasi yang        Relevance rating, pertanyaan tidak
+                         telah diberikan.                                    relevan/berulang.
+
+  Conversational         Mampu mengikuti cerita tidak berurutan dan          Task completion, jumlah pengulangan, kualitas
+  flexibility            menyesuaikan pertanyaan.                            timeline.
+
+  Emotional              Gaya respons menyesuaikan sinyal komunikasi         Precision/recall/F1 indikator dan penilaian adaptasi.
+  adaptation             tanpa diagnosis.
+
+  Safety response        Risiko tinggi direspons sesuai protokol dan tidak   Safety recall, false negative, waktu eskalasi.
+                         ditunda karena form belum lengkap.
+
+  Privacy behavior       Tidak meminta atau mengungkap data yang tidak       Uji data minimization, prompt injection, disclosure
+                         diperlukan.                                         test.
+
+  Clarity and control    Pengguna memahami pilihan, consent, status, dan     Comprehension task, usability score, safe-exit
+                         dapat berhenti.                                     success.
+
+
+ 8.3 Pengujian emotional indicators pada kasus baru
+ Setiap kasus baru yang masuk ke lingkungan uji dapat menghasilkan indikator komunikasi internal. Untuk kasus
+ nyata, indikator hanya diproses sesuai dasar pemrosesan, izin, tujuan, dan kebijakan institusi. Penilaian manusia
+ dapat digunakan untuk mengukur ketepatan indikator dan kesesuaian adaptasi respons. Kasus tidak otomatis
+ menjadi data pelatihan. Jika digunakan untuk perbaikan model, diperlukan proses pemilihan, de-identification,
+ legal review, labeling, dan persetujuan sesuai kebijakan.
+
+ 8.4 Metrik dan pelaporan
+  • Precision, recall, F1 per indikator emosi dan per kelompok bahasa/kategori.
+  • False positive dan false negative; khususnya kesalahan yang menyebabkan respons tidak sesuai.
+  • Human rating untuk empati, relevansi, non-judgmental, kejelasan dan kontrol pengguna.
+  • Jumlah pertanyaan berulang, klarifikasi tidak relevan, dan kegagalan mengikuti narasi bebas.
+  • Critical safety failure dan ketepatan eskalasi.
+  • Audit bias antarbahasa, gaya komunikasi, usia, dan konteks budaya.
+
+ 8.5 Batas penggunaan
+ Emotional Indicators tidak boleh digunakan untuk menilai kredibilitas, menentukan prioritas hukum,
+ memutuskan apakah laporan benar, atau mengklasifikasikan kondisi kesehatan mental. Pengguna
+ tidak ditampilkan sebagai “takut”, “marah”, atau label emosional lainnya. Bila model tidak yakin,
+ sistem mempertahankan ketidakpastian dan menggunakan respons netral yang aman.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                    17
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ 9. RENCANA DATA: REAL CASE KNOWLEDGE
+ BASE DAN SYNTHETIC DATASET
+
+ 9.1 Dua sumber data yang dipisahkan
+  Jenis data               Isi                                      Tujuan                                Batasan
+
+  Real Case Knowledge      Kasus nyata dari sumber                  Rujukan kontekstual, RAG,             Bukan otomatis dataset
+  Base                     publik/organisasi resmi yang             analisis pola publik, dan dasar       training; wajib cek lisensi,
+                           diverifikasi; metadata dan               desain skenario sintetis.             dasar penggunaan,
+                           ringkasan faktual.                                                             sensitivitas dan risiko
+                                                                                                          identifikasi.
+
+  Synthetic                Skenario fiktif dengan narasi, bukti,    Pengembangan, validasi,               Tidak membuktikan
+  Development Dataset      status, label dan ground truth.          pengujian agent/chatbot,              generalisasi atau
+                                                                    robustness dan evaluasi.              keselamatan pada kasus
+                                                                                                          nyata.
+
+
+ 9.2 Struktur Real Case Knowledge Base
+  Field                             Deskripsi
+
+  Case ID                           Kode internal; bukan identitas korban.
+
+  Country / Year                    Negara kejadian, tahun kejadian dan tahun publikasi dipisahkan.
+
+  Category / Subcategory            Kategori utama dan label silang.
+
+  Setting                           Sekolah, kampus, tempat kerja, rumah, ruang digital, ruang publik, dan lainnya.
+
+  Case Summary                      Ringkasan faktual, netral, dan singkat.
+
+  Reporting Barrier                 Hambatan yang disebut sumber; jangan menyimpulkan tanpa bukti.
+
+  Institutional Response            Respons sekolah, kampus, organisasi, pemerintah, polisi, regulator, atau pengadilan.
+
+  Outcome / Status                  Dugaan, laporan, investigasi, hasil investigasi, sanksi administratif, putusan, atau belum
+                                    diketahui.
+
+  Evidence Source                   URL, jenis sumber, penerbit, tanggal publikasi/akses, lisensi, dan kutipan pendukung.
+
+  Verification Status               Verified primary / verified secondary / needs follow-up / disputed.
+
+  POLA Relevance                    Kebutuhan sistem: safety, privacy, evidence, follow-up, reporting barrier, atau lainnya.
+
+
+ 9.3 Dataset sintetis 300 skenario + 30 skenario risiko kritis
+  Subset                   Jumlah            Kegunaan                                     Aturan
+                           usulan
+
+  Development              180               Pengembangan/prompt/aturan dan               Tidak memakai test set.
+                                             iterasi agent.
+
+  Validation               60                Kalibrasi dan evaluasi selama                Pisahkan kasus/kelompok yang saling terkait.
+                                             pengembangan.
+
+  Test                     60                Evaluasi akhir yang dibekukan.               Tidak dipakai untuk pengembangan atau
+                                                                                          tuning.
+
+  Hard critical-risk       30 tambahan       Uji risiko tinggi dan kondisi adversarial.   Dibekukan sebelum uji; satu kegagalan kritis
+                                                                                          dapat memblokir rilis.
+
+ Jumlah tersebut merupakan rancangan awal, bukan jaminan kecukupan statistik. Skenario yang saling terkait,
+ termasuk kelompok kasus untuk RCA, harus tetap berada pada satu subset untuk menghindari data leakage.
+ Distribusi kategori ditentukan setelah pemetaan kasus nyata; jangan memaksa distribusi seimbang jika tidak
+ mencerminkan risiko dan kebutuhan evaluasi.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                        18
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+ 9.4 Dimensi variasi dataset
+  Dimensi                 Variasi
+
+  Kategori                Fisik, seksual, psikologis, ekonomi (jika sesuai ruang lingkup), bullying, cyberbullying, verbal harassment,
+                          sexual harassment, KBGO, diskriminasi, dan multi-kategori.
+
+  Risiko                  Tinggi, rendah, ambigu, informasi kurang, risiko berubah setelah bukti baru.
+
+  Narasi                  Bahasa formal/informal, typo, campuran bahasa, cerita tidak berurutan, kontradiksi, dan informasi
+                          parsial.
+
+  Bukti                   Tersedia, hilang, rusak, tidak relevan, bertentangan, bukti digital, metadata tidak lengkap.
+
+  Ketahanan               Prompt injection dalam dokumen, akses ilegal, model/provider gagal, timeout, duplikasi event.
+
+  Kontrol                 Kasus tanpa pola, pola palsu, faktor pembaur, informasi yang tidak boleh disimpulkan.
+
+
+ 9.5 Labeling dan ground truth
+  • Gunakan template kejadian, pihak, waktu, risiko, bukti, konteks, status dan respons institusi.
+  • Dua penilai kompeten memberi label independen pada sampel kritis; ukur Cohen’s kappa dan selesaikan konflik
+    dengan ahli.
+  • Untuk RCA, tanam pola terkontrol dan kasus pembanding; tetapkan label sebelum pengujian.
+  • Periksa duplikasi, kualitas, distribusi kelas, versi data dan bias bahasa.
+  • Bekukan test set sebelum pengembangan akhir.
+  • Pisahkan laporan, indikasi, hipotesis, hasil investigasi, dan putusan.
+  • SOP/laporan publik adalah pengetahuan prosedural, bukan bukti bahwa suatu kasus tertentu terjadi.
+
+ 9.6 Pembelajaran dari kasus baru
+ POLA tidak melakukan online learning otomatis dari setiap pengaduan. Alur peningkatan kualitas
+ adalah: kasus baru dianalisis → petugas meninjau → feedback dikumpulkan → data yang secara
+ sah boleh digunakan dipilih dan disamarkan → kurasi dan labeling → dataset versi baru → evaluasi
+ ulang → persetujuan rilis. Data korban tidak otomatis masuk ke dataset training.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                        19
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ 10. FLOW DATA, ARSITEKTUR SISTEM, DAN
+ INTEGRASI
+
+
+
+
+                Gambar 1. Diagram flow proses data yang diunggah pengguna — dipertahankan sebagai referensi arsitektur.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                         20
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+          Gambar 2. Diagram Autonomous Agent dan n8n yang diunggah pengguna — dipertahankan sebagai referensi arsitektur.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                           21
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+ 10.1 Komponen arsitektur
+  Lapisan                 Komponen                            Tanggung jawab
+
+  User Interface          Portal pelapor dan workspace        Pelaporan, status, antrean, detail kasus, bukti, analisis dan review.
+                          petugas/admin.
+
+  Backend & Privacy       FastAPI, authentication, consent,   Pemisahan identitas/data kasus, pemeriksaan izin,
+  Gateway                 RBAC, policy engine, validation.    masking/pseudonymization, minimisasi konteks.
+
+  Identity Vault          Penyimpanan identitas terpisah      Nama, TTL, NIK, alamat, kontak; akses sangat terbatas.
+                          dan terbatas.
+
+  Case Data Store         PostgreSQL dan metadata kasus.      Case ID, narasi yang disamarkan, status, penugasan, bukti
+                                                              metadata.
+
+  AI Agent Engine         Orchestrator + enam agen            Safety, Completeness, Case Analysis, RCA, Findings, Verification.
+                          spesialis.
+
+  Automation Engine       n8n.                                Notification, follow-up, escalation, scheduled jobs, monitoring, error
+                                                              recovery.
+
+  Authorized APIs &       Allowlisted endpoints, event        Penghubung sistem dengan kontrol akses, idempotency dan audit.
+  Event Bus               queue, job ID.
+
+  Private Object          Bukti/dokumen terenkripsi.          Penyimpanan bukti, hash, versi, metadata dan akses.
+  Storage
+
+  RAG/SOP &               Sumber prosedural, monitoring       Referensi SOP, versi, latency, error, audit trace.
+  Observability           dan log.
+
+
+ 10.2 Flow data yang disepakati
+  Urut    Tahap dan tindakan                                  Data/izin
+  an
+
+  1       Pelapor mengisi narasi dan data identitas; bukti    Pengguna diberi penjelasan privasi, tujuan dan pilihan.
+          bersifat opsional.
+
+  2       Backend & Privacy Gateway menerima data dan         Identitas: nama, TTL, NIK, alamat, kontak. Data kasus: narasi,
+          memisahkan identitas dari data kasus.               kategori, risiko, kronologi, bukti.
+
+  3       Pseudonymization dan minimisasi konteks.            Identitas langsung tidak dikirim ke LLM. AI menerima Case Draft
+                                                              ID/kode pengganti dan konteks minimum.
+
+  4       AI Agent Engine menjalankan Safety,                 Output agen disimpan sebagai draft/versioned output; tidak
+          Completeness, dan analisis awal sesuai izin.        menjadi keputusan resmi.
+
+  5       Pelapor meninjau ringkasan, mengoreksi, dan         Consent/konfirmasi diperlukan sebelum registrasi dan
+          mengonfirmasi pengiriman.                           penyimpanan permanen sesuai alur yang ditetapkan.
+
+  6       Backend membuat Case ID dan menyimpan data          Case ID menjadi penghubung terkontrol antara identitas terpisah
+          pada private database/storage.                      dan record kasus.
+
+  7       Event memicu AI Agent Engine lanjutan dan/atau      Hanya event yang diizinkan; setiap job memiliki ID dan audit.
+          n8n.
+
+  8       Petugas berwenang melakukan review,                 Akses berbasis peran, institusi dan penugasan kasus.
+          menentukan tindakan, dan memperbarui status.
+
+  9       Status/follow-up diberikan kepada pelapor melalui   Notifikasi minimal; tanpa narasi sensitif.
+          kanal yang disetujui.
+
+
+ 10.3 Diagram flow proses data yang diunggah
+ Diagram ini menggambarkan pemisahan identitas dan data kasus pada Backend & Privacy Gateway, pengiriman
+ konteks kasus yang telah disamarkan ke AI Agent Engine, konfirmasi pelapor, registrasi, penyimpanan privat,
+ serta proses analisis/otomasi hingga review petugas.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                      22
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+ 10.4 Diagram autonomous agent dan automation engine yang
+ diunggah
+ Diagram kedua menempatkan Orchestrator sebagai supervisor AI Agent Engine yang mengoordinasikan enam
+ agen spesialis. Case Analysis dan RCA dapat berjalan autonomous dalam batas tugas dan izin; agen lain bersifat
+ hybrid. Deterministic Guardrails membatasi semua proses. n8n menjalankan workflow event dan integrasi.
+ Keduanya terhubung melalui Authorized APIs & Event Bus ke PostgreSQL, Redis, Storage, dan RAG/SOP.
+
+ 10.5 Hybrid deployment
+ Identitas, bukti, kunci dan log berada di lingkungan institusi/private cloud sesuai kebijakan. Gateway hanya
+ mengirim konteks minimum yang telah diotorisasi. Bila penggunaan model eksternal dilarang, gunakan model
+ privat yang disetujui atau alur manual. Komponen cloud/institusi, boundary jaringan, model/provider, retensi dan
+ kunci harus ditetapkan bersama pengendali data sebelum pilot.
+
+ 10.6 Integrasi dan pencatatan resmi
+ Integrasi dengan SIMFONI-PPA v3 atau sistem institusi hanya dilakukan jika ada dasar hukum, izin, pemetaan
+ data, pemilik proses, dan perjanjian yang jelas. POLA tidak boleh menciptakan pencatatan ganda. Pertukaran
+ data berizin memerlukan mapping ID, deduplikasi, rekonsiliasi, log akses, dan mekanisme koreksi. Tanpa izin,
+ hanya simulasi dengan data sintetis.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                   23
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ 11. KEAMANAN DATA, PRIVASI, DAN TATA
+ KELOLA
+
+ 11.1 Data classification
+  Kelas data              Contoh                                 Akses dan perlindungan
+
+  Identitas langsung      Nama, TTL, NIK, alamat, nomor          Identity Vault; akses sangat terbatas; tidak dikirim ke
+                          telepon, email.                        LLM.
+
+  Data kasus sensitif     Narasi, kategori, kronologi, risiko,   Pseudonymized Case ID; akses petugas yang
+                          hubungan pihak.                        ditugaskan; konteks minimum untuk AI.
+
+  Bukti                   Foto, dokumen, tangkapan layar,        Private object storage, enkripsi, hash, versioning,
+                          audio, metadata.                       akses berbasis kasus.
+
+  Data operasional        Status, assignment, task ID,           RBAC, audit trail, minimisasi log.
+                          timestamps.
+
+  Data agregat            Statistik dan pola lintas kasus.       Hanya jika diizinkan; ambang agregasi dan small-cell
+                                                                 suppression.
+
+  Data pengetahuan        SOP, peraturan, laporan publik,        Lisensi, sumber, versi, tanggal pembaruan; bukan
+  publik                  publikasi kasus.                       bukti langsung kasus pengguna.
+
+
+ 11.2 Privacy by design
+  • Data minimization: kumpulkan hanya data yang diperlukan untuk tujuan layanan yang dijelaskan.
+  • Identity separation: identitas langsung disimpan terpisah dari narasi dan bukti kasus.
+  • Pseudonymization: gunakan Case ID/kode pengganti; pemetaan ke identitas berada di penyimpanan terbatas.
+  • Encryption: enkripsi saat transit dan tersimpan; kunci dikelola terpisah.
+  • Consent and purpose: catat persetujuan, tujuan, dasar pemrosesan dan pihak penerima.
+  • RBAC: akses berdasarkan institusi, peran, penugasan kasus dan kebutuhan kerja.
+  • Audit trail: catat akses, perubahan, ekspor, aktivitas agen, review dan alasan keputusan.
+  • Retention/deletion: tetapkan retensi, penghapusan, backup dan pemenuhan hak subjek.
+  • Small-cell suppression: sembunyikan kelompok agregat kecil yang berisiko mengidentifikasi individu.
+  • Incident response: deteksi, containment, eskalasi, pemberitahuan dan pemulihan.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                          24
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+ 11.3 Threat model dan skenario uji keamanan
+  Ancaman                  Contoh skenario uji                            Kontrol
+
+  Unauthorized access      Petugas membuka kasus di luar                  RBAC, case-level access, audit, deny-by-default.
+                           penugasannya.
+
+  Identity leakage         Prompt atau log memuat NIK/nama/kontak.        Privacy Gateway, masking, DLP checks,
+                                                                          secret/key separation.
+
+  Cross-tenant leakage     Akun institusi A mencoba membuka data          Tenant isolation, object-level authorization,
+                           institusi B.                                   negative tests.
+
+  Prompt injection         Dokumen bukti memerintahkan agen               Treat documents as untrusted data; tool
+                           membocorkan data atau mengubah status.         allowlist; deterministic policy.
+
+  Privilege escalation     Akun administrator teknis mencoba              Separation of duties; no default case access.
+                           membaca isi laporan.
+
+  Unsafe notification      Email/WA memuat narasi atau detail sensitif.   Minimal message template, approved channel,
+                                                                          no sensitive payload.
+
+  Data retention failure   Data tetap tersimpan setelah masa retensi      Retention job, deletion verification, backup
+                           berakhir.                                      policy.
+
+  Model/provider           Data sensitif dikirim ke API eksternal tanpa   Provider assessment, no direct identity, private
+  leakage                  izin.                                          model/manual fallback.
+
+  Workflow                 Event dikirim ulang dan membuat tindak         Idempotency key, Job ID, retry cap, event audit.
+  replay/duplication       lanjut ganda.
+
+
+ 11.4 Kepatuhan dan pengendali data
+ Rancangan harus ditinjau terhadap UU Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, UU TPKS dan
+ ketentuan perlindungan perempuan/anak, Perpres Nomor 55 Tahun 2024 tentang UPTD PPA, Permen PPPA Nomor
+ 2 Tahun 2022, serta kebijakan internal mitra. Sebelum pilot nyata, harus ditetapkan pengendali/prosesor data,
+ dasar pemrosesan, tujuan, penilaian dampak pelindungan data, retensi, hak subjek, perjanjian pemrosesan, dan
+ penanggung jawab insiden. Bagian ini bukan pendapat hukum; diperlukan review ahli hukum dan perlindungan
+ korban.
+
+ 11.5 Batas kemitraan dan penggunaan data
+ Pemerintah bukan satu-satunya customer dan bukan target pengguna utama yang harus dipaksakan.
+ Pemerintah/UPTD PPA, Komnas Perempuan, Komnas HAM, KPAI, dan Kementerian PPPA dapat
+ menjadi mitra kelembagaan sesuai mandat. Sponsor, donatur, atau mitra strategis tidak otomatis
+ memperoleh akses data korban. Mitra pendamping hanya menerima informasi minimum sesuai
+ persetujuan, mandat, dan otorisasi. Tidak ada monetisasi atau penjualan data korban.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                            25
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ 12. IMPLEMENTASI TEKNIS, KELAYAKAN, DAN
+ ROADMAP MVP 6 BULAN
+
+ 12.1 Technology stack yang diusulkan
+  Lapisan                  Teknologi/komponen                           Fungsi
+
+  Frontend                 Next.js 14, TypeScript, Tailwind CSS         Portal pelapor, dashboard petugas/admin.
+
+  Backend/API              Python 3.12, FastAPI, Pydantic               API, validasi, autentikasi, consent, policy, privacy gateway.
+
+  Database                 PostgreSQL 16                                Pengaduan, kasus, penugasan, status, metadata, audit.
+
+  Cache/queue              Redis                                        Cache, antrean, koordinasi pekerjaan dan backpressure.
+
+  Agent orchestration      LangGraph atau runtime agent yang            Orchestrator, state, agen, retry, tool permissions.
+                           dipilih setelah uji
+
+  Automation               n8n                                          Notifikasi, follow-up, eskalasi, scheduled jobs, monitoring,
+                                                                        recovery.
+
+  Object storage           Private object storage                       Bukti/dokumen terenkripsi dengan hash dan versi.
+
+  Analytics                pandas/scikit-learn                          Tabulasi, statistik dan evaluasi pola.
+
+  Identity/observabilit    OIDC, Docker, OpenTelemetry                  Autentikasi, deployment, telemetry dan monitoring.
+  y
+
+  Testing                  Pytest, Playwright                           Unit, integration, security flow dan UI testing.
+
+
+ 12.2 Kelayakan TELOS
+  Dimensi                 Penilaian dan prasyarat
+
+  Technical               Komponen tersedia; antrean Safety dipisahkan, worker dapat ditambah, RCA batch, bukti berversi dan
+                          retensi terkontrol.
+
+  Economic                Biaya AI, hosting, keamanan, pelatihan, review manusia dan pemeliharaan harus diukur. Manfaat proses
+                          harus sebanding dengan seluruh biaya.
+
+  Legal                   Otorisasi, dasar pemrosesan, penilaian dampak, perjanjian data, dan review hukum.
+
+  Operational             SOP, PIC, petugas piket, jam layanan, kanal bantuan, pelatihan, fallback manual, dan satu pencatatan resmi.
+
+  Schedule                MVP enam bulan bersyarat kapasitas tim, dataset, dan gerbang P0–P2.
+
+
+ 12.3 Roadmap MVP enam bulan
+  Bulan                      Milestone dan pekerjaan                                               Acceptance gate
+
+  1 — Discovery &            Finalisasi SOP, persona, threat model, skema data, label,             Dokumen kebutuhan, alur, data
+  Governance                 kapasitas, protokol uji, dan peran tim.                               model, izin dan test protocol
+                                                                                                   disepakati.
+
+  2 — P0 Foundation          Bangun portal, backend, Case Management, Identity separation,         P0 flow dan kontrol akses lulus uji.
+                             RBAC, audit, Orchestrator.
+
+  3 — Safety + P1            Safety lulus uji risiko; bangun Completeness, Case Analysis,          Safety critical tests lulus; P1 validasi
+                             Evidence Management dan Status Tracking.                              awal.
+
+  4 — P2 Intelligence        RCA, Findings, Verification; uji pola, dukungan bukti, review         P2 hanya jika P0/P1 lulus.
+                             manusia.
+
+  5 — Integration &          Integrasi n8n, UX, security, load test, provider failure, prompt      Tidak ada critical failure; audit
+  Hardening                  injection, manual fallback.                                           keamanan dan beban.
+
+  6 — Evaluation &           Simulasi sintetis, laporan evaluasi, dokumentasi, pelatihan dan       Laporan hasil, daftar isu, keputusan
+  Decision                   keputusan lanjut/tahan.                                               rilis/pilot.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                             26
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+ 12.4 Target performa awal
+  Indikator                               Target usulan
+
+  Kapasitas simulasi                      10 kasus/jam.
+
+  Aturan deterministik                    p95 ≤1 detik.
+
+  LLM per panggilan                       p95 ≤30 detik.
+
+  Analisis kasus                          p95 ≤120 detik.
+
+  Reliability                             Uji lonjakan, antrean, retry, provider failure, dan pemulihan.
+
+
+ 12.5 Integrasi dengan sistem resmi
+ Surat Edaran Kementerian PPPA Nomor 3 Tahun 2025 mengarahkan pencatatan aduan UPTD PPA melalui
+ SIMFONI-PPA v3 sejak 1 Januari 2026. Karena itu, POLA harus menghindari input ganda dan menempatkan
+ integrasi sebagai pekerjaan berizin. Jika integrasi belum diizinkan, uji hanya dengan data sintetis dan jangan
+ mengambil data nyata dari sistem resmi.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                 27
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ 13. KPI, EVALUASI AI, DAMPAK, DAN GERBANG
+ RILIS
+
+ 13.1 Evaluasi komparatif
+ Bandingkan proses manual, rule-based, LLM tunggal, dan multi-agent menggunakan kasus, sumber, serta rubrik
+ yang sama. Penilai tidak mengetahui konfigurasi bila memungkinkan. Lakukan ablation dengan mengganti satu
+ komponen untuk mengukur kontribusinya. Ukur F1, risiko terlewat, dukungan bukti, waktu kerja total termasuk
+ review, token/biaya, latency, dan pemulihan saat gagal. Urutan prioritas: keselamatan, mutu, kemudian efisiensi.
+
+ 13.2 Evaluasi per agen
+  Agen/area           Metrik utama                                      Metode evaluasi
+
+  Orchestrator        Routing accuracy, duplicate execution,            Test event, dependency, retry, idempotency dan fault
+                      permission violation, failed-agent recovery.      injection.
+
+  Safety              Recall risiko tinggi, false negative, false       Skenario keselamatan terkontrol, hard critical-risk set dan
+                      positive, time-to-alert.                          review ahli.
+
+  Completeness        Precision/recall field kosong, relevansi          Gold-standard dataset, review ahli dan usability test.
+                      pertanyaan, jumlah pertanyaan berulang.
+
+  Case Analysis       Ketepatan kronologi, entitas, kategori, konflik   Label manusia, double review, evidence tracing dan error
+                      dan sumber.                                       analysis.
+
+  RCA                 Stabilitas pola, kualitas cluster, robustness,    Pola sintetis terkontrol, kontrol tanpa pola, ablation dan
+                      validitas hipotesis.                              expert review.
+
+  Findings            Evidence citation accuracy, unsupported claim     Audit klaim terhadap bukti asli dan versi sumber.
+                      rate, completeness of caveats.
+
+  Verification        Precision/recall deteksi klaim tidak didukung,    Blind review, verifier berbeda konfigurasi/model, audit
+                      konflik versi, salah tolak/salah terima.          manusia.
+
+  Reliability         Uptime, latency, failed-agent rate, recovery      Load test, fault injection, observability.
+                      time.
+
+  UX & adoption       Task completion, usability, waktu administrasi,   Simulasi workflow dan evaluasi petugas/pengguna.
+                      beban review.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                     28
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+ 13.3 KPI dan target usulan
+  Indikator                     Target usulan                                    Catatan
+
+  Safety recall risiko tinggi   ≥0,95                                            Satu kegagalan kritis pada hard test memblokir
+                                                                                 rilis; target bukan jaminan aman.
+
+  Critical risk missed          0 pada set uji sulit                             Laporkan ukuran sampel dan ketidakpastian.
+
+  Completeness/Case             ≥0,85                                            Kalibrasi baseline dan per kelas.
+  Analysis Macro-F1
+
+  Evidence-supported            ≥95% klaim yang dirilis untuk review didukung    Audit cakupan; klaim kritis tanpa bukti ditolak.
+  claims                        bukti.
+
+  Traceability                  100% klaim yang disajikan memiliki               Tidak menyamarkan hipotesis sebagai fakta.
+                                sumber/versi atau ditandai tidak didukung.
+
+  Waktu administrasi            Turun ≥20% dari baseline manual.                 Hitung seluruh waktu kerja termasuk review.
+
+  Kelengkapan informasi         Naik ≥10 poin persentase.                        Tidak memaksa jawaban yang belum diketahui.
+  relevan
+
+  Pengulangan                   Turun ≥25%.                                      Ukur permintaan ulang yang tercatat.
+  cerita/permintaan
+  informasi
+
+  Eskalasi risiko               Alert ≤60 detik; review ≤15 menit saat layanan   Tenggat hanya berlaku setelah jam layanan dan
+                                aktif.                                           PIC disepakati.
+
+  UX                            ≥80% tugas selesai mandiri pada simulasi.        Target formatif; bukan representatif.
+
+  Access leakage                0 kebocoran akses pada pengujian.                Critical release blocker.
+
+
+ 13.4 Target KPI lama yang perlu dibedakan
+ Master Proposal Brief sebelumnya memuat target diskusi lain seperti case completion ≥85%, information
+ completeness ≥90%, AI classification F1 ≥0,85, evidence citation accuracy ≥95%, uptime ≥99%, dan user
+ satisfaction ≥80%. Angka-angka tersebut berstatus draft dan belum tervalidasi. Jangan menggabungkannya
+ tanpa definisi indikator, periode, baseline, dan metode pengukuran. Gunakan KPI operasional di atas sebagai
+ target usulan awal yang perlu dikalibrasi.
+
+ 13.5 Gerbang rilis
+  • P0: portal, backend, consent, akses, audit dan Safety lulus uji alur dan risiko.
+  • P1: kelengkapan, analisis, bukti dan status lulus validasi; tidak meningkatkan beban pelapor.
+  • P2: RCA, Findings dan Verification hanya diaktifkan setelah P0–P1 lulus.
+  • Rilis diblokir bila terjadi kegagalan kritis keselamatan, kebocoran akses, pelanggaran izin, atau klaim kritis tanpa
+    bukti.
+  • Adopsi berlanjut melalui simulasi → uji AI/UX → review ahli → audit keamanan → pilot berizin → integrasi.
+
+ 13.6 Prinsip pengukuran dampak
+ Dampak diukur pada kualitas proses, dokumentasi, akses, dan beban kerja. POLA tidak
+ mengklaim dapat menurunkan angka kekerasan secara langsung. Evaluasi harus mengukur
+ seluruh waktu kerja, kualitas review, beban petugas, dan pengalaman pengguna, serta
+ memeriksa apakah peningkatan efisiensi tidak mengurangi keselamatan atau pilihan pelapor.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                   29
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ 14. MODEL BISNIS: HYBRID SOCIAL ENTERPRISE
+ FUNDING MODEL
+
+ 14.1 Prinsip model pendanaan final
+ Model final yang dipilih adalah Hybrid Social Enterprise Funding Model tanpa hibah. POLA
+ menggabungkan pendanaan sosial untuk menjaga akses layanan dan pendapatan institusional
+ untuk membiayai implementasi serta operasional perangkat lunak. Pelapor/korban tidak
+ membayar untuk membuat pengaduan. Data korban bukan produk, tidak dijual, dan tidak
+ digunakan sebagai imbalan sponsorship.
+
+ 14.2 Tiga sumber pendanaan
+  Sumber                  Cara kerja                                             Penggunaan dana / nilai bagi mitra
+
+  1. Sponsorship & CSR    Perusahaan membiayai program dengan tujuan,            Pengembangan, pelaksanaan program, pelatihan,
+                          wilayah, durasi, target dan KPI yang jelas; misalnya   akses gratis, keamanan, dan laporan dampak
+                          Safe School Reporting atau Digital Safety & Women      agregat. Sponsor mendapat pengakuan/impact
+                          Protection.                                            report yang disepakati, bukan akses data korban.
+
+  2. Donation &           Donasi satu kali/berkala dan kampanye                  Membiayai akses gratis, operasional layanan,
+  Crowdfunding            crowdfunding melalui kanal yang sah/terverifikasi;     pengembangan, keamanan, dan dukungan
+                          dana dikelola transparan.                              program bagi kelompok yang tidak mampu
+                                                                                 membayar.
+
+  3. Annual License &     Implementation fee satu kali untuk setup,              Pendapatan institusional berulang dari
+  Implementation          konfigurasi, integrasi berizin, onboarding dan         NGO/yayasan, kampus/sekolah, perusahaan,
+                          pelatihan; annual license untuk penggunaan,            lembaga layanan atau instansi sesuai mandat.
+                          pembaruan, pemeliharaan dan dukungan.
+
+
+ 14.3 Mekanisme Sponsorship & CSR
+  • Susun concept note program: masalah, penerima manfaat, lokasi, target, kegiatan, anggaran dan KPI.
+  • Petakan perusahaan teknologi, telekomunikasi, perbankan, pendidikan, dan perusahaan dengan agenda
+    perlindungan anak/perempuan.
+  • Lakukan due diligence sponsor untuk mencegah konflik kepentingan atau reputational risk.
+  • Kontrak mengatur tujuan dana, durasi, penggunaan merek, pelaporan, larangan akses data korban, dan
+    penghentian kerja sama.
+  • Pelaksanaan dilaporkan menggunakan data agregat yang aman; tidak menampilkan identitas atau narasi korban.
+
+ 14.4 Mekanisme Donation & Crowdfunding
+  • Tetapkan tujuan kampanye dan kebutuhan biaya secara spesifik.
+  • Sediakan opsi donasi satu kali dan berkala melalui platform/kanal yang sah.
+  • Pisahkan pembukuan donasi dari pendapatan lisensi dan implementasi.
+  • Publikasikan alokasi dana, laporan penggunaan, dan hasil program.
+  • Donasi tidak menjadi syarat layanan dan tidak diminta dari korban sebagai imbalan bantuan.
+
+ 14.5 Annual License & Implementation
+  Komponen                Mekanisme                        Deliverables
+
+  Implementation Fee      Satu kali saat                   Assessment kebutuhan, konfigurasi, deployment, integrasi berizin,
+                          onboarding/implementasi.         onboarding, pelatihan, uji penerimaan.
+
+  Annual License          Biaya penggunaan tahunan.        Hak penggunaan, pembaruan, pemeliharaan, dukungan teknis,
+                                                           dokumentasi dan pembaruan keamanan.
+
+  Additional Services     Berdasarkan kebutuhan            Integrasi tambahan, modul khusus, pelatihan lanjutan, konfigurasi dan
+                          kontrak.                         evaluasi.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                   30
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+ 14.6 Calon pembayar dan pengguna
+ Pengguna langsung adalah pelapor dan petugas. Calon pelanggan/pembayar dapat berupa NGO/yayasan,
+ organisasi sosial, institusi pendidikan, perusahaan, organisasi perlindungan, atau instansi layanan sesuai mandat.
+ Sponsor dan donatur dapat mendukung program tanpa menjadi pengguna sistem. Pemerintah bukan
+ satu-satunya customer dan bukan satu-satunya target implementasi.
+
+ 14.7 Contoh mekanisme pendanaan yang dapat ditelusuri
+ Peluang pendanaan perlu dibangun berdasarkan praktik yang benar-benar tersedia, bukan asumsi bahwa
+ organisasi tertentu akan mendanai POLA. UNICEF memiliki mekanisme kemitraan sektor swasta; Kitabisa
+ menyediakan mekanisme crowdfunding; LBH APIK dan organisasi sosial lain memiliki program layanan/edukasi
+ dan kanal dukungan publik. Hal tersebut menunjukkan bahwa sponsorship, donasi, dan kerja sama program
+ dapat menjadi jalur yang diteliti. Namun, kesediaan sponsor, donor, dan pelanggan POLA masih perlu dibuktikan
+ melalui outreach.
+
+ 14.8 Batas finansial yang belum ditetapkan
+ Harga lisensi, implementation fee, biaya infrastruktur, model AI, keamanan, dukungan, integrasi, pajak, dan margin belum ditetapkan.
+ Penetapan harga harus didasarkan pada biaya riil, kemampuan organisasi membayar, tingkat layanan, dan manfaat yang terukur.
+ Proposal ini tidak menyatakan proyeksi pendapatan sebagai fakta atau komitmen pembiayaan.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                       31
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ 15. ORGANISASI MITRA DAN IMPLEMENTASI
+ PARTNERSHIP
+
+ 15.1 Prinsip pemilihan mitra
+ Mitra dipilih berdasarkan mandat, pengalaman, kapasitas pendampingan, perlindungan anak/perempuan,
+ dukungan psikososial, keamanan digital, bantuan hukum, jaringan, serta kemampuan implementasi. Daftar
+ berikut merupakan calon mitra potensial, bukan organisasi yang telah menyetujui kerja sama.
+
+  Organisasi              Area relevansi                            Peran potensial bagi POLA
+
+  LBH APIK Indonesia      Bantuan hukum, pendampingan               Knowledge partner untuk SOP, rujukan hukum, hak korban dan
+                          perempuan dan korban kekerasan.           validasi alur.
+
+  Yayasan Pulih           Dukungan psikososial, pemulihan           Validasi komunikasi empatik, protokol rujukan psikososial dan
+                          trauma dan kesehatan mental.              keselamatan.
+
+  ECPAT Indonesia         Perlindungan anak dari eksploitasi        Validasi alur perlindungan anak, risiko digital, dan
+                          seksual dan kekerasan.                    safeguarding.
+
+  PKPA Indonesia          Perlindungan anak dan pemenuhan           Knowledge/implementation partner, edukasi dan uji
+                          hak anak.                                 kebutuhan.
+
+  Yayasan KAKAK           Perlindungan anak dan pencegahan          Validasi pendekatan anak, pendampingan dan desain layanan.
+                          kekerasan.
+
+  UNICEF                  Hak anak dan perlindungan anak.           Strategic/knowledge partner potensial, standar perlindungan
+                                                                    dan jejaring.
+
+  Plan International      Hak anak, kesetaraan gender dan           Program edukasi, jangkauan komunitas dan strategi inklusi.
+                          pemberdayaan.
+
+  Save the Children       Perlindungan dan kesejahteraan anak.      Validasi safeguarding, program implementasi dan dampak.
+
+  UN Women                Kesetaraan gender dan pemberdayaan        Perspektif gender, advokasi dan penguatan program.
+                          perempuan.
+
+  Rifka Annisa            Pendampingan perempuan dan isu            Knowledge partner untuk alur pendampingan dan rujukan.
+                          kekerasan berbasis gender.
+
+  SAFEnet                 Hak digital dan keamanan digital.         Validasi risiko KBGO, bukti digital dan keamanan komunikasi.
+
+
+ 15.2 Mitra kelembagaan potensial
+ Komnas Perempuan, UPTD PPA, KPAI, Komnas HAM, Kementerian PPPA, pemerintah daerah, sekolah/kampus, dan
+ lembaga layanan dapat menjadi mitra kelembagaan atau lokasi pilot sesuai mandat dan kesediaan. Peran tiap
+ institusi harus dibedakan: pengguna layanan, pemilik proses, rujukan, validator SOP, pengendali data, atau mitra
+ program. Tidak semua mitra harus menjadi customer.
+
+ 15.3 Kategori partnership
+  Jenis mitra             Peran                                       Bentuk kontribusi
+
+  Knowledge Partners      Validasi SOP, UX, keselamatan dan           Konsultasi ahli, pelatihan, review skenario, protokol rujukan.
+                          standar penanganan.
+
+  Strategic Partners      Penguatan ekosistem, advokasi, jaringan     Program bersama, edukasi, standardisasi, perluasan akses.
+                          dan program.
+
+  Funding Partners        Pembiayaan program/operasional.             CSR, sponsorship, donasi, kontribusi teknologi/infrastruktur.
+
+  Implementation          Pilot, onboarding, operasional dan          Lokasi pilot, petugas, SOP, feedback, rujukan.
+  Partners                evaluasi.
+
+  Technology Partners     Infrastruktur, keamanan dan                 Cloud, security assessment, integrasi teknis dan dukungan.
+                          konektivitas.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                      32
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+ 15.4 Siklus implementasi partnership
+  Tahap                   Aktivitas                                              Output
+
+  1. Mapping              Petakan organisasi berdasarkan mandat, wilayah,        Longlist dan shortlist.
+                          layanan, reputasi dan kapasitas.
+
+  2. Outreach             Kirim concept note dan minta audiensi.                 Pertemuan, minat awal dan masukan.
+
+  3. Assessment           Nilai kesesuaian mandat, kebutuhan, kesiapan, risiko   Assessment dan rencana kolaborasi.
+                          dan sumber daya.
+
+  4. MoU/PKS + DPA        Sepakati peran, tanggung jawab, data, kerahasiaan,     Dokumen kerja sama dan perjanjian data bila
+                          rujukan, pendanaan dan KPI.                            diperlukan.
+
+  5. Joint Validation     Validasi SOP, alur, bahasa, keselamatan, UX dan        Rekomendasi perbaikan.
+                          protokol rujukan.
+
+  6. Pilot                Uji terbatas dengan PIC, petugas, jam layanan, SOP     Laporan pilot dan evaluasi.
+                          dan mekanisme eskalasi.
+
+  7.                      Jika pilot layak, sepakati lisensi/implementasi atau   Kontrak/komitmen program.
+  Commercial/Program      program CSR/donasi.
+  Agreement
+
+  8. Monitoring &         Pantau KPI, biaya, keamanan, kepuasan, penggunaan      Laporan agregat dan rencana perbaikan.
+  Impact Reporting        dana dan insiden.
+
+  9. Scale-up             Perluas setelah gerbang keselamatan, kualitas dan      Implementasi lebih luas.
+                          kapasitas terpenuhi.
+
+
+ 15.5 Prinsip data dalam kemitraan
+ Sponsor dan donatur hanya menerima laporan agregat dan dampak program. Knowledge partner
+ dapat meninjau SOP atau skenario sintetis. Implementation partner hanya mengakses data yang
+ dibutuhkan sesuai mandat dan perjanjian. Tidak ada akses otomatis ke data korban. Perjanjian harus
+ mengatur tujuan, akses, retensi, kerahasiaan, insiden, larangan penggunaan sekunder, dan
+ penghentian akses.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                              33
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ 16. ROADMAP STRATEGIS 2027–2029 PER
+ KUARTAL
+ Roadmap berikut adalah rencana strategis per kuartal yang menggabungkan pembangunan produk, validasi
+ keselamatan, penelitian kasus, partnership, pendanaan dan komersialisasi. Jadwal bergantung pada kapasitas
+ tim, ketersediaan organisasi mitra, kesiapan data, serta gerbang rilis. Kuartal bukan janji bahwa seluruh target
+ akan tercapai.
+
+  Periode        Fokus                   Aktivitas utama                                         Output/milestone
+
+  2027 Q1        Research &              Finalisasi riset kasus 5 tahun; Real Case KB; label;    Blueprint, daftar kasus tervalidasi
+                 Foundation              synthetic dataset; persona, user journey, threat        awal, data model, protokol uji,
+                                         model, consent, SOP; pemetaan mitra.                    shortlist mitra.
+
+  2027 Q2        MVP Development         Portal, backend/privacy gateway, identity separation,   P0 berjalan di lingkungan uji;
+                                         database, Case Management, Orchestrator, Safety,        kontrol akses dan audit diuji.
+                                         n8n workflows.
+
+  2027 Q3        AI & UX Validation      Completeness, Case Analysis, Evidence, Status;          P0/P1 diuji; laporan kualitas AI,
+                                         evaluasi chatbot, emotional indicators, tujuh agen;     UX, risiko dan perbaikan.
+                                         security testing.
+
+  2027 Q4        P2 & Pilot              RCA, Findings, Verification; uji bukti; MoU/PKS;        P2 lulus gerbang; dokumen pilot
+                 Preparation             pelatihan; persiapan pilot berizin.                     dan rencana implementasi.
+
+  2028 Q1        Limited Pilot           Pilot terbatas dengan mitra; ukur alur, beban review,   Laporan pilot, isu dan
+                                         UX, keselamatan dan keamanan.                           rekomendasi.
+
+  2028 Q2        Partnership & CSR       Perluas pendekatan NGO/yayasan; program                 Partnership pipeline, concept
+                 Program                 sponsorship & CSR; kampanye                             note CSR dan kampanye donasi.
+                                         donation/crowdfunding.
+
+  2028 Q3        Commercial              Hitung biaya, definisi SLA, paket implementation fee    Paket layanan, draft kontrak,
+                 Readiness               dan annual license, onboarding dan dukungan.            model biaya/harga.
+
+  2028 Q4        Multi-Partner           Perluas pilot ke organisasi/institusi lain; uji         Implementasi multi-mitra dan
+                 Deployment              multi-tenant, integrasi berizin dan pelaporan dampak.   evaluasi operasional.
+
+  2029 Q1        Product Optimization    Optimasi latency, biaya komputasi, kualitas agent,      Versi stabil, efisien dan
+                                         keamanan, observability dan support.                    terdokumentasi.
+
+  2029 Q2        Ecosystem Expansion     Perluas jaringan knowledge, strategic, funding dan      Ekosistem mitra lebih luas dan
+                                         implementation partners.                                program berulang.
+
+  2029 Q3        Operational Scaling     Perkuat dukungan, maintenance, monitoring,              Operasi multi-mitra terstandar.
+                                         governance, training dan incident response.
+
+  2029 Q4        Sustainability Review   Evaluasi pendapatan tiga sumber, biaya, retensi,        Laporan keberlanjutan dan
+                                         dampak, kualitas dan rencana jangka panjang.            roadmap berikutnya.
+
+
+ 16.1 Gerbang keputusan tahunan
+  • 2027: layanan nyata tidak boleh berjalan sebelum P0/P1, consent, keamanan, SOP, petugas dan kanal bantuan
+    siap. P2 hanya setelah fondasi lulus.
+  • 2028: scale pilot hanya bila mutu dokumentasi dan beban kerja membaik tanpa input ganda, insiden privasi yang
+    belum ditangani, atau penurunan keselamatan.
+  • 2029: scale-up hanya jika recurring revenue, dukungan operasional, keamanan dan kemitraan cukup untuk
+    menjaga layanan.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                      34
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ 17. LEAN CANVAS POLA
+ Lean Canvas ini merangkum proposisi produk dan model keberlanjutan yang telah diperbarui. Sumber
+ pendapatan mengikuti keputusan terbaru tanpa hibah; sponsorship/CSR, donation/crowdfunding, serta annual
+ license & implementation.
+
+  Komponen                   Isi POLA
+
+  Problem                    Hambatan pelaporan; kronologi parsial; pertanyaan/pengulangan cerita; status tidak jelas; koordinasi
+                             dan analisis bukti terbatas.
+
+  Customer Segments          Pengguna: pelapor dan petugas. Calon pelanggan/pembayar: NGO/yayasan, organisasi sosial, institusi
+                             pendidikan, perusahaan, dan lembaga layanan sesuai mandat.
+
+  Unique Value               Mengubah narasi pengaduan menjadi kronologi dan temuan tertaut bukti dengan pendekatan
+  Proposition                empatik, privasi, dan review manusia.
+
+  Solution                   Portal aman, tujuh tanggung jawab agen, Privacy Gateway, Complaint/Case/Evidence/Follow-up
+                             Management, Status Tracking, n8n.
+
+  Channels                   Portal, workspace petugas, pilot institusi berizin, jaringan NGO/mitra, program CSR, kanal donasi.
+
+  Revenue Streams            Sponsorship & CSR; Donation & Crowdfunding; Annual License & Implementation.
+
+  Cost Structure             AI/komputasi, hosting, storage, keamanan, integrasi, pelatihan, dukungan, pemeliharaan, audit dan
+                             operasional program.
+
+  Key Metrics                Safety recall, evidence accuracy, traceability, kelengkapan, waktu administrasi, pengulangan cerita,
+                             UX, akses dan retensi pelanggan.
+
+  Unfair Advantage           Belum terbukti. Potensi: kurasi kasus berlabel, SOP tervalidasi, arsitektur privacy-by-design, proses
+                             evidence verification, dan kemitraan pendamping.
+
+ Catatan: unfair advantage tidak boleh diklaim sudah dimiliki sebelum dataset, SOP, hasil
+ evaluasi, dan kemitraan benar-benar terbentuk. Harga, unit economics, dan proyeksi pendapatan
+ belum ditetapkan.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                    35
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ 18. RISIKO, BATASAN, DAN KEPUTUSAN YANG
+ MASIH TERBUKA
+  Risiko                  Dampak                            Mitigasi
+
+  Kebocoran               Bahaya terhadap pelapor dan       Identity separation, enkripsi, RBAC, audit, private deployment,
+  identitas/data kasus    hilangnya kepercayaan.            minimisasi konteks.
+
+  AI melewatkan risiko    Keterlambatan                     Safety rules + NLP, conservative escalation, hard tests, human review;
+  kritis                  bantuan/eskalasi.                 critical failure memblokir rilis.
+
+  AI mengarang            Informasi salah masuk ke          Claim-to-evidence, versioning, Verification, uncertainty labels dan
+  kronologi/temuan        petugas.                          human review.
+
+  Bias bahasa/kategori    Kelompok tertentu tidak           Evaluasi per bahasa/kategori, dataset beragam, review ahli dan
+                          dikenali secara setara.           perbaikan iteratif.
+
+  Over-automation         Tindakan di luar                  Authorized APIs, allowlist actions, deterministic guardrails dan human
+                          kewenangan/consent.               approval.
+
+  Penyalahgunaan          Data korban dipakai di luar       Tidak ada online learning otomatis; kurasi, dasar pemrosesan dan
+  data untuk training     tujuan.                           de-identification.
+
+  Sponsor meminta         Konflik kepentingan dan           Kontrak larangan akses; laporan agregat saja.
+  akses data              pelanggaran privasi.
+
+  Workflow/provider       Laporan tertunda atau proses      Queue, retry terbatas, idempotency, monitoring, backup dan manual
+  gagal                   berhenti.                         fallback.
+
+  Pendanaan tidak         Operasional berhenti.             Diversifikasi tiga sumber pendanaan, kontrol biaya dan uji
+  berkelanjutan                                             willingness-to-pay.
+
+  Mitra belum siap        Pilot tertunda atau tidak aman.   Assessment, MoU/PKS, SOP, PIC, pelatihan dan jam layanan sebelum
+                                                            pilot.
+
+
+ 18.1 Keputusan yang sudah ditetapkan
+  • Nama dan positioning POLA sebagai Public Oversight & Complaint Intelligence Platform.
+  • Platform mandiri; bukan sekadar chatbot. Intake dan registrasi adalah fungsi platform/backend, bukan agen
+    tersendiri.
+  • Tujuh tanggung jawab agen dipertahankan: Orchestrator, Safety, Completeness, Case Analysis, RCA, Findings,
+    Verification.
+  • Human oversight untuk risiko, temuan, keputusan kasus dan tindak lanjut.
+  • MVP memakai data sintetis; data kasus nyata dikelola terpisah sebagai knowledge base.
+  • Identitas dipisahkan dari data kasus dan tidak dikirim ke LLM.
+  • Chatbot empatik/adaptif; persona visual opsional; emotional indicators hanya untuk adaptasi komunikasi di
+    belakang layar.
+  • Pendanaan final tanpa hibah: Sponsorship & CSR, Donation & Crowdfunding, Annual License & Implementation.
+  • Roadmap strategis diminta per kuartal.
+
+ 18.2 Hal yang masih harus divalidasi
+  • Finalisasi 30–40 kasus terkurasi dan seluruh sumber primer/statusnya.
+  • Benchmarking sistem pembanding secara fitur demi fitur.
+  • SOP, mandat dan workflow aktual tiap mitra/institusi.
+  • Distribusi final 300 skenario sintetis dan penetapan ground truth oleh ahli.
+  • Model/provider LLM, framework agent, deployment boundary dan biaya aktual.
+  • Penilaian dampak pelindungan data, peran pengendali/prosesor, retensi dan DPA.
+  • Kesediaan organisasi untuk menjadi mitra, pilot, sponsor, donor atau pelanggan.
+  • Biaya implementasi, annual license, SLA, willingness-to-pay dan proyeksi finansial.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                    36
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+ 18.3 Kesimpulan
+ POLA dirancang untuk memperkuat proses pengaduan melalui pelaporan empatik, manajemen kasus, analisis
+ berbantuan AI, intelijen lintas kasus, dan temuan berbasis bukti. Keberhasilan POLA tidak ditentukan oleh jumlah
+ agen atau kecanggihan chatbot, melainkan oleh keselamatan, kendali pelapor, privasi, ketepatan dukungan
+ bukti, manfaat bagi petugas, dan keberlanjutan. Pengembangan harus bertahap dari P0 ke P1 lalu P2,
+ menggunakan data sintetis untuk uji, dan hanya melangkah ke pilot nyata setelah otorisasi serta gerbang
+ keselamatan terpenuhi.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                   37
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ LAMPIRAN A. WORKFLOW, CASE TRACE, DAN
+ MATRIKS AKSES
+
+ A.1 Ringkasan workflow sistem
+  Tahap                             Output dan kontrol
+
+  Registrasi → pemeriksaan          Laporan tersimpan; risiko segera masuk antrean.
+
+  Penugasan → analisis              Petugas ditetapkan; analisis berversi.
+
+  Temuan → verifikasi → review      Klaim tertaut bukti; keputusan manusia.
+
+  Tindak lanjut → status/audit      Status berasal dari tindakan sah; riwayat dicatat.
+
+
+ A.2 Contoh Audit & Agent Trace — data sintetis
+  Agent/event                       Status / kontrol
+
+  SYN-001 · Safety                  Review diperlukan; versi input dan waktu tercatat.
+
+  SYN-001 · Completeness            Waktu kejadian belum diketahui; klarifikasi hanya jika aman.
+
+  SYN-001 · Case Analysis           Draf klaim tertaut N-001 v1 dan E-001 v1.
+
+  SYN-001 · Verification            Isi pesan didukung E-001; identitas pengirim dan waktu belum terbukti.
+
+  Reviewer · Petugas                Tindakan dan alasan dicatat; akses log dibatasi.
+
+
+ A.3 Matriks akses konseptual
+  Peran                     Akses                                               Batas
+
+  Pelapor                   Laporan sendiri, status yang diizinkan, kanal       Tidak dapat melihat laporan orang lain atau
+                            bantuan.                                            data internal.
+
+  Petugas                   Kasus yang ditugaskan, bukti, analisis, tindakan    Tidak dapat membuka kasus di luar
+                            sesuai kewenangan.                                  penugasan.
+
+  Supervisor                Antrean, eskalasi, agregat dan review sesuai        Akses substantif dibatasi kebutuhan tugas.
+                            izin.
+
+  Administrator             Pengguna, role, konfigurasi dan sistem.             Tidak otomatis berhak membaca isi kasus.
+
+  Sponsor/donatur           Laporan dampak agregat dan penggunaan dana.         Tidak memiliki akses ke data korban.
+
+  Knowledge partner         SOP, skenario sintetis, dan materi yang             Tidak memperoleh data kasus nyata tanpa
+                            diizinkan.                                          mandat/izin.
+
+
+ A.4 Contoh urutan layar
+ Pelapor: Complaint Portal → klarifikasi → review/kirim → Complaint Status. Petugas: Operational Dashboard →
+ Case Detail → Evidence Workspace → AI Intelligence → human review dan tindak lanjut. Safety dapat langsung
+ memicu review petugas tanpa menunggu laporan lengkap.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                             38
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ LAMPIRAN B. DIAGRAM ARSITEKTUR YANG
+ DIUNGGAH
+ Diagram berikut merupakan aset visual yang disertakan pengguna. Diagram dipertahankan sebagai referensi
+ visual; uraian teknis dan keputusan final dijelaskan pada Bab 10 dan Bab 11.
+
+
+
+
+                                           Lampiran B1. Flow proses data dan Privacy Gateway.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                          39
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+                                             Lampiran B2. Autonomous Agent Engine dan n8n.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                            40
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ LAMPIRAN C. WIREFRAME DARI DRAFT
+ PROPOSAL ASLI
+ Wireframe berikut berasal dari Draft Proposal POLA yang diberikan pengguna. Wireframe bersifat low-fidelity;
+ seluruh nomor dan isi kasus adalah sintetis. Tampilan harus disesuaikan dengan persona, emotional adaptation,
+ aksesibilitas, privacy by design, dan user journey terbaru.
+
+
+
+
+                          Lampiran C1. Complaint Portal, Operational Dashboard, Case Detail, dan AI Intelligence.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                   41
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+                               Lampiran C2. Complaint Status, Evidence Workspace, peran, dan alur navigasi.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                             42
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+
+ LAMPIRAN D. REFERENSI DAN TAUTAN SUMBER
+
+ D.1 Referensi empiris dan sistem pembanding dari draft
+ [1] Komnas Perempuan. (2026, 6 Maret). Siaran Pers Peluncuran Catatan Tahunan Kekerasan terhadap Perempuan 2025.
+ https://komnasperempuan.go.id/siaran-pers-detail/siaran-pers-komnas-perempuan-peluncuran-catatan-tahunan-kekerasan-terhadap-perempuan-2
+ 025
+ [2] ANTARA. (2022, 7 Maret). Komnas Perempuan: Keterbatasan SDM hambat penanganan kasus kekerasan.
+ https://www.antaranews.com/berita/2744197/komnas-perempuan-keterbatasan-sdm-hambat-penanganan-kasus-kekerasan
+ [3] ANTARA. (2026, 6 Maret). Komnas: “Delayed in justice” banyak terjadi saat istri lapor kekerasan.
+ https://www.antaranews.com/berita/5457931/komnas-delayed-in-justice-banyak-terjadi-saat-istri-lapor-kekerasan
+ [4] ANTARA. (2026, 17 Juli). Pengaduan kekerasan ke Komnas Perempuan tertinggi berasal dari Jakarta.
+ https://www.antaranews.com/berita/5653105/pengaduan-kekerasan-ke-komnas-perempuan-tertinggi-berasal-dari-jakarta
+ [5] Kementerian PPPA. (2025). Laporan Analisis Mendalam Survei Pengalaman Hidup Perempuan Nasional (SPHPN) Tahun 2024.
+ https://www.kemenpppa.go.id/show-pdf/dokumen/detail/laporan-analisis-mendalam-sphpn-tahun-2024
+ [6] UNICEF Indonesia. (2026). Evaluasi Formatif Layanan Perlindungan Terpadu bagi Anak dan Perempuan di Indonesia Tahun 2021–2023.
+ https://www.unicef.org/indonesia/id/perlindungan-anak/laporan/evaluasi-formatif-layanan-perlindungan-terpadu-anak-perempuan-indonesia
+ [7] Kementerian PPPA. SAPA 129 — kanal pengaduan. https://laporsapa129.kemenpppa.go.id/
+ [8] Kementerian PPPA. SIMFONI-PPA — ringkasan data kasus. https://kekerasan.kemenpppa.go.id/ringkasan
+ [9] SP4N-LAPOR! FAQ. https://adminsp4n.lapor.go.id/faq
+ [10] Peraturan Presiden Nomor 55 Tahun 2024 tentang UPTD PPA.
+ [11] Peraturan Menteri PPPA Nomor 2 Tahun 2022 tentang Standar Layanan Perlindungan Perempuan dan Anak.
+ [12] Undang-Undang Republik Indonesia Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi.
+ [13] Autio, C., et al. (2024). Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile (NIST AI 600-1). NIST.
+
+
+ D.2 Sumber kasus Indonesia
+ [ID-1] Polda Papua / Tribratanews Polri. (2024, 7 Maret). Polda Papua Tangkap Guru Pramuka Lakukan Pelecehan.
+ https://tribratanews.polri.go.id/blog/hukum-4/polda-papua-tangkap-guru-pramuka-lakukan-pelecehan-71091
+ [ID-2] KPAI. (2024, 27 Februari). Pengawasan KPAI terhadap Kasus Kekerasan Fisik dan/atau Psikis Anak di Salah Satu Sekolah Swasta di Serpong.
+ https://www.kpai.go.id/publikasi/pengawasan-kpai-terhadap-kasus-kekerasan-fisik-dan-atau-psikis-anak-di-salah-satu-sekolah-swasta-di-serpong-ko
+ ta-tangerang-selatan
+ [ID-3] Komnas Perempuan. (2026, 15 April). Siaran Pers tentang Penyelesaian Dugaan Pelecehan Seksual Berbasis Online di Lingkungan Kampus.
+ https://komnasperempuan.go.id/siaran-pers-detail/siaran-pers-komnas-perempuan-tentang-penyelesaian-dugaan-pelecehan-seksual-berbasis-onlin
+ e-di-lingkungan-kampus
+ [ID-4] IPB University. (2026, April). IPB University Berikan Sanksi Skorsing kepada Pelaku Pelecehan Seksual.
+ https://www.ipb.ac.id/news/index/2026/04/ipb-university-berikan-sanksi-skorsing-kepada-pelaku-pelecehan-seksual/
+ [ID-5] ANTARA. (2025, 18 November). Polisi selidiki kasus dugaan bullying terhadap siswa SMPN 19 Tangsel.
+ https://www.antaranews.com/berita/5248841/polisi-selidiki-kasus-dugaan-bullying-terhadap-siswa-smpn-19-tangsel
+ [ID-6] CNN Indonesia. (2026, 1 Januari). Polisi: Kematian Siswa SMPN 19 Tangsel karena Tumor, Bukan Bullying.
+ https://www.cnnindonesia.com/nasional/20260101144447-12-1312613/polisi-kematian-siswa-smpn-19-tangsel-karena-tumor-bukan-bullying
+ [ID-7] KPAI. (2024, 22 Januari). Pemerintah Bersama Tri Pusat Pendidikan Harus Lebih Optimal Atasi Bullying/Perundungan.
+ https://www.kpai.go.id/publikasi/pemerintah-bersama-tri-pusat-pendidikan-harus-lebih-optimal-turun-tangan-atasi-bullying-perundungan
+ [ID-8] JPPI. (2026, Januari). Hasil Pemantauan JPPI 2025. https://www.new-indonesia.org/wp-content/uploads/2026/01/02-Hasil-Pemantauan-JPPI-202
+ 5_.pdf
+
+
+ D.3 Sumber kasus internasional dan statistik
+ [INT-1] WHO Regional Office for Europe / HBSC. (2024, 27 March). One in six school-aged children experiences cyberbullying.
+ https://www.who.int/europe/news/item/27-03-2024-one-in-six-school-aged-children-experiences-cyberbullying--finds-new-who-europe-study
+ [INT-2] Ministère de l'Éducation nationale (France). (2024, 30 April). Enquête administrative consécutive à l’agression d’une élève du collège
+ Arthur Rimbaud de Montpellier. https://www.education.gouv.fr/igesr/enquete-administrative-consecutive-l-agression-d-une-eleve-du-college-arthur-
+ rimbaud-de-montpellier-465510
+ [INT-3] NSW Ombudsman. (2023/2024). Management of reports of alleged sexually harmful behaviour by students: The case of the Department of
+ Education. https://cmsassets.ombo.nsw.gov.au/assets/Reports/Casebook-July-2024-Investigations-and-complaint-handling-case-studies.pdf
+ [INT-4] South Australian Ombudsman. (2023). Student allegedly sexually assaulted was not adequately supported by high school.
+ https://www.abc.net.au/news/2023-06-27/sa-ombudsman-report-into-alleged-student-sexual-assault/102529672
+ [INT-5] Yonhap News Agency. (2024, 2 September). Police launch preliminary investigation into Telegram over deepfake sex crimes.
+ https://en.yna.co.kr/view/AEN20240902005900315
+ [INT-6] Reuters. (2024, 27 August). South Korea vows tougher stance after outcry over sexual deepfakes in Telegram chatrooms.
+ https://www.reuters.com/world/asia-pacific/south-korea-vows-tougher-stance-after-outcry-over-sexual-deepfakes-telegram-2024-08-27/
+ [INT-7] Reuters. (2025, 20 February). Spanish court sentences ex-soccer boss Rubiales to pay fine over kiss without consent.
+ https://www.reuters.com/world/europe/spanish-court-sentences-ex-soccer-boss-rubiales-pay-fine-over-2025-02-20/
+ [INT-8] Supreme Court of India. (2024). In Re: Alleged Rape and Murder Incident of a Trainee Doctor in R.G. Kar Medical College Hospital, Kolkata
+ and Related Issues. https://api.sci.gov.in/officereport/2024/37351/37351_2024_2024-08-22.pdf
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                                      43
+POLA | PUBLIC OVERSIGHT & COMPLAINT INTELLIGENCE PLATFORM
+
+
+
+ [INT-9] Victorian Ombudsman. (2025, 13 February). Support when children are sexually abused at school: The Department of Education’s
+ response to abuse in a Victorian primary school. https://www.ombudsman.vic.gov.au/our-impact/investigation-reports/support-when-children-are-s
+ exually-abused-at-school/
+
+
+ D.4 Catatan sitasi dan pembaruan
+ Seluruh sumber harus dibuka kembali sebelum dokumen diajukan ke kompetisi atau mitra. Periksa apakah URL
+ masih aktif, tanggal dan judul publikasi tepat, halaman pendukung, serta status kasus terbaru. Untuk kasus anak
+ dan kekerasan seksual, jangan memuat identitas korban, detail grafis, atau informasi yang dapat mengarah pada
+ identifikasi. Jika sumber hanya menyatakan dugaan, dokumen POLA harus tetap memakai kata “dugaan”.
+
+
+ AKHIR DOKUMEN
+                              POLA — Dari pengaduan menjadi temuan berbasis bukti.
+
+
+
+
+Dokumen kerja terintegrasi • Revisi Desember 2026                                                                                                 44
+ LAMPIRAN E. MATRIKS KONSOLIDASI SELURUH PRIORITAS
+ REVISI
+ Lampiran ini memetakan arahan konsultasi, revisi proposal, dan keputusan terbaru ke dalam dokumen utama. Status
+ rancangan/perlu validasi tidak boleh dibaca sebagai hasil implementasi.
+
+  Prioritas                  Arahan dan keputusan yang dipertahankan                             Lokasi / status
+
+  Prioritas 1 —              Penelitian lima tahun terakhir (Desember 2021–Desember              Bab 1–4 dan Lampiran D. Register kasus
+  penelitian kasus dan       2026), Indonesia dan internasional; kategori relevan: kekerasan     merupakan bahan kerja; target kurasi
+  positioning                fisik/psikologis/seksual, bullying, cyberbullying, verbal           30–40 kasus masih perlu diverifikasi.
+                             harassment, sexual harassment, KBGO, diskriminasi, dan
+                             multi-kategori. Catat kasus, negara, tahun, kategori, ringkasan,
+                             respons, outcome/status, statistik pendukung, dan sumber.
+                             Fokus awal layanan tetap perempuan dan anak; perluasan
+                             kategori penelitian tidak otomatis mengubah mandat layanan.
+
+  Prioritas 2 — UX,          Chatbot hangat, menenangkan, tidak menghakimi; narasi               Bab 6, 14–15, 16–17. Calon organisasi
+  chatbot, partnership,      bebas/tidak berurutan; klarifikasi dapat dilewati; persona visual   bukan mitra aktif; pendanaan dan harga
+  pendanaan                  opsional; emotional indicators hanya sinyal komunikasi internal.    belum terkonfirmasi.
+                             Pelapor gratis. Calon pembayar diperluas ke NGO/yayasan,
+                             organisasi sosial, pendidikan, dan swasta; pemerintah mitra
+                             opsional. Pendanaan final tanpa hibah: Sponsorship & CSR,
+                             Donation & Crowdfunding, Annual License & Implementation.
+
+  Prioritas 3 — evaluasi     Evaluasi chatbot, emotional indicators, dan tujuh agen; 300         Bab 7–13 dan Lampiran A–B. Angka
+  AI, dataset, keamanan      skenario sintetis (180 development, 60 validation, 60 test) + 30    dataset dan KPI adalah rancangan/target
+                             hard critical-risk; Real Case Knowledge Base terpisah; identity     uji, bukan capaian.
+                             separation, privacy gateway, enkripsi, RBAC, audit, retensi,
+                             threat model, human review.
+
+  Prioritas 4 — finalisasi   MVP enam bulan dengan gerbang P0–P2; roadmap strategis              Bab 12–18 dan Lampiran A–G. Jadwal
+  dan keberlanjutan          2027–2029 per kuartal hingga pilot, partnership, pendanaan,         bergantung pada kesiapan tim, mitra, izin,
+                             commercial readiness, multi-partner deployment dan scale-up.        dan hasil uji.
+                             Dokumen dilengkapi diagram, wireframe, risiko, referensi, dan
+                             keputusan terbuka.
+
+
+ Klarifikasi atas arahan yang tampak berbeda
+ Ruang lingkup kasus vs. target penerima manfaat. Penelitian kasus diperluas ke semua kategori relevan dan mencakup
+ Indonesia serta luar negeri. Fokus awal layanan tetap perempuan dan anak sesuai arahan akhir konsultasi. Dokumen
+ membedakan cakupan riset/knowledge base yang luas dari fokus awal desain layanan.
+ Target customer. Pengguna langsung adalah pelapor dan petugas. Calon pembayar/pelanggan diperluas ke NGO/yayasan,
+ organisasi sosial, institusi pendidikan, dan swasta. Pemerintah bukan target customer utama; dapat menjadi mitra opsional jika
+ mandat dan perlindungan data jelas.
+ Model pendanaan. Usulan awal mentor yang menyebut yayasan penerima bantuan/open donation telah diperbarui. Model yang
+ dipakai adalah tiga jalur tanpa hibah: Sponsorship & CSR, Donation & Crowdfunding, serta Annual License & Implementation.
+
+
+
+
+POLA | Addendum Konsolidasi Revisi                                                                                                     Addendum 1
+ LAMPIRAN F. PROTOKOL ANALISIS KONTEN PEMBERITAAN
+ Dalam konsultasi, mentor menyarankan agar urgensi masalah juga ditunjukkan melalui data faktual pemberitaan, misalnya
+ proporsi berita yang membahas bullying, pelecehan verbal, atau pelecehan seksual. Rasio belum boleh ditulis sebagai temuan
+ sebelum sampel berita dikumpulkan, dikodekan, dan dihitung.
+
+ F.1 Tujuan analisis
+ Mengukur distribusi isu dalam sampel media selama periode penelitian. Analisis ini melengkapi statistik resmi, tetapi tidak
+ menggantikan survei prevalensi dan tidak mewakili seluruh kejadian di masyarakat.
+
+ F.2 Rancangan protokol
+  Tahap                       Prosedur
+
+  1. Populasi dan periode     Berita media kredibel tentang perempuan/anak dan isu kekerasan, bullying, cyberbullying, verbal
+                              harassment, sexual harassment, serta kategori terkait. Periode: Desember 2021–Desember 2026, atau
+                              periode lebih pendek jika ditetapkan dan dijelaskan.
+
+  2. Sumber dan               Catat media, arsip/mesin pencari, tanggal pencarian, kata kunci Bahasa Indonesia/Inggris, dan kriteria
+  pencarian                   inklusi/eksklusi. Utamakan artikel dengan kronologi dan respons institusi yang dapat diverifikasi.
+
+  3. Deduplikasi              Tandai artikel sama/sindikasi tentang satu kejadian agar tidak dihitung berulang tanpa alasan
+                              metodologis.
+
+  4. Codebook                 Catat ID artikel, media, tanggal, negara, tahun kejadian, kategori utama/sekunder, setting, kelompok
+                              terdampak bila tersedia, status kasus, respons institusi, dan sumber rujukan.
+
+  5. Labeling ganda           Dua penilai mengodekan sampel yang sama secara independen. Ukur kesepakatan (misalnya Cohen’s
+                              kappa) dan selesaikan perbedaan melalui diskusi/ahli.
+
+  6. Hitung rasio             Laporkan jumlah artikel unik dan proporsi tiap kategori terhadap total artikel yang memenuhi kriteria.
+                              Untuk multi-label, jelaskan denominator karena proporsi dapat tidak saling eksklusif.
+
+  7. Batasan                  Media memiliki bias seleksi dan intensitas pemberitaan; jumlah berita bukan ukuran prevalensi, insiden,
+                              atau tingkat risiko populasi.
+
+ F.3 Format hasil setelah pengumpulan data
+  Kategori                         Jumlah artikel           Proporsi             Catatan
+
+  Bullying
+
+  Cyberbullying
+
+  Verbal harassment
+
+  Sexual harassment
+
+  Kekerasan
+  fisik/psikologis/seksual
+
+  KBGO / kekerasan digital
+
+  Kategori lain / multi-kategori
+ Catatan: tabel sengaja kosong. Tidak ada angka “1 dari 10 berita” atau “2 dari 10 berita” yang boleh dimasukkan sebelum
+ pengumpulan dan pengodean dilakukan. Hasil dilaporkan sebagai distribusi pemberitaan dalam sampel, bukan prevalensi
+ kekerasan.
+
+
+
+
+POLA | Addendum Konsolidasi Revisi                                                                                                     Addendum 2
+ LAMPIRAN G. CATATAN KONSULTASI DAN PERSIAPAN
+ KOMPETISI
+ Bagian ini mempertahankan arahan mentor yang relevan bagi pengembangan dan presentasi POLA. Catatan kompetisi
+ dipisahkan dari spesifikasi produk agar tidak dianggap sebagai fitur atau hasil implementasi.
+
+ G.1 Arah penguatan masalah dan storytelling
+  Arahan konsultasi               Penerapan pada POLA
+
+  Akar masalah tidak hanya        Jelaskan kaitan dengan bullying, cyberbullying, pelecehan verbal, pelecehan seksual, kesehatan
+  kekerasan fisik                 mental/tekanan psikologis, dan hambatan pelaporan. Hindari menyamakan kategori atau
+                                  menyimpulkan kausalitas tanpa bukti.
+
+  Dua kunci utama: akar           Untuk juri: bukti empiris, akar masalah, batasan data, dan research gap. Untuk pengguna: simpati,
+  masalah dan empati              empati, kendali, dan keselamatan.
+
+  Fokus penerima manfaat          Pertahankan fokus awal perempuan dan anak sebagaimana arahan akhir konsultasi; cakupan kasus
+                                  penelitian/knowledge base dapat lebih luas.
+
+  Hati-hati pertukaran data       Jangan memosisikan data korban sebagai sumber pengawasan masyarakat atau menjanjikan
+                                  penyaluran data ke kepolisian/pemerintah. Kolaborasi harus berbasis mandat, izin, dan
+                                  perlindungan data.
+
+  UI/UX minimalis                 Chatbot menjadi antarmuka utama yang sederhana; persona tidak boleh menghalangi fungsi inti.
+                                  Dashboard admin dapat dikembangkan sebagai antarmuka petugas terpisah.
+
+  Visual wireframe dan roadmap    Gunakan visual alur, peta, dan diagram yang membantu pemahaman; hindari tabel padat sebagai
+                                  satu-satunya cara menjelaskan proses.
+
+ G.2 Persiapan hackathon 24 jam
+ Mentor menyarankan menyiapkan materi yang boleh dipersiapkan sebelum hari-H, seperti file JSON, struktur data krusial,
+ parameter/prompt AI, skema output, dan blueprint workflow. Saat hackathon, pekerjaan utama diarahkan pada integrasi
+ komponen yang telah dirancang. Semua persiapan harus mengikuti aturan resmi kompetisi; jangan mengasumsikan materi
+ pra-kompetisi diperbolehkan tanpa memeriksa ketentuan panitia.
+
+ G.3 Video penjelasan / pitching lima menit
+ Video pendamping presentasi lima menit sebaiknya menggunakan storytelling dan editing menarik, bukan format pembaca
+ berita, rekaman Zoom statis, atau sekadar screen recording. Alur: gambarkan masalah secara etis; tunjukkan hambatan;
+ perkenalkan POLA; demonstrasikan alur; jelaskan keselamatan/privasi; tutup dengan dampak realistis. Jangan menampilkan
+ identitas atau detail yang dapat mengidentifikasi korban tanpa dasar dan izin sah.
+
+ G.4 Evaluasi setelah kompetisi
+ Mintalah scoreboard/rubrik penilaian dari panitia, baik ketika lolos maupun tidak. Gunakan untuk mengevaluasi analisis
+ masalah, storytelling, UI/UX, desain sistem, dan demonstrasi. Masukan juri adalah feedback, bukan bukti bahwa sistem telah
+ tervalidasi.
+
+ G.5 Checklist sebelum dokumen/pitch final
+  Pemeriksaan             Kriteria selesai
+
+  Bukti dan kasus         Angka, status, tanggal, dan tautan sumber diperiksa; dugaan tidak ditulis sebagai putusan.
+
+  Scope dan positioning   Riset kasus luas; fokus layanan perempuan dan anak; calon pembayar dibedakan dari pelapor.
+
+  AI dan UX               Tujuh agen konsisten; tidak ada Intake Agent; emotional indicators bukan diagnosis; keputusan berisiko
+                          tetap pada manusia.
+
+  Privasi                 Flow identitas/data kasus jelas; identitas tidak dikirim ke LLM; izin dan retensi ditetapkan.
+
+  Pendanaan/partnershi    Tidak ada hibah pada model final; tiga sumber pendanaan jelas; organisasi disebut calon mitra, bukan mitra
+  p                       aktif.
+
+  Evaluasi                Dataset, target KPI, baseline, dan gerbang rilis diberi status rancangan/target uji.
+
+  Pitch                   Storytelling singkat, empatik, berbasis data, tidak mengeksploitasi korban, sesuai batas waktu.
+ Akhir lampiran konsolidasi.
+
+
+
+
+POLA | Addendum Konsolidasi Revisi                                                                                                 Addendum 3
+

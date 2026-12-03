@@ -1,0 +1,40 @@
+.footer {
+  max-width: 1200px;
+  margin: 30px auto 0;
+  border-top: 1px solid var(--hairline);
+  background: var(--paper-deep);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 0 27px;
+  color: var(--ink-soft);
+  font-size: 11px;
+}
+
+.footer > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer i {
+  height: 3px;
+  width: 3px;
+  border-radius: 50%;
+  background: #98a4b6;
+}
+
+.footer > div,
+.footer > a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.demo-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #9277ad;
+}

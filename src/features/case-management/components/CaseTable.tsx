@@ -1,0 +1,59 @@
+import { type Complaint } from "@/entities/complaint/model/types";
+import { Badge } from "@/entities/complaint/ui/ComplaintStatusBadge";
+import { classes } from "@/shared/styles/classes";
+import { ArrowUpRight } from "lucide-react";
+import { NavLink } from "react-router-dom";
+
+export function CaseTable({ visible }: { visible: Complaint[] }) {
+  return (
+    <div className={classes("staff-table-wrap")}>
+      <table>
+        <thead>
+          <tr>
+            <th>Aduan</th>
+            <th>Status</th>
+            <th>Informasi tersedia</th>
+            <th>Penanggung jawab</th>
+            <th>
+              <span className={classes("sr-only")}>Aksi</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {visible.map((r) => (
+            <tr key={r.reference}>
+              <td>
+                <strong>{r.reference}</strong>
+                <p>{r.draft.story}</p>
+              </td>
+              <td>
+                <Badge status={r.status} />
+              </td>
+              <td>
+                <span>{r.draft.photos.length} lampiran</span>
+                <small>
+                  {(r.responses?.length || 0) + (r.supplements?.length || 0)} pelengkapan
+                </small>
+              </td>
+              <td>
+                <span className={classes("staff-owner")}>
+                  {(r.assignee ?? "Nadia").slice(0, 2).toUpperCase()}
+                </span>{" "}
+                {r.assignee ?? "Nadia"}
+              </td>
+              <td>
+                <NavLink
+                  className={classes("staff-open")}
+                  to={"/admin/aduan/" + r.reference}
+                  aria-label={"Tinjau " + r.reference}
+                >
+                  Tinjau <ArrowUpRight size={15} />
+                </NavLink>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}

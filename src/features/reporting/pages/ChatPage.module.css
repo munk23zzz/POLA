@@ -1,0 +1,413 @@
+/* Full-height conversational workspace. The document stays still; messages scroll. */
+
+body:has(.chat-layout) {
+  overflow: hidden;
+}
+
+body:has(.chat-layout) .header {
+  height: 72px;
+  max-width: none;
+  width: 100%;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+body:has(.chat-layout) .footer {
+  display: none;
+}
+
+body:has(.chat-layout) :global(#main) {
+  height: calc(100dvh - 72px);
+  min-height: 0;
+}
+
+.chat-layout.content-shell {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 0;
+}
+
+.chat-layout .chat-rail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 30px 18px 22px;
+  background: transparent;
+  border-right: 1px solid var(--hairline);
+  overflow: auto;
+}
+
+.chat-sidebar-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  padding: 0 12px;
+  margin-bottom: 18px;
+}
+
+.current-chat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-field);
+  font-size: 13px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.current-chat > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--plum);
+  margin-left: auto;
+}
+
+.chat-sidebar-note {
+  font-size: 12px !important;
+  line-height: 1.65 !important;
+  padding: 0 12px;
+  margin-top: 14px;
+}
+
+.chat-sidebar-spacer {
+  flex: 1;
+  min-height: 45px;
+}
+
+.chat-rail .text-button {
+  padding: 9px 12px;
+  font-size: 12px;
+  justify-content: flex-start;
+}
+
+.chat-rail .end-session {
+  margin-top: 4px;
+}
+
+.chat-rail .demo-controls {
+  padding: 15px 12px 0;
+  border-top: 1px solid var(--border);
+  margin-top: 14px;
+  font-size: 11px;
+}
+
+.chat-layout .chat-panel {
+  height: 100%;
+  min-height: 0;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-panel .chat-heading {
+  padding: 18px 32px;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  min-height: 84px;
+  flex-shrink: 0;
+  background: var(--paper);
+}
+
+.chat-heading .ai-avatar {
+  height: 38px;
+  width: 38px;
+  border-radius: 50%;
+  background: var(--plum-wash);
+  border: 1px solid color-mix(in srgb, var(--plum) 26%, transparent);
+  color: color-mix(in srgb, var(--plum) 62%, var(--ink));
+}
+
+.chat-header-controls {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.chat-header-controls > button {
+  font-size: 13px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.chat-panel .chat-notice {
+  background: transparent;
+  text-align: center;
+  border: 0;
+  padding: 0 25px 14px;
+  font-size: 11px;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+
+.chat-panel .messages {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 26px max(32px, calc((100% - 800px) / 2)) 30px;
+  scrollbar-gutter: stable;
+}
+
+/* Asisten: kartu putih berambut dengan sudut kiri-bawah 4px.
+   Pengguna: pil tinta, teks putih. */
+.chat-panel .message {
+  width: fit-content;
+  max-width: min(100%, 66ch);
+  padding: 14px 18px 15px;
+  margin-bottom: 24px;
+  border-radius: var(--r-card) var(--r-card) var(--r-card) 4px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent),
+    0 12px 28px color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.chat-panel .message.assistant p {
+  font-size: 16px;
+  line-height: 1.75;
+  margin-top: 8px;
+}
+
+.chat-panel .message.assistant small {
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+}
+
+.chat-panel .message.user {
+  max-width: min(80%, 58ch);
+  margin-left: auto;
+  padding: 13px 18px;
+  background: var(--ink);
+  border-color: var(--ink);
+  border-radius: var(--r-card) var(--r-card) 4px var(--r-card);
+  box-shadow: none;
+}
+
+.chat-panel .message.user p {
+  font-size: 15px;
+  line-height: 1.65;
+  margin-top: 0;
+  color: var(--surface);
+}
+
+.chat-panel .message.user small {
+  display: none;
+}
+
+.chat-panel .chat-input-area {
+  width: min(864px, 100%);
+  margin: 0 auto;
+  padding: 8px 32px 18px;
+  border: 0;
+  flex-shrink: 0;
+  background: var(--paper);
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+}
+
+.chat-input-area .suggestions {
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chat-input-area .suggestions button {
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  background: var(--surface);
+  border-color: var(--border-strong);
+  border-radius: 999px;
+  color: var(--ink-deep);
+}
+
+.chat-input-area form {
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-panel);
+  padding: 16px 18px 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.chat-panel .chat-input-area textarea {
+  min-height: 52px;
+  max-height: 130px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.chat-input-area .composer-bottom > span {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.chat-input-area .composer-bottom > button {
+  min-height: 44px;
+  font-size: 13px;
+  padding: 0 18px;
+  border-radius: 999px;
+}
+
+/* Tombol kirim nonaktif dijelaskan, bukan sekadar diredupkan: teks bantuan
+   diganti kalimat sebab, lalu tombol tetap di kanan. */
+.chat-input-area .composer-bottom > button:disabled {
+  background: var(--surface-3) !important;
+  color: var(--ink-mute) !important;
+  border-color: var(--border-soft) !important;
+  opacity: 1;
+}
+
+.chat-input-area .composer-bottom:has(> button:disabled) > span {
+  display: none;
+}
+
+.chat-input-area .composer-bottom:has(> button:disabled)::before {
+  content: "Tulis pesan dulu untuk mengirim";
+  margin-right: auto;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.chat-composer-tools {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 11px;
+  color: var(--ink-soft);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.chat-composer-tools > span {
+  text-align: right;
+  padding-top: 3px;
+}
+
+.chat-attachments {
+  max-width: 100%;
+  font-size: 11px;
+}
+
+.chat-attachments summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  min-height: 28px;
+  list-style: none;
+  color: var(--ink);
+}
+
+.chat-attachments[open] {
+  flex: 1;
+}
+
+.chat-attachments[open] + span {
+  display: none;
+}
+
+.chat-attachments .upload {
+  max-height: 130px;
+  overflow: auto;
+  margin: 4px 0;
+}
+
+@media (min-width: 1800px) {
+  .chat-layout.content-shell {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+  .chat-panel .messages {
+    padding-left: max(40px, calc((100% - 880px) / 2));
+    padding-right: max(40px, calc((100% - 880px) / 2));
+  }
+  .chat-panel .chat-input-area {
+    width: 944px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .chat-layout.content-shell {
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+  .chat-layout .chat-rail {
+    padding: 25px 10px;
+  }
+  .chat-panel .chat-heading {
+    padding: 15px 22px;
+  }
+  .chat-panel .messages {
+    padding: 20px 25px;
+  }
+  .chat-panel .chat-input-area {
+    padding: 8px 25px 14px;
+  }
+  .chat-header-controls .pill {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  body:has(.chat-layout) .header {
+    padding: 0 14px;
+  }
+  .chat-layout.content-shell {
+    grid-template-columns: 1fr;
+  }
+  .chat-layout .chat-rail {
+    display: none;
+  }
+  .chat-panel .chat-heading {
+    padding: 12px 16px;
+    min-height: 72px;
+  }
+  .chat-heading .ai-avatar {
+    display: none;
+  }
+  .chat-heading small {
+    max-width: 155px;
+  }
+  .chat-header-controls > button {
+    font-size: 11px;
+    padding: 7px 9px;
+  }
+  .chat-panel .messages {
+    padding: 14px 18px;
+  }
+  .chat-panel .chat-input-area {
+    padding: 8px 16px 12px;
+  }
+  .chat-panel .message.user {
+    max-width: 90%;
+  }
+  .chat-composer-tools > span {
+    max-width: 180px;
+  }
+  .chat-panel .chat-notice {
+    font-size: 10px;
+    padding-bottom: 10px;
+  }
+}

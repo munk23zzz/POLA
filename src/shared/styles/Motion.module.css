@@ -1,0 +1,92 @@
+/* POLA motion contract: feedback only; never delay reporting or safe exit. */
+
+:root {
+  --motion-press: 160ms;
+  --motion-feedback: 200ms;
+  --motion-dialog: 250ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --focus-ring: #547bb0;
+}
+
+:where(button, a, input, textarea, select, summary):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+:where(input, textarea, select) {
+  scroll-margin-block: 24px;
+}
+
+:root[data-input="pointer"] :where(button, .button):not(.quick-exit) {
+  transition:
+    transform var(--motion-press) var(--ease-out),
+    background-color var(--motion-press) ease,
+    border-color var(--motion-press) ease;
+}
+
+:root[data-input="pointer"]
+  :where(button, .button):not(:disabled):not(.quick-exit):active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .staff-table-wrap tbody tr:hover {
+    background: var(--surface-2);
+  }
+  .staff-open:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .text-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.modal {
+  max-height: calc(100dvh - 60px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform-origin: center;
+}
+
+.staff-success {
+  overflow-wrap: anywhere;
+}
+
+:root[data-input="pointer"] .staff-success {
+  transition: opacity var(--motion-feedback) var(--ease-out);
+  opacity: 1;
+}
+
+@starting-style {
+  :root[data-input="pointer"] .staff-success {
+    opacity: 0;
+  }
+}
+
+/* Fast repeated controls and urgent exits remain immediate. */
+
+.quick-exit,
+.tabs button,
+.staff-tabs button,
+.suggestions button {
+  transition: none !important;
+}
+
+.staff-metrics strong {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  :root[data-input="pointer"] :where(button, .button):active {
+    transform: none;
+  }
+}

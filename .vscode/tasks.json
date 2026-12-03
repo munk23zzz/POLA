@@ -1,0 +1,9 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "POLA: Preview", "type": "npm", "script": "dev", "isBackground": true, "problemMatcher": [] },
+    { "label": "POLA: Build", "type": "npm", "script": "build", "group": "build", "problemMatcher": "$tsc" },
+    { "label": "POLA: Unit tests", "type": "npm", "script": "test", "group": "test", "problemMatcher": [] },
+    { "label": "POLA: Browser tests", "type": "npm", "script": "test:e2e", "group": "test", "problemMatcher": [] }
+  ]
+}

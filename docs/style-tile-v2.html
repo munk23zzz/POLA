@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POLA — style tile v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#173B65; --ink-soft:#52667F; --maroon:#8B3046; --teal:#0F5F5A; --gold:#C9A227;
+    --paper:#FAF8F3; --paper-deep:#F1EDE3; --hairline:#E2DDD2; --white:#fff;
+    --r-field:10px; --r-card:16px; --r-panel:22px;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;padding:34px 30px 44px}
+  .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+  h2.sec{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin:40px 0 14px;padding-top:18px;border-top:1px solid var(--hairline)}
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:end;position:relative;padding:6px 0 4px}
+  .hero h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:56px;line-height:1.02;letter-spacing:-.015em;margin:10px 0 14px;text-wrap:balance}
+  .hero h1 em{font-style:italic;background:linear-gradient(92deg,var(--ink) 10%,var(--maroon) 78%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--ink-soft);font-size:16px;line-height:1.65;max-width:44ch;margin:0}
+  .dotgrid{position:absolute;inset:auto -30px -18px auto;width:220px;height:150px;background-image:radial-gradient(var(--ink) 1px,transparent 1px);background-size:16px 16px;opacity:.07;pointer-events:none}
+  .art{position:relative;border-left:1px solid var(--hairline);padding-left:26px}
+  .art svg{display:block;width:100%;height:auto;opacity:.9}
+  .bars{display:flex;gap:4px;align-items:flex-end;height:30px}
+  .bars i{display:block;width:8px;background:var(--ink);border-radius:4px}
+  .bars i:nth-child(1){height:18px;transform:rotate(-8deg)}
+  .bars i:nth-child(2){height:26px}
+  .bars i:nth-child(3){height:14px;transform:rotate(8deg)}
+  /* buttons */
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn{appearance:none;border:1px solid transparent;height:44px;padding:0 18px;border-radius:999px;font:500 15px/1 Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform 160ms var(--ease),background-color 160ms var(--ease),border-color 160ms var(--ease)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{background:#123152}
+  .btn-accent{background:var(--maroon);color:#fff}
+  .btn-ghost{background:transparent;border-color:var(--hairline);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--ink-soft)}
+  .btn-quiet{background:transparent;color:var(--maroon);text-decoration:underline;text-underline-offset:4px;padding:0 6px}
+  /* cards */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:var(--white);border:1px solid var(--hairline);border-radius:var(--r-card);padding:18px;box-shadow:0 1px 2px rgba(23,59,101,.05),0 16px 40px rgba(23,59,101,.06)}
+  .card.deep{background:var(--paper-deep);box-shadow:none}
+  .card h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:24px;margin:0 0 6px}
+  .small{font-size:13px;color:var(--ink-soft);line-height:1.55}
+  /* field */
+  .field{border:1px solid #C9D2DE;border-radius:var(--r-field);padding:14px 16px;background:#fff;font-size:15px;color:var(--ink-soft)}
+  .field strong{display:block;color:var(--ink);font-weight:500;font-size:15px;margin-bottom:2px}
+  /* chips + status */
+  .chip{font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--hairline);background:#fff;color:var(--ink)}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:999px}
+  .pill.risk{background:#F7E9EA;color:var(--maroon)}
+  .pill.ok{background:#E8F1EE;color:var(--teal)}
+  .pill.unk{background:var(--paper-deep);color:var(--ink-soft)}
+  .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+  /* chat */
+  .chat{display:grid;gap:10px;max-width:520px}
+  .bub{max-width:86%;padding:12px 14px;border-radius:14px;font-size:14.5px;line-height:1.55}
+  .bub.ai{background:#fff;border:1px solid var(--hairline);border-bottom-left-radius:4px}
+  .bub.me{background:var(--ink);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+  /* type scale */
+  .scale div{display:flex;align-items:baseline;gap:16px;padding:8px 0;border-bottom:1px dashed var(--hairline)}
+  .scale span:first-child{width:120px;font-size:12px;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase}
+  .t-hero{font-family:"Instrument Serif",serif;font-size:44px;line-height:1}
+  .t-h2{font-family:"Instrument Serif",serif;font-size:30px;line-height:1.1}
+  .t-body{font-size:16px}
+  .t-small{font-size:13px;color:var(--ink-soft)}
+  .t-label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+  .num{font-variant-numeric:tabular-nums}
+  /* palette */
+  .pal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .sw{border-radius:12px;padding:14px 12px;border:1px solid var(--hairline);min-height:92px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px}
+  .sw b{display:block;font-size:13px;margin-bottom:2px}
+  /* motion demo */
+  .demo{display:flex;gap:14px;align-items:center}
+  .reveal{opacity:0;transform:translateY(14px);animation:rise 420ms cubic-bezier(.22,.61,.36,1) forwards}
+  .reveal:nth-child(2){animation-delay:70ms}
+  .reveal:nth-child(3){animation-delay:140ms}
+  @keyframes rise{to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  @media (max-width:760px){.hero{grid-template-columns:1fr}.hero h1{font-size:40px}.pal{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Style tile · Quiet Confidence v2</div>
+  <div class="hero">
+    <div>
+      <div class="kicker" style="color:var(--maroon)">Portal pelapor perempuan &amp; anak</div>
+      <h1>Ada ruang<br>untuk <em>ceritamu.</em></h1>
+      <p>Tidak perlu tahu harus mulai dari mana. Ceritakan yang siap kamu sampaikan, sisanya bisa menyusul.</p>
+      <div class="row" style="margin-top:20px">
+        <button class="btn btn-primary">Mulai bercerita →</button>
+        <button class="btn btn-ghost">Buka panduan</button>
+        <button class="btn btn-quiet">Keluar cepat</button>
+      </div>
+    </div>
+    <div class="art">
+      <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+      <svg viewBox="0 0 300 210" role="img" aria-label="Ilustrasi: narasi menjadi bukti">
+        <circle cx="150" cy="105" r="96" fill="none" stroke="#173B65" stroke-opacity=".12"/>
+        <circle cx="150" cy="105" r="66" fill="none" stroke="#173B65" stroke-opacity=".18" stroke-dasharray="3 6"/>
+        <rect x="88" y="62" width="96" height="120" rx="14" fill="#fff" stroke="#E2DDD2"/>
+        <path d="M104 86h64M104 104h64M104 122h42" stroke="#C9D2DE" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="164" cy="158" r="11" fill="#E8F1EE"/>
+        <path d="M159 158l3.5 3.5 6-7" stroke="#0F5F5A" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <rect x="196" y="48" width="58" height="58" rx="16" fill="#8B3046" fill-opacity=".08" stroke="#8B3046" stroke-opacity=".25"/>
+        <rect x="212" y="64" width="26" height="26" rx="7" fill="#8B3046" fill-opacity=".18"/>
+        <circle cx="52" cy="150" r="18" fill="#C9A227" fill-opacity=".18"/>
+      </svg>
+      <div class="small" style="margin-top:8px">Ornamen: garis pola + kertas. Bukan blob acak.</div>
+    </div>
+    <div class="dotgrid"></div>
+  </div>
+
+  <h2 class="sec">Palet (kontras diukur terhadap #FAF8F3)</h2>
+  <div class="pal">
+    <div class="sw" style="background:#173B65;color:#fff"><b>--ink</b>10.7:1 · teks</div>
+    <div class="sw" style="background:#52667F;color:#fff"><b>--ink-soft</b>5.55:1</div>
+    <div class="sw" style="background:#8B3046;color:#fff"><b>--maroon</b>7.58:1 · aksen</div>
+    <div class="sw" style="background:#0F5F5A;color:#fff"><b>--teal</b>7.05:1 · aman</div>
+    <div class="sw" style="background:#FAF8F3"><b>--paper</b>kanvas</div>
+    <div class="sw" style="background:#F1EDE3"><b>--paper-deep</b>section</div>
+    <div class="sw" style="background:#E2DDD2"><b>--hairline</b>1px</div>
+    <div class="sw" style="background:#C9A227;color:#20260f"><b>--gold</b>2.28:1 · dekoratif</div>
+  </div>
+
+  <h2 class="sec">Tipografi</h2>
+  <div class="scale">
+    <div><span>display 56</span><span class="t-hero">Instrument Serif</span></div>
+    <div><span>heading 30</span><span class="t-h2">Dari cerita ke bukti</span></div>
+    <div><span>body 16</span><span class="t-body">Petugas meninjau, bukan algoritma yang memutuskan.</span></div>
+    <div><span>label 12</span><span class="t-label">Status · diperbarui 09.20</span></div>
+    <div><span>tabular</span><span class="num t-body">1.240 · 98% · 20.00</span></div>
+  </div>
+
+  <h2 class="sec">Permukaan, status, dan kontrol</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Kartu di atas kertas</h3>
+      <p class="small">Border 1px + dua lapis bayangan tipis. Radius 16. Tanpa gradient dekoratif.</p>
+      <div class="row" style="margin-top:12px"><span class="pill risk"><i class="dot"></i>Perlu tinjauan risiko</span><span class="pill ok"><i class="dot"></i>Aman</span><span class="pill unk"><i class="dot"></i>Belum diketahui</span></div>
+    </div>
+    <div class="card deep">
+      <h3>Kolom isian</h3>
+      <div class="field"><strong>Waktu kunjungan</strong>Belum diketahui · kamu bisa mengisi nanti</div>
+      <div class="row" style="margin-top:12px"><span class="chip on">Semua</span><span class="chip">Risiko</span><span class="chip">Belum ditugaskan</span></div>
+    </div>
+  </div>
+
+  <h2 class="sec">Percakapan</h2>
+  <div class="chat">
+    <div class="bub ai">Aku asisten simulasi, bukan pengambil keputusan. Kamu boleh melewati pertanyaan ini.</div>
+    <div class="bub me">Saya menerima pesan bernada ancaman setelah kunjungan.</div>
+    <div class="bub ai">Dicatat sebagai keterangan. Waktunya tetap “belum diketahui” — tidak akan aku tebak.</div>
+  </div>
+
+  <h2 class="sec">Motion (420ms reveal, stagger 70ms, hover −2px)</h2>
+  <div class="demo">
+    <div class="reveal"><button class="btn btn-primary">Muncul 1</button></div>
+    <div class="reveal"><button class="btn btn-accent">Muncul 2</button></div>
+    <div class="reveal"><button class="btn btn-ghost">Muncul 3</button></div>
+  </div>
+  <p class="small" style="margin-top:12px">Coba arahkan kursor dan klik. Dengan <code>prefers-reduced-motion</code>, semua langsung tampil tanpa gerak.</p>
+</div>
+</body>
+</html>

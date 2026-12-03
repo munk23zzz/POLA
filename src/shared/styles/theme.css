@@ -1,0 +1,50 @@
+/* Lapisan tema bersama — dimuat setelah token & tipografi.
+   Aturan di sini hanya menyentuh kanvas, judul, dan detail tipografi yang
+   berlaku untuk SEMUA halaman user maupun admin. Ukuran per halaman tetap
+   diatur modul CSS masing-masing; yang disamakan adalah keluarga huruf,
+   warna tinta, dan permukaan. */
+
+body {
+  background: var(--paper);
+  color: var(--text);
+}
+
+#main {
+  background: var(--paper);
+}
+
+/* Judul halaman memakai satu display face di seluruh aplikasi.
+   Ukuran tetap berasal dari modul (h1 spesifik halaman menang karena
+   spesifisitas kelas), jadi hierarki per layar tidak berubah. */
+h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+h2,
+h3 {
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+
+/* Angka di tabel, KPI, dan waktu selalu tabular agar kolom tidak goyang. */
+table,
+time,
+output {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Permukaan standar untuk kartu/panel yang belum punya bayangan sendiri. */
+:where(.card, .staff-card, .panel) {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-card);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--plum) 28%, transparent);
+  color: var(--ink);
+}

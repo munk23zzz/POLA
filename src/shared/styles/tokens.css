@@ -1,0 +1,55 @@
+:root {
+  font-family: Inter, Inter, system-ui, sans-serif;
+  color: #202638;
+  background: #fff;
+  font-synthesis: none;
+  --navy: #173b65;
+  --muted: #536176;
+  --border: #dce3ec;
+  --lavender: #f0ebf8;
+  --maroon: #8b3046;
+  /* Quiet Confidence v2 — lihat docs/REFERENSI-VISUAL-V4.md */
+  --ink: #173b65;
+  --ink-soft: #52667f;
+  --accent: #8b3046;
+  --safe: #0f5f5a;
+  --gold: #c9a227;
+  --paper: #faf8f3;
+  --paper-deep: #f1ede3;
+  --hairline: #e2ddd2;
+  --display: "POLA Display", Georgia, "Times New Roman", serif;
+  --r-field: 10px;
+  --r-card: 16px;
+  --r-panel: 22px;
+  --shadow-card: 0 1px 2px rgb(23 59 101 / 5%), 0 16px 40px rgb(23 59 101 / 6%);
+  /* Token semantik — dipakai seluruh halaman user & admin */
+  --text: #202638;
+  --ink-deep: #27384e;
+  --ink-mute: #77859b;
+  --ink-faint: #a6b4c6;
+  --surface: #fff;
+  --surface-2: #f8fafc;
+  --surface-3: #f3f6fa;
+  --surface-sunken: #edf0f5;
+  --border-soft: #e8edf3;
+  --border: #dce3ec;
+  --border-strong: #c6cfde;
+  --plum: #8f79a8;
+  --plum-soft: #b4a3c7;
+  --plum-wash: #f0ebf8;
+  --success: #256344;
+  --success-wash: #eaf5ef;
+  --info: #496dad;
+  --danger-border: #e0bcc5;
+  --danger-wash: #fff9fa;
+  --r-sm: 8px;
+  --r-md: 12px;
+}
+
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}

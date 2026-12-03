@@ -1,0 +1,315 @@
+import { useSessionState } from "@/app/providers/SessionProvider";
+import { Bot, Cat, Flower2, HeartHandshake } from "lucide-react";
+import { questions } from "@/demo/conversation-script";
+import { type Draft } from "@/entities/complaint/model/types";
+import { Upload } from "@/features/reporting/components/EvidenceUpload";
+import { classes } from "@/shared/styles/classes";
+import {
+  ArrowRight,
+  ArrowUp,
+  ArrowUpRight,
+  ImagePlus,
+  MessageCircle,
+  Sparkles,
+} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+export function Chat({
+  draft,
+  setDraft,
+  end,
+}: {
+  draft: Draft;
+  setDraft: (d: Draft) => void;
+  end: () => void;
+}) {
+  const nav = useNavigate();
+  const { persona } = useSessionState();
+  const PersonaIcon =
+    persona === "Robot"
+      ? Bot
+      : persona === "Hewan"
+        ? Cat
+        : persona === "Ilustrasi"
+          ? Flower2
+          : HeartHandshake;
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [fail, setFail] = useState(false);
+  const [simulate, setSimulate] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const endRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const follow = useRef(true);
+  const [showLatest, setShowLatest] = useState(false);
+  useEffect(() => {
+    if (follow.current && scrollRef.current)
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+  }, [draft.messages, busy]);
+  const [step, setStep] = useState(
+    draft.messages.filter((m) => m.role === "user").length - 1,
+  );
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
+  function send(value = text) {
+    if (!value.trim() || busy) return;
+    follow.current = true;
+    const v = value.trim();
+    setText("");
+    setFail(false);
+    const next = {
+      ...draft,
+      source: "chat" as const,
+      messages: [...draft.messages, { role: "user" as const, text: v }],
+    };
+    if (!draft.story) next.story = v;
+    else if (step >= 4) next.story = draft.story + "\n\n" + v;
+    else if (step === 1) {
+      if (["Korban", "Pendamping", "Keluarga", "Saksi"].includes(v)) next.role = v;
+      else if (v !== "Lewati pertanyaan") next.story = draft.story + "\n\n" + v;
+    } else if (step === 2) next.time = v;
+    else if (step === 3) next.location = v;
+    if (
+      draft.story &&
+      step === 0 &&
+      !["Ya, aman", "Tidak yakin", "Lewati pertanyaan"].includes(v)
+    )
+      next.story = draft.story + "\n\n" + v;
+    if (v === "Lewati pertanyaan") {
+      if (step === 2) next.time = "Belum diketahui";
+      if (step === 3) next.location = "Belum diketahui";
+    }
+    setDraft(next);
+    setBusy(true);
+    timer.current = setTimeout(() => {
+      setBusy(false);
+      if (simulate) {
+        setFail(true);
+        setSimulate(false);
+        return;
+      }
+      const nextStep = step + 1;
+      let reply =
+        questions[nextStep] ||
+        "Terima kasih. Anda dapat memeriksa cerita pada tinjauan. Identitas bersifat opsional dalam demo. Ringkasan ini dapat Anda perbaiki sebelum mengirim.";
+      if ((step === 0 && v !== "Ya, aman") || /ancam|tidak aman|takut/i.test(v))
+        reply =
+          "Anda boleh berhenti kapan saja atau menggunakan Keluar Cepat. POLA demo bukan layanan darurat. " +
+          (questions[nextStep] || "Anda dapat meninjau cerita jika ingin melanjutkan.");
+      setDraft({
+        ...next,
+        messages: [...next.messages, { role: "assistant", text: reply }],
+      });
+      setStep(nextStep);
+    }, 450);
+  }
+  const chips =
+    step === 0
+      ? ["Ya, aman", "Tidak yakin"]
+      : step === 1
+        ? ["Korban", "Pendamping", "Keluarga", "Saksi"]
+        : step === 2
+          ? ["Belum ingat", "Sekitar minggu lalu"]
+          : step === 3
+            ? ["Belum ingin menjelaskan"]
+            : [];
+  return (
+    <div className={classes("content-shell chat-layout")}>
+      <aside className={classes("chat-rail")}>
+        <div className={classes("chat-sidebar-title")}>Percakapan</div>
+        <div className={classes("current-chat")}>
+          <MessageCircle size={17} />
+          Cerita sementara
+          <span />
+        </div>
+        <p className={classes("chat-sidebar-note")}>
+          Percakapan ini belum menjadi aduan terdaftar.
+        </p>
+        <button
+          className={classes("text-button")}
+          onClick={() => nav("/user/personalisasi")}
+        >
+          Ubah teman visual
+        </button>
+        <div className={classes("chat-sidebar-spacer")} />
+        <button className={classes("text-button")} onClick={() => nav("/user/bantuan")}>
+          Tentang percakapan ini <ArrowUpRight size={15} />
+        </button>
+        <button className={classes("text-button end-session")} onClick={end}>
+          Akhiri sesi
+        </button>
+        <details className={classes("demo-controls")}>
+          <summary>Kontrol demo</summary>
+          <label>
+            <input
+              type="checkbox"
+              checked={simulate}
+              onChange={(e) => setSimulate(e.target.checked)}
+            />
+            Simulasikan respons gagal
+          </label>
+        </details>
+      </aside>
+      <section className={classes("chat-panel")}>
+        <div className={classes("chat-heading")}>
+          <span className={classes("ai-avatar")}>
+            <PersonaIcon size={21} />
+          </span>
+          <div>
+            <strong>Asisten AI POLA · {persona}</strong>
+            <small>Simulasi percakapan · Bukan petugas manusia</small>
+          </div>
+          <div className={classes("chat-header-controls")}>
+            <span className={classes("pill")}>Sementara</span>
+            <button
+              disabled={!draft.story.trim() || busy}
+              onClick={() => nav("/user/lapor/tinjau")}
+            >
+              Tinjau aduan <ArrowRight size={16} />
+            </button>
+          </div>
+        </div>
+        <div className={classes("chat-notice")}>
+          Kirim pesan belum mendaftarkan aduan. Anda dapat meninjau sebelum mengirim.
+        </div>
+        <div
+          ref={scrollRef}
+          onScroll={() => {
+            const el = scrollRef.current;
+            if (el) {
+              follow.current = el.scrollHeight - el.scrollTop - el.clientHeight < 90;
+              setShowLatest(!follow.current);
+            }
+          }}
+          className={classes("messages")}
+          role="log"
+          aria-label="Percakapan sementara"
+          aria-live="polite"
+          aria-relevant="additions"
+        >
+          {draft.messages.length === 0 && (
+            <div className={classes("message assistant")}>
+              <small>Asisten AI POLA</small>
+              <p>
+                Anda dapat mulai dengan hal yang ingin Anda sampaikan. Saya membantu
+                merapikan informasi, dan Anda menentukan langkah berikutnya.
+              </p>
+            </div>
+          )}
+          {draft.messages.map((m, i) => (
+            <div key={i} className={classes("message " + m.role)}>
+              <small>{m.role === "user" ? "Anda" : "Asisten AI POLA"}</small>
+              <p>{m.text}</p>
+            </div>
+          ))}
+          {busy && (
+            <div className={classes("processing")} role="status">
+              Menyiapkan respons demo…
+            </div>
+          )}
+          {fail && (
+            <div className={classes("notice error")} role="alert">
+              Respons belum tersedia. Cerita Anda tetap ada pada sesi ini.
+              <button
+                onClick={() => {
+                  setFail(false);
+                  const nextStep = step + 1;
+                  setStep(nextStep);
+                  setDraft({
+                    ...draft,
+                    messages: [
+                      ...draft.messages,
+                      {
+                        role: "assistant",
+                        text:
+                          questions[nextStep] ||
+                          "Anda dapat melanjutkan ke tinjauan dan memperbaiki ringkasan.",
+                      },
+                    ],
+                  });
+                }}
+              >
+                Coba lagi
+              </button>
+            </div>
+          )}
+          <div ref={endRef} />
+        </div>
+        <div className={classes("chat-input-area")}>
+          {showLatest && (
+            <button
+              className={classes("quiet")}
+              onClick={() => {
+                if (scrollRef.current)
+                  scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+                follow.current = true;
+                setShowLatest(false);
+              }}
+            >
+              Pesan terbaru ↓
+            </button>
+          )}
+          <div className={classes("suggestions")}>
+            {!busy &&
+              [...chips, ...(step >= 0 && step < 4 ? ["Lewati pertanyaan"] : [])].map(
+                (c) => (
+                  <button key={c} onClick={() => send(c)}>
+                    {c}
+                  </button>
+                ),
+              )}
+          </div>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              send();
+            }}
+          >
+            <label className={classes("sr-only")} htmlFor="chat-message">
+              Pesan Anda
+            </label>
+            <textarea
+              id="chat-message"
+              maxLength={4000}
+              placeholder="Tulis pesan Anda…"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+                  e.preventDefault();
+                  send();
+                }
+              }}
+            />
+            <div className={classes("composer-bottom")}>
+              <span>Enter kirim · Shift + Enter baris baru</span>
+              <button className={classes("primary")} disabled={!text.trim() || busy}>
+                Kirim pesan <ArrowUp size={17} />
+              </button>
+            </div>
+          </form>
+          <div className={classes("chat-composer-tools")}>
+            <details className={classes("chat-attachments")}>
+              <summary>
+                <ImagePlus size={16} />
+                Lampiran foto {draft.photos.length > 0 && `(${draft.photos.length})`}
+              </summary>
+              <Upload draft={draft} setDraft={setDraft} />
+            </details>
+            <span>Simulasi percakapan. Periksa isi sebelum mengirim.</span>
+          </div>
+          <div className={classes("mobile-chat-actions")}>
+            <button onClick={() => nav("/user/lapor/formulir")}>
+              Lanjut lewat formulir
+            </button>
+            <button onClick={end}>Akhiri sesi</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

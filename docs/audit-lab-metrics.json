@@ -1,0 +1,21 @@
+{
+  "note": "Local Chromium development-server sample; no production CWV or field INP claim.",
+  "results": [
+    {
+      "route": "/user",
+      "lcp": 220,
+      "cls": 0.003940815096464013,
+      "interactions": []
+    },
+    {
+      "route": "/admin",
+      "lcp": 92,
+      "cls": 0.00013478813014403292,
+      "interactions": [
+        32,
+        32,
+        32
+      ]
+    }
+  ]
+}

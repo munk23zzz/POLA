@@ -1,0 +1,161 @@
+/* Proposal final: restrained paper motif, consistent demo actions. */
+
+.alternate {
+  flex-wrap: wrap;
+}
+
+.alternate .demo-story {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.demo-controls button + button {
+  margin-top: 10px;
+}
+
+@media (min-width: 1024px) {
+  .alternate > span {
+    flex-basis: 100%;
+  }
+  .alternate {
+    gap: 10px 18px;
+  }
+  .alternate button {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    gap: 8px;
+    padding: 12px 16px;
+  }
+  .header nav {
+    display: none;
+  }
+  .header-actions {
+    gap: 5px;
+  }
+  .header-actions .quiet {
+    font-size: 11px;
+    padding: 6px;
+  }
+  .quick-exit {
+    padding: 9px;
+    font-size: 11px;
+  }
+  .hero-content h1 {
+    font-size: 40px;
+  }
+  .alternate {
+    gap: 14px;
+  }
+  .review-layout {
+    min-width: 0;
+  }
+  .credential-card code {
+    overflow-wrap: anywhere;
+  }
+  .chat-input-area .composer-bottom > span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.hero-art .art-tag {
+  display: none;
+}
+
+/* UX audit: retain navigation and essential actions on narrow screens. */
+
+.mobile-menu-toggle,
+.mobile-chat-actions {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .header {
+    position: relative;
+    gap: 8px;
+    padding: 0 14px;
+    height: 72px;
+  }
+  .header .mobile-menu-toggle {
+    display: inline-flex;
+    margin-left: auto;
+    font-size: 12px;
+    padding: 8px;
+    min-height: 40px;
+  }
+  .header .public-nav {
+    display: none;
+  }
+  .header .public-nav.is-open {
+    display: flex;
+    position: absolute;
+    top: 71px;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    padding: 16px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--hairline);
+    border-radius: 0 0 var(--r-card) var(--r-card);
+    box-shadow: var(--shadow-card);
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .header .header-actions {
+    margin-left: 0;
+    gap: 4px;
+  }
+  .header .logo {
+    font-size: 26px;
+  }
+  .header .logo-symbol {
+    width: 24px;
+  }
+  .header .demo-brand {
+    display: none;
+  }
+  .header .header-actions .quiet {
+    font-size: 10px;
+    padding: 6px;
+    gap: 3px;
+  }
+  .header .quick-exit {
+    font-size: 10px;
+    padding: 8px;
+    gap: 4px;
+  }
+  .mobile-chat-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 7px;
+  }
+  .mobile-chat-actions button {
+    font-size: 11px;
+    min-height: 40px;
+    padding: 4px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    color: var(--ink);
+    background: var(--surface);
+  }
+  .chat-composer-tools {
+    margin-top: 5px;
+  }
+  .chat-panel .chat-input-area {
+    padding-bottom: 8px;
+  }
+}
