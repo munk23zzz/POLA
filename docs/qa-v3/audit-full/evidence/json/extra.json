@@ -1,0 +1,72 @@
+{
+ "expiry": {
+  "path": "/user/riwayat",
+  "h1": "Lanjutkan langkah\nyang sudah dimulai.",
+  "hasRef": false,
+  "url": "http://127.0.0.1:5199/user/riwayat",
+  "navs": [
+   "/user/riwayat",
+   "/user/riwayat",
+   "/user/aduan/POLA-DEMO-2026",
+   "/user/sesi-berakhir",
+   "/user/riwayat"
+  ]
+ },
+ "rows": [
+  {
+   "id": "admin-temuan-supervisor",
+   "width": 1440,
+   "finalPath": "/admin/aduan/POLA-DEMO-2026/temuan",
+   "h1": "Setiap temuan punya pijakan.",
+   "scrollWidth": 1440,
+   "clientWidth": 1440,
+   "offenders": [],
+   "errors": [],
+   "status": "PASS"
+  },
+  {
+   "id": "admin-temuan-supervisor",
+   "width": 1024,
+   "finalPath": "/admin/aduan/POLA-DEMO-2026/temuan",
+   "h1": "Setiap temuan punya pijakan.",
+   "scrollWidth": 1024,
+   "clientWidth": 1024,
+   "offenders": [],
+   "errors": [],
+   "status": "PASS"
+  },
+  {
+   "id": "admin-temuan-supervisor",
+   "width": 768,
+   "finalPath": "/admin/aduan/POLA-DEMO-2026/temuan",
+   "h1": "Setiap temuan punya pijakan.",
+   "scrollWidth": 768,
+   "clientWidth": 768,
+   "offenders": [],
+   "errors": [],
+   "status": "PASS"
+  },
+  {
+   "id": "admin-temuan-supervisor",
+   "width": 390,
+   "finalPath": "/admin/aduan/POLA-DEMO-2026/temuan",
+   "h1": "Setiap temuan punya pijakan.",
+   "scrollWidth": 390,
+   "clientWidth": 390,
+   "offenders": [],
+   "errors": [],
+   "status": "PASS"
+  },
+  {
+   "id": "admin-temuan-supervisor",
+   "width": 320,
+   "finalPath": "/admin/aduan/POLA-DEMO-2026/temuan",
+   "h1": "Setiap temuan punya pijakan.",
+   "scrollWidth": 320,
+   "clientWidth": 320,
+   "offenders": [],
+   "errors": [],
+   "status": "PASS"
+  }
+ ]
+}

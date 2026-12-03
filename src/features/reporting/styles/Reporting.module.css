@@ -5,6 +5,12 @@
   min-height: calc(100vh - 190px);
 }
 
+/* Formulir harus utuh dalam satu layar 720p: rapikan napas atas/bawah. */
+.form-workspace.content-shell {
+  padding-top: 36px;
+  padding-bottom: 26px;
+}
+
 .page-title {
   margin-bottom: 30px;
 }

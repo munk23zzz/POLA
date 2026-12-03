@@ -1,0 +1,5157 @@
+[
+ {
+  "id": "user-home",
+  "width": 1440,
+  "path": "/user",
+  "finalPath": "/user",
+  "contrastFails": [],
+  "indeterminate": [
+   {
+    "text": "ceritamu.",
+    "selector": "div.shell._shell_1iqpx_34>div.hero-copy._hero-copy_1iqpx_103>h1#hero-title>em.hero-em._hero-em_1iqpx_122",
+    "color": "rgba(0, 0, 0, 0)",
+    "size": 72,
+    "weight": 400,
+    "large": true,
+    "bg": "image:div.shell._shell_1iqpx_34>div.hero-copy._hero-copy_1iqpx_103>h1#hero-title>em.hero-em._hero-em_1iqpx_122",
+    "bgImage": true,
+    "contrast": null,
+    "area": 22882
+   }
+  ],
+  "indeterminateCount": 1,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "hero-quiet _hero-quiet_1iqpx_138",
+    "text": "Baca cara melapor",
+    "w": 150,
+    "h": 22,
+    "min": 22
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 88,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan",
+    "w": 54,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "button",
+    "cls": "demo-story _demo-story_jyang_7",
+    "text": "Coba cerita demo",
+    "w": 137,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 155,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "Buka aduan sebelumnya",
+    "w": 203,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 15,
+  "interactiveCount": 22,
+  "textCount": 57
+ },
+ {
+  "id": "user-personalisasi",
+  "width": 1440,
+  "path": "/user/personalisasi",
+  "finalPath": "/user/personalisasi",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "w": 13,
+    "h": 44,
+    "min": 13
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 88,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan",
+    "w": 54,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 37,
+    "min": 37
+   }
+  ],
+  "smallCount": 12,
+  "interactiveCount": 23,
+  "textCount": 35
+ },
+ {
+  "id": "user-chat",
+  "width": 1440,
+  "path": "/user/chat",
+  "finalPath": "/user/chat",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "input",
+    "cls": "sr-only _sr-only_19uft_1623 _sr-only_1i9og_220",
+    "text": "Pilih foto bukti",
+    "w": 1,
+    "h": 1,
+    "min": 1
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "w": 13,
+    "h": 13,
+    "min": 13
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Kontrol demo",
+    "w": 179,
+    "h": 14,
+    "min": 14
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Lampiran foto",
+    "w": 96,
+    "h": 28,
+    "min": 28
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 88,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan",
+    "w": 54,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "Tinjau aduan",
+    "w": 138,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 8,
+  "interactiveCount": 29,
+  "textCount": 27
+ },
+ {
+  "id": "user-formulir",
+  "width": 1440,
+  "path": "/user/lapor/formulir",
+  "finalPath": "/user/lapor/formulir",
+  "contrastFails": [
+   {
+    "text": "Hubungan & identitas",
+    "selector": "div.content-shell._content-shell_1619v_1>div.form-layout._form-layout_1619v_294>aside.step-rail._step-rail_1619v_303>button",
+    "color": "rgb(119, 133, 155)",
+    "size": 13.5,
+    "weight": 400,
+    "large": false,
+    "bg": "main#main>div.content-shell._content-shell_1619v_1>div.form-layout._form-layout_1619v_294>aside.step-rail._step-rail_1619v_303",
+    "bgImage": false,
+    "contrast": 3.53,
+    "area": 9744
+   },
+   {
+    "text": "Foto pendukung",
+    "selector": "div.content-shell._content-shell_1619v_1>div.form-layout._form-layout_1619v_294>aside.step-rail._step-rail_1619v_303>button",
+    "color": "rgb(119, 133, 155)",
+    "size": 13.5,
+    "weight": 400,
+    "large": false,
+    "bg": "main#main>div.content-shell._content-shell_1619v_1>div.form-layout._form-layout_1619v_294>aside.step-rail._step-rail_1619v_303",
+    "bgImage": false,
+    "contrast": 3.53,
+    "area": 9744
+   }
+  ],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 88,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan",
+    "w": 54,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 37,
+    "min": 37
+   }
+  ],
+  "smallCount": 3,
+  "interactiveCount": 24,
+  "textCount": 24
+ },
+ {
+  "id": "user-tinjau",
+  "width": 1440,
+  "path": "/user/lapor/tinjau",
+  "finalPath": "/user/lapor/tinjau",
+  "contrastFails": [
+   {
+    "text": "Kirim aduan",
+    "selector": "div.review-layout._review-layout_1619v_541>aside.review-aside._review-aside_1619v_614>div.consent-card._consent-card_1619v_620>button.primary._primary_19uft_1061",
+    "color": "rgb(119, 133, 155)",
+    "size": 14,
+    "weight": 600,
+    "large": false,
+    "bg": "div.review-layout._review-layout_1619v_541>aside.review-aside._review-aside_1619v_614>div.consent-card._consent-card_1619v_620>button.primary._primary_19uft_1061",
+    "bgImage": false,
+    "contrast": 3.45,
+    "area": 12144
+   }
+  ],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "input",
+    "cls": "sr-only _sr-only_19uft_1623 _sr-only_1i9og_220",
+    "text": "Pilih foto bukti",
+    "w": 1,
+    "h": 1,
+    "min": 1
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "w": 13,
+    "h": 13,
+    "min": 13
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Kontrol demo",
+    "w": 330,
+    "h": 15,
+    "min": 15
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "w": 18,
+    "h": 18,
+    "min": 18
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "w": 18,
+    "h": 18,
+    "min": 18
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 88,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan",
+    "w": 54,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Percakapan yang dapat disertakan\n0 pesan",
+    "w": 800,
+    "h": 43,
+    "min": 43
+   }
+  ],
+  "smallCount": 9,
+  "interactiveCount": 29,
+  "textCount": 42
+ },
+ {
+  "id": "user-riwayat",
+  "width": 1440,
+  "path": "/user/riwayat",
+  "finalPath": "/user/riwayat",
+  "contrastFails": [
+   {
+    "text": "Buka aduan",
+    "selector": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "color": "rgb(119, 133, 155)",
+    "size": 14,
+    "weight": 600,
+    "large": false,
+    "bg": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "bgImage": false,
+    "contrast": 3.45,
+    "area": 19780
+   }
+  ],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Coba dengan aduan fiktif",
+    "w": 430,
+    "h": 15,
+    "min": 15
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 88,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan",
+    "w": 54,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 37,
+    "min": 37
+   }
+  ],
+  "smallCount": 4,
+  "interactiveCount": 23,
+  "textCount": 23
+ },
+ {
+  "id": "user-bantuan",
+  "width": 1440,
+  "path": "/user/bantuan",
+  "finalPath": "/user/bantuan",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Apakah chat langsung menjadi aduan?",
+    "w": 720,
+    "h": 28,
+    "min": 28
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Siapa yang menjawab percakapan?",
+    "w": 720,
+    "h": 28,
+    "min": 28
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Bagaimana data demo disimpan?",
+    "w": 720,
+    "h": 28,
+    "min": 28
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Apakah foto wajib?",
+    "w": 720,
+    "h": 28,
+    "min": 28
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Apa fungsi Keluar Cepat dan Kunci riwaya",
+    "w": 720,
+    "h": 28,
+    "min": 28
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Bagaimana jika kode pemulihan hilang?",
+    "w": 720,
+    "h": 28,
+    "min": 28
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Apakah POLA merupakan kanal resmi?",
+    "w": 720,
+    "h": 28,
+    "min": 28
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Bagaimana jika membutuhkan bantuan seger",
+    "w": 720,
+    "h": 28,
+    "min": 28
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 88,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Bantuan",
+    "w": 54,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 37,
+    "min": 37
+   }
+  ],
+  "smallCount": 19,
+  "interactiveCount": 24,
+  "textCount": 42
+ },
+ {
+  "id": "user-cara-melapor",
+  "width": 1440,
+  "path": "/user/cara-melapor",
+  "finalPath": "/user/cara-melapor",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Cara melapor",
+    "w": 88,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan",
+    "w": 54,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 37,
+    "min": 37
+   }
+  ],
+  "smallCount": 11,
+  "interactiveCount": 18,
+  "textCount": 36
+ },
+ {
+  "id": "user-sesi-berakhir",
+  "width": 1440,
+  "path": "/user/sesi-berakhir",
+  "finalPath": "/user/sesi-berakhir",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 88,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan",
+    "w": 54,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 37,
+    "min": 37
+   }
+  ],
+  "smallCount": 11,
+  "interactiveCount": 17,
+  "textCount": 26
+ },
+ {
+  "id": "user-informasi-umum",
+  "width": 1440,
+  "path": "/user/informasi-umum",
+  "finalPath": "/user/informasi-umum",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Buka ensiklopedia",
+    "w": 137,
+    "h": 20,
+    "min": 20
+   }
+  ],
+  "smallCount": 1,
+  "interactiveCount": 2,
+  "textCount": 5
+ },
+ {
+  "id": "redirect-root",
+  "width": 1440,
+  "path": "/",
+  "finalPath": "/user",
+  "contrastFails": [],
+  "indeterminate": [
+   {
+    "text": "ceritamu.",
+    "selector": "div.shell._shell_1iqpx_34>div.hero-copy._hero-copy_1iqpx_103>h1#hero-title>em.hero-em._hero-em_1iqpx_122",
+    "color": "rgba(0, 0, 0, 0)",
+    "size": 72,
+    "weight": 400,
+    "large": true,
+    "bg": "image:div.shell._shell_1iqpx_34>div.hero-copy._hero-copy_1iqpx_103>h1#hero-title>em.hero-em._hero-em_1iqpx_122",
+    "bgImage": true,
+    "contrast": null,
+    "area": 22882
+   }
+  ],
+  "indeterminateCount": 1,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "hero-quiet _hero-quiet_1iqpx_138",
+    "text": "Baca cara melapor",
+    "w": 150,
+    "h": 22,
+    "min": 22
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 88,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan",
+    "w": 54,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "button",
+    "cls": "demo-story _demo-story_jyang_7",
+    "text": "Coba cerita demo",
+    "w": 137,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 155,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "Buka aduan sebelumnya",
+    "w": 203,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 15,
+  "interactiveCount": 22,
+  "textCount": 57
+ },
+ {
+  "id": "redirect-diterima",
+  "width": 1440,
+  "path": "/user/lapor/diterima",
+  "finalPath": "/user/riwayat",
+  "contrastFails": [
+   {
+    "text": "Buka aduan",
+    "selector": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "color": "rgb(119, 133, 155)",
+    "size": 14,
+    "weight": 600,
+    "large": false,
+    "bg": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "bgImage": false,
+    "contrast": 3.45,
+    "area": 19780
+   }
+  ],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Coba dengan aduan fiktif",
+    "w": 430,
+    "h": 15,
+    "min": 15
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 88,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan",
+    "w": 54,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 37,
+    "min": 37
+   }
+  ],
+  "smallCount": 4,
+  "interactiveCount": 23,
+  "textCount": 23
+ },
+ {
+  "id": "redirect-aduan-nosession",
+  "width": 1440,
+  "path": "/user/aduan/POLA-DEMO-2026",
+  "finalPath": "/user/riwayat",
+  "contrastFails": [
+   {
+    "text": "Buka aduan",
+    "selector": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "color": "rgb(119, 133, 155)",
+    "size": 14,
+    "weight": 600,
+    "large": false,
+    "bg": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "bgImage": false,
+    "contrast": 3.45,
+    "area": 19780
+   }
+  ],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Coba dengan aduan fiktif",
+    "w": 430,
+    "h": 15,
+    "min": 15
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 88,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan",
+    "w": 54,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 37,
+    "min": 37
+   }
+  ],
+  "smallCount": 4,
+  "interactiveCount": 23,
+  "textCount": 23
+ },
+ {
+  "id": "redirect-lengkapi-nosession",
+  "width": 1440,
+  "path": "/user/aduan/POLA-DEMO-2026/lengkapi",
+  "finalPath": "/user/riwayat",
+  "contrastFails": [
+   {
+    "text": "Buka aduan",
+    "selector": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "color": "rgb(119, 133, 155)",
+    "size": 14,
+    "weight": 600,
+    "large": false,
+    "bg": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "bgImage": false,
+    "contrast": 3.45,
+    "area": 19780
+   }
+  ],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Coba dengan aduan fiktif",
+    "w": 430,
+    "h": 15,
+    "min": 15
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 88,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan",
+    "w": 54,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 37,
+    "min": 37
+   }
+  ],
+  "smallCount": 4,
+  "interactiveCount": 23,
+  "textCount": 23
+ },
+ {
+  "id": "redirect-petugas",
+  "width": 1440,
+  "path": "/petugas/audit",
+  "finalPath": "/admin/audit",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 162.5,
+    "h": 31,
+    "min": 31
+   }
+  ],
+  "smallCount": 1,
+  "interactiveCount": 4,
+  "textCount": 14
+ },
+ {
+  "id": "user-404",
+  "width": 1440,
+  "path": "/tidak-ada",
+  "finalPath": "/tidak-ada",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 88,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan",
+    "w": 54,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 37,
+    "min": 37
+   }
+  ],
+  "smallCount": 11,
+  "interactiveCount": 17,
+  "textCount": 26
+ },
+ {
+  "id": "user-aduan-authed",
+  "width": 1440,
+  "path": "/user/aduan/POLA-DEMO-2026",
+  "finalPath": "/user/aduan/POLA-DEMO-2026",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Data pelapor",
+    "w": 892,
+    "h": 17,
+    "min": 17
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 88,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan",
+    "w": 54,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 37,
+    "min": 37
+   }
+  ],
+  "smallCount": 4,
+  "interactiveCount": 23,
+  "textCount": 43
+ },
+ {
+  "id": "user-lengkapi-authed",
+  "width": 1440,
+  "path": "/user/aduan/POLA-DEMO-2026/lengkapi",
+  "finalPath": "/user/aduan/POLA-DEMO-2026/lengkapi",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 34,
+    "min": 34
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 88,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan",
+    "w": 54,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 37,
+    "min": 37
+   }
+  ],
+  "smallCount": 11,
+  "interactiveCount": 21,
+  "textCount": 34
+ },
+ {
+  "id": "admin-gate",
+  "width": 1440,
+  "path": "/admin/masuk",
+  "finalPath": "/admin/masuk",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 162.5,
+    "h": 31,
+    "min": 31
+   }
+  ],
+  "smallCount": 1,
+  "interactiveCount": 4,
+  "textCount": 14
+ },
+ {
+  "id": "admin-queue",
+  "width": 1440,
+  "path": "/admin",
+  "finalPath": "/admin",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "text": "Tinjau",
+    "w": 81.5,
+    "h": 16,
+    "min": 16
+   },
+   {
+    "tag": "a",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "text": "Tinjau",
+    "w": 81.5,
+    "h": 16,
+    "min": 16
+   },
+   {
+    "tag": "a",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "text": "Tinjau",
+    "w": 81.5,
+    "h": 16,
+    "min": 16
+   },
+   {
+    "tag": "a",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "text": "Tinjau",
+    "w": 81.5,
+    "h": 16,
+    "min": 16
+   },
+   {
+    "tag": "a",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "text": "Tinjau",
+    "w": 81.5,
+    "h": 16,
+    "min": 16
+   },
+   {
+    "tag": "a",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "text": "Tinjau",
+    "w": 81.5,
+    "h": 16,
+    "min": 16
+   },
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 162.5,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Antrean aduan\n7",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Jejak aktivitas",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Pedoman & SOP",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Buka portal pelapor ↗",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 220,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "Cari aduan",
+    "w": 849.5,
+    "h": 42,
+    "min": 42
+   }
+  ],
+  "smallCount": 13,
+  "interactiveCount": 24,
+  "textCount": 81
+ },
+ {
+  "id": "admin-audit",
+  "width": 1440,
+  "path": "/admin/audit",
+  "finalPath": "/admin/audit",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 162.5,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Antrean aduan\n7",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Jejak aktivitas",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Pedoman & SOP",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Buka portal pelapor ↗",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 220,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 6,
+  "interactiveCount": 10,
+  "textCount": 18
+ },
+ {
+  "id": "admin-sop",
+  "width": 1440,
+  "path": "/admin/sop",
+  "finalPath": "/admin/sop",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Penerimaan cerita Draft v1 · 3 Des 2026",
+    "w": 1014,
+    "h": 21,
+    "min": 21
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Pemeriksaan bukti Draft v1 · 3 Des 2026",
+    "w": 1014,
+    "h": 21,
+    "min": 21
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Permintaan kelengkapan Draft v1 · 3 Des ",
+    "w": 1014,
+    "h": 21,
+    "min": 21
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Penutupan aduan Draft v1 · 3 Des 2026",
+    "w": 1014,
+    "h": 21,
+    "min": 21
+   },
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 162.5,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Antrean aduan\n7",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Jejak aktivitas",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Pedoman & SOP",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Buka portal pelapor ↗",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 220,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 10,
+  "interactiveCount": 14,
+  "textCount": 32
+ },
+ {
+  "id": "admin-detail",
+  "width": 1440,
+  "path": "/admin/aduan/POLA-DEMO-2026",
+  "finalPath": "/admin/aduan/POLA-DEMO-2026",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "staff-back _staff-back_19uft_746 active",
+    "text": "Kembali ke antrean",
+    "w": 135,
+    "h": 16,
+    "min": 16
+   },
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 162.5,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "Bukti",
+    "w": 32,
+    "h": 44,
+    "min": 32
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Percakapan yang disetujui untuk disertak",
+    "w": 722,
+    "h": 34.8,
+    "min": 34.75
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Antrean aduan\n7",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Jejak aktivitas",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Pedoman & SOP",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Buka portal pelapor ↗",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 220,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Ringkasan & review",
+    "w": 133,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Ruang bukti",
+    "w": 97,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Analisis kasus",
+    "w": 111,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Temuan SYN-001",
+    "w": 131,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Tindak lanjut",
+    "w": 102,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 14,
+  "interactiveCount": 24,
+  "textCount": 48
+ },
+ {
+  "id": "admin-analisis",
+  "width": 1440,
+  "path": "/admin/aduan/POLA-DEMO-2026/analisis",
+  "finalPath": "/admin/aduan/POLA-DEMO-2026/analisis",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "w": 13,
+    "h": 44,
+    "min": 13
+   },
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 162.5,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Antrean aduan\n7",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Jejak aktivitas",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Pedoman & SOP",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Buka portal pelapor ↗",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 220,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 7,
+  "interactiveCount": 12,
+  "textCount": 30
+ },
+ {
+  "id": "admin-tindak-lanjut",
+  "width": 1440,
+  "path": "/admin/aduan/POLA-DEMO-2026/tindak-lanjut",
+  "finalPath": "/admin/aduan/POLA-DEMO-2026/tindak-lanjut",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 162.5,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Antrean aduan\n7",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Jejak aktivitas",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Pedoman & SOP",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Buka portal pelapor ↗",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 220,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 6,
+  "interactiveCount": 14,
+  "textCount": 22
+ },
+ {
+  "id": "admin-temuan-detail",
+  "width": 1440,
+  "path": "/admin/aduan/POLA-DEMO-2026/temuan",
+  "finalPath": "/admin/aduan/POLA-DEMO-2026/temuan",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 162.5,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Antrean aduan\n7",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Jejak aktivitas",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Pedoman & SOP",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Buka portal pelapor ↗",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 220,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 6,
+  "interactiveCount": 10,
+  "textCount": 13
+ },
+ {
+  "id": "admin-penugasan-supervisor",
+  "width": 1440,
+  "path": "/admin/penugasan",
+  "finalPath": "/admin/penugasan",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 162.5,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Antrean aduan\n10",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Penugasan",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Perlu perhatian",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Intelijen agregat",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Review temuan",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Jejak aktivitas",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Pedoman & SOP",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Buka portal pelapor ↗",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 220,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 10,
+  "interactiveCount": 17,
+  "textCount": 31
+ },
+ {
+  "id": "admin-eskalasi",
+  "width": 1440,
+  "path": "/admin/eskalasi",
+  "finalPath": "/admin/eskalasi",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 162.5,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Antrean aduan\n10",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Penugasan",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Perlu perhatian",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Intelijen agregat",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Review temuan",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Jejak aktivitas",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Pedoman & SOP",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Buka portal pelapor ↗",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 220,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 10,
+  "interactiveCount": 15,
+  "textCount": 21
+ },
+ {
+  "id": "admin-intelijen",
+  "width": 1440,
+  "path": "/admin/intelijen",
+  "finalPath": "/admin/intelijen",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Lihat tabel data yang diizinkan",
+    "w": 674,
+    "h": 20,
+    "min": 20
+   },
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 162.5,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Antrean aduan\n10",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Penugasan",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Perlu perhatian",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Intelijen agregat",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Review temuan",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Jejak aktivitas",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Pedoman & SOP",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Buka portal pelapor ↗",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 220,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 11,
+  "interactiveCount": 16,
+  "textCount": 46
+ },
+ {
+  "id": "admin-temuan",
+  "width": 1440,
+  "path": "/admin/temuan",
+  "finalPath": "/admin/temuan",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 162.5,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Antrean aduan\n10",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Penugasan",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Perlu perhatian",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Intelijen agregat",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Review temuan",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Jejak aktivitas",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Pedoman & SOP",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Buka portal pelapor ↗",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 220,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 10,
+  "interactiveCount": 22,
+  "textCount": 36
+ },
+ {
+  "id": "admin-pengguna",
+  "width": 1440,
+  "path": "/admin/pengguna",
+  "finalPath": "/admin/pengguna",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 162.5,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Pengguna",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Pengaturan",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Buka portal pelapor ↗",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 220,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 5,
+  "interactiveCount": 11,
+  "textCount": 25
+ },
+ {
+  "id": "admin-pengaturan",
+  "width": 1440,
+  "path": "/admin/pengaturan",
+  "finalPath": "/admin/pengaturan",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "w": 13,
+    "h": 44,
+    "min": 13
+   },
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 162.5,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Pengguna",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Pengaturan",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Buka portal pelapor ↗",
+    "w": 220,
+    "h": 36.2,
+    "min": 36.21875
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 220,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 6,
+  "interactiveCount": 11,
+  "textCount": 20
+ },
+ {
+  "id": "admin-404",
+  "width": 1440,
+  "path": "/admin/tidak-ada",
+  "finalPath": "/admin/tidak-ada",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 162.5,
+    "h": 31,
+    "min": 31
+   }
+  ],
+  "smallCount": 1,
+  "interactiveCount": 3,
+  "textCount": 8
+ },
+ {
+  "id": "user-home",
+  "width": 390,
+  "path": "/user",
+  "finalPath": "/user",
+  "contrastFails": [],
+  "indeterminate": [
+   {
+    "text": "ceritamu.",
+    "selector": "div.shell._shell_1iqpx_34>div.hero-copy._hero-copy_1iqpx_103>h1#hero-title>em.hero-em._hero-em_1iqpx_122",
+    "color": "rgba(0, 0, 0, 0)",
+    "size": 44,
+    "weight": 400,
+    "large": true,
+    "bg": "image:div.shell._shell_1iqpx_34>div.hero-copy._hero-copy_1iqpx_103>h1#hero-title>em.hero-em._hero-em_1iqpx_122",
+    "bgImage": true,
+    "contrast": null,
+    "area": 8647
+   }
+  ],
+  "indeterminateCount": 1,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "hero-quiet _hero-quiet_1iqpx_138",
+    "text": "Baca cara melapor",
+    "w": 150,
+    "h": 22,
+    "min": 22
+   },
+   {
+    "tag": "a",
+    "cls": "logo _logo_imk9w_16 _logo_8cirw_155 _logo_jyang_121 active",
+    "text": "pola\n.",
+    "w": 94,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "button",
+    "cls": "mobile-menu-toggle _mobile-menu-toggle_jyang_80",
+    "text": "Menu",
+    "w": 50,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "button",
+    "cls": "demo-story _demo-story_jyang_7",
+    "text": "Coba cerita demo",
+    "w": 137,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 155,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "Buka aduan sebelumnya",
+    "w": 203,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 42,
+    "min": 42
+   }
+  ],
+  "smallCount": 14,
+  "interactiveCount": 22,
+  "textCount": 54
+ },
+ {
+  "id": "user-personalisasi",
+  "width": 390,
+  "path": "/user/personalisasi",
+  "finalPath": "/user/personalisasi",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "w": 13,
+    "h": 44,
+    "min": 13
+   },
+   {
+    "tag": "a",
+    "cls": "logo _logo_imk9w_16 _logo_8cirw_155 _logo_jyang_121 active",
+    "text": "pola\n.",
+    "w": 94,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "button",
+    "cls": "mobile-menu-toggle _mobile-menu-toggle_jyang_80",
+    "text": "Menu",
+    "w": 50,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 42,
+    "min": 42
+   }
+  ],
+  "smallCount": 11,
+  "interactiveCount": 23,
+  "textCount": 32
+ },
+ {
+  "id": "user-chat",
+  "width": 390,
+  "path": "/user/chat",
+  "finalPath": "/user/chat",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "input",
+    "cls": "sr-only _sr-only_19uft_1623 _sr-only_1i9og_220",
+    "text": "Pilih foto bukti",
+    "w": 1,
+    "h": 1,
+    "min": 1
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Lampiran foto",
+    "w": 96,
+    "h": 28,
+    "min": 28
+   },
+   {
+    "tag": "a",
+    "cls": "logo _logo_imk9w_16 _logo_8cirw_155 _logo_jyang_121 active",
+    "text": "pola\n.",
+    "w": 94,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "button",
+    "cls": "mobile-menu-toggle _mobile-menu-toggle_jyang_80",
+    "text": "Menu",
+    "w": 50,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "Tinjau aduan",
+    "w": 114,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "Lanjut lewat formulir",
+    "w": 132,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "Akhiri sesi",
+    "w": 78,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 7,
+  "interactiveCount": 29,
+  "textCount": 17
+ },
+ {
+  "id": "user-formulir",
+  "width": 390,
+  "path": "/user/lapor/formulir",
+  "finalPath": "/user/lapor/formulir",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "logo _logo_imk9w_16 _logo_8cirw_155 _logo_jyang_121 active",
+    "text": "pola\n.",
+    "w": 94,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "button",
+    "cls": "mobile-menu-toggle _mobile-menu-toggle_jyang_80",
+    "text": "Menu",
+    "w": 50,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "button",
+    "cls": "active _active_imk9w_72 _active_1619v_345 _active_1swkz_160",
+    "text": "1\nTentang kejadian",
+    "w": 144,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "2\nHubungan & identitas",
+    "w": 171,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "3\nFoto pendukung",
+    "w": 140,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 42,
+    "min": 42
+   }
+  ],
+  "smallCount": 13,
+  "interactiveCount": 24,
+  "textCount": 36
+ },
+ {
+  "id": "user-tinjau",
+  "width": 390,
+  "path": "/user/lapor/tinjau",
+  "finalPath": "/user/lapor/tinjau",
+  "contrastFails": [
+   {
+    "text": "Kirim aduan",
+    "selector": "div.review-layout._review-layout_1619v_541>aside.review-aside._review-aside_1619v_614>div.consent-card._consent-card_1619v_620>button.primary._primary_19uft_1061",
+    "color": "rgb(119, 133, 155)",
+    "size": 14,
+    "weight": 600,
+    "large": false,
+    "bg": "div.review-layout._review-layout_1619v_541>aside.review-aside._review-aside_1619v_614>div.consent-card._consent-card_1619v_620>button.primary._primary_19uft_1061",
+    "bgImage": false,
+    "contrast": 3.45,
+    "area": 13024
+   }
+  ],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "input",
+    "cls": "sr-only _sr-only_19uft_1623 _sr-only_1i9og_220",
+    "text": "Pilih foto bukti",
+    "w": 1,
+    "h": 1,
+    "min": 1
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "w": 13,
+    "h": 13,
+    "min": 13
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Kontrol demo",
+    "w": 350,
+    "h": 15,
+    "min": 15
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "w": 18,
+    "h": 18,
+    "min": 18
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "w": 18,
+    "h": 18,
+    "min": 18
+   },
+   {
+    "tag": "a",
+    "cls": "logo _logo_imk9w_16 _logo_8cirw_155 _logo_jyang_121 active",
+    "text": "pola\n.",
+    "w": 94,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "button",
+    "cls": "mobile-menu-toggle _mobile-menu-toggle_jyang_80",
+    "text": "Menu",
+    "w": 50,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Percakapan yang dapat disertakan\n0 pesan",
+    "w": 304,
+    "h": 43,
+    "min": 43
+   }
+  ],
+  "smallCount": 16,
+  "interactiveCount": 29,
+  "textCount": 55
+ },
+ {
+  "id": "user-riwayat",
+  "width": 390,
+  "path": "/user/riwayat",
+  "finalPath": "/user/riwayat",
+  "contrastFails": [
+   {
+    "text": "Buka aduan",
+    "selector": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "color": "rgb(119, 133, 155)",
+    "size": 14,
+    "weight": 600,
+    "large": false,
+    "bg": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "bgImage": false,
+    "contrast": 3.45,
+    "area": 13800
+   }
+  ],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Coba dengan aduan fiktif",
+    "w": 300,
+    "h": 15,
+    "min": 15
+   },
+   {
+    "tag": "a",
+    "cls": "logo _logo_imk9w_16 _logo_8cirw_155 _logo_jyang_121 active",
+    "text": "pola\n.",
+    "w": 94,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "button",
+    "cls": "mobile-menu-toggle _mobile-menu-toggle_jyang_80",
+    "text": "Menu",
+    "w": 50,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 42,
+    "min": 42
+   }
+  ],
+  "smallCount": 11,
+  "interactiveCount": 23,
+  "textCount": 35
+ },
+ {
+  "id": "user-bantuan",
+  "width": 390,
+  "path": "/user/bantuan",
+  "finalPath": "/user/bantuan",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Apakah chat langsung menjadi aduan?",
+    "w": 350,
+    "h": 28,
+    "min": 28
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Siapa yang menjawab percakapan?",
+    "w": 350,
+    "h": 28,
+    "min": 28
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Bagaimana data demo disimpan?",
+    "w": 350,
+    "h": 28,
+    "min": 28
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Apakah foto wajib?",
+    "w": 350,
+    "h": 28,
+    "min": 28
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Bagaimana jika kode pemulihan hilang?",
+    "w": 350,
+    "h": 28,
+    "min": 28
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Apakah POLA merupakan kanal resmi?",
+    "w": 350,
+    "h": 28,
+    "min": 28
+   },
+   {
+    "tag": "a",
+    "cls": "logo _logo_imk9w_16 _logo_8cirw_155 _logo_jyang_121 active",
+    "text": "pola\n.",
+    "w": 94,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "button",
+    "cls": "mobile-menu-toggle _mobile-menu-toggle_jyang_80",
+    "text": "Menu",
+    "w": 50,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Apa fungsi Keluar Cepat dan Kunci riwaya",
+    "w": 350,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Bagaimana jika membutuhkan bantuan seger",
+    "w": 350,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 42,
+    "min": 42
+   }
+  ],
+  "smallCount": 18,
+  "interactiveCount": 24,
+  "textCount": 39
+ },
+ {
+  "id": "user-cara-melapor",
+  "width": 390,
+  "path": "/user/cara-melapor",
+  "finalPath": "/user/cara-melapor",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "logo _logo_imk9w_16 _logo_8cirw_155 _logo_jyang_121 active",
+    "text": "pola\n.",
+    "w": 94,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "button",
+    "cls": "mobile-menu-toggle _mobile-menu-toggle_jyang_80",
+    "text": "Menu",
+    "w": 50,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 42,
+    "min": 42
+   }
+  ],
+  "smallCount": 10,
+  "interactiveCount": 18,
+  "textCount": 33
+ },
+ {
+  "id": "user-sesi-berakhir",
+  "width": 390,
+  "path": "/user/sesi-berakhir",
+  "finalPath": "/user/sesi-berakhir",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "logo _logo_imk9w_16 _logo_8cirw_155 _logo_jyang_121 active",
+    "text": "pola\n.",
+    "w": 94,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "button",
+    "cls": "mobile-menu-toggle _mobile-menu-toggle_jyang_80",
+    "text": "Menu",
+    "w": 50,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 42,
+    "min": 42
+   }
+  ],
+  "smallCount": 10,
+  "interactiveCount": 17,
+  "textCount": 23
+ },
+ {
+  "id": "user-informasi-umum",
+  "width": 390,
+  "path": "/user/informasi-umum",
+  "finalPath": "/user/informasi-umum",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Buka ensiklopedia",
+    "w": 137,
+    "h": 20,
+    "min": 20
+   }
+  ],
+  "smallCount": 1,
+  "interactiveCount": 2,
+  "textCount": 5
+ },
+ {
+  "id": "redirect-root",
+  "width": 390,
+  "path": "/",
+  "finalPath": "/user",
+  "contrastFails": [],
+  "indeterminate": [
+   {
+    "text": "ceritamu.",
+    "selector": "div.shell._shell_1iqpx_34>div.hero-copy._hero-copy_1iqpx_103>h1#hero-title>em.hero-em._hero-em_1iqpx_122",
+    "color": "rgba(0, 0, 0, 0)",
+    "size": 44,
+    "weight": 400,
+    "large": true,
+    "bg": "image:div.shell._shell_1iqpx_34>div.hero-copy._hero-copy_1iqpx_103>h1#hero-title>em.hero-em._hero-em_1iqpx_122",
+    "bgImage": true,
+    "contrast": null,
+    "area": 8647
+   }
+  ],
+  "indeterminateCount": 1,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "hero-quiet _hero-quiet_1iqpx_138",
+    "text": "Baca cara melapor",
+    "w": 150,
+    "h": 22,
+    "min": 22
+   },
+   {
+    "tag": "a",
+    "cls": "logo _logo_imk9w_16 _logo_8cirw_155 _logo_jyang_121 active",
+    "text": "pola\n.",
+    "w": 94,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "button",
+    "cls": "mobile-menu-toggle _mobile-menu-toggle_jyang_80",
+    "text": "Menu",
+    "w": 50,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "button",
+    "cls": "demo-story _demo-story_jyang_7",
+    "text": "Coba cerita demo",
+    "w": 137,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 155,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "Buka aduan sebelumnya",
+    "w": 203,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 42,
+    "min": 42
+   }
+  ],
+  "smallCount": 14,
+  "interactiveCount": 22,
+  "textCount": 54
+ },
+ {
+  "id": "redirect-diterima",
+  "width": 390,
+  "path": "/user/lapor/diterima",
+  "finalPath": "/user/riwayat",
+  "contrastFails": [
+   {
+    "text": "Buka aduan",
+    "selector": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "color": "rgb(119, 133, 155)",
+    "size": 14,
+    "weight": 600,
+    "large": false,
+    "bg": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "bgImage": false,
+    "contrast": 3.45,
+    "area": 13800
+   }
+  ],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Coba dengan aduan fiktif",
+    "w": 300,
+    "h": 15,
+    "min": 15
+   },
+   {
+    "tag": "a",
+    "cls": "logo _logo_imk9w_16 _logo_8cirw_155 _logo_jyang_121 active",
+    "text": "pola\n.",
+    "w": 94,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "button",
+    "cls": "mobile-menu-toggle _mobile-menu-toggle_jyang_80",
+    "text": "Menu",
+    "w": 50,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 42,
+    "min": 42
+   }
+  ],
+  "smallCount": 11,
+  "interactiveCount": 23,
+  "textCount": 35
+ },
+ {
+  "id": "redirect-aduan-nosession",
+  "width": 390,
+  "path": "/user/aduan/POLA-DEMO-2026",
+  "finalPath": "/user/riwayat",
+  "contrastFails": [
+   {
+    "text": "Buka aduan",
+    "selector": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "color": "rgb(119, 133, 155)",
+    "size": 14,
+    "weight": 600,
+    "large": false,
+    "bg": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "bgImage": false,
+    "contrast": 3.45,
+    "area": 13800
+   }
+  ],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Coba dengan aduan fiktif",
+    "w": 300,
+    "h": 15,
+    "min": 15
+   },
+   {
+    "tag": "a",
+    "cls": "logo _logo_imk9w_16 _logo_8cirw_155 _logo_jyang_121 active",
+    "text": "pola\n.",
+    "w": 94,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "button",
+    "cls": "mobile-menu-toggle _mobile-menu-toggle_jyang_80",
+    "text": "Menu",
+    "w": 50,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 42,
+    "min": 42
+   }
+  ],
+  "smallCount": 11,
+  "interactiveCount": 23,
+  "textCount": 35
+ },
+ {
+  "id": "redirect-lengkapi-nosession",
+  "width": 390,
+  "path": "/user/aduan/POLA-DEMO-2026/lengkapi",
+  "finalPath": "/user/riwayat",
+  "contrastFails": [
+   {
+    "text": "Buka aduan",
+    "selector": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "color": "rgb(119, 133, 155)",
+    "size": 14,
+    "weight": 600,
+    "large": false,
+    "bg": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "bgImage": false,
+    "contrast": 3.45,
+    "area": 13800
+   }
+  ],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Coba dengan aduan fiktif",
+    "w": 300,
+    "h": 15,
+    "min": 15
+   },
+   {
+    "tag": "a",
+    "cls": "logo _logo_imk9w_16 _logo_8cirw_155 _logo_jyang_121 active",
+    "text": "pola\n.",
+    "w": 94,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "button",
+    "cls": "mobile-menu-toggle _mobile-menu-toggle_jyang_80",
+    "text": "Menu",
+    "w": 50,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 42,
+    "min": 42
+   }
+  ],
+  "smallCount": 11,
+  "interactiveCount": 23,
+  "textCount": 35
+ },
+ {
+  "id": "redirect-petugas",
+  "width": 390,
+  "path": "/petugas/audit",
+  "finalPath": "/admin/audit",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 158.5,
+    "h": 29,
+    "min": 29
+   }
+  ],
+  "smallCount": 1,
+  "interactiveCount": 4,
+  "textCount": 13
+ },
+ {
+  "id": "user-404",
+  "width": 390,
+  "path": "/tidak-ada",
+  "finalPath": "/tidak-ada",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "logo _logo_imk9w_16 _logo_8cirw_155 _logo_jyang_121",
+    "text": "pola\n.",
+    "w": 94,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "button",
+    "cls": "mobile-menu-toggle _mobile-menu-toggle_jyang_80",
+    "text": "Menu",
+    "w": 50,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 42,
+    "min": 42
+   }
+  ],
+  "smallCount": 10,
+  "interactiveCount": 17,
+  "textCount": 23
+ },
+ {
+  "id": "user-aduan-authed",
+  "width": 390,
+  "path": "/user/aduan/POLA-DEMO-2026",
+  "finalPath": "/user/aduan/POLA-DEMO-2026",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Data pelapor",
+    "w": 308,
+    "h": 17,
+    "min": 17
+   },
+   {
+    "tag": "a",
+    "cls": "logo _logo_imk9w_16 _logo_8cirw_155 _logo_jyang_121 active",
+    "text": "pola\n.",
+    "w": 94,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "button",
+    "cls": "mobile-menu-toggle _mobile-menu-toggle_jyang_80",
+    "text": "Menu",
+    "w": 50,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 42,
+    "min": 42
+   }
+  ],
+  "smallCount": 11,
+  "interactiveCount": 23,
+  "textCount": 56
+ },
+ {
+  "id": "user-lengkapi-authed",
+  "width": 390,
+  "path": "/user/aduan/POLA-DEMO-2026/lengkapi",
+  "finalPath": "/user/aduan/POLA-DEMO-2026/lengkapi",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "logo _logo_imk9w_16 _logo_8cirw_155 _logo_jyang_121 active",
+    "text": "pola\n.",
+    "w": 94,
+    "h": 31,
+    "min": 31
+   },
+   {
+    "tag": "button",
+    "cls": "mobile-menu-toggle _mobile-menu-toggle_jyang_80",
+    "text": "Menu",
+    "w": 50,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Mulai bercerita",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Isi formulir aduan",
+    "w": 111,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Riwayat aduan",
+    "w": 95,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Cara melapor",
+    "w": 87,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Bantuan & privasi",
+    "w": 112,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Personalisasi",
+    "w": 84,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Coba ruang petugas",
+    "w": 130,
+    "h": 42,
+    "min": 42
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Halaman netral",
+    "w": 97,
+    "h": 42,
+    "min": 42
+   }
+  ],
+  "smallCount": 10,
+  "interactiveCount": 21,
+  "textCount": 31
+ },
+ {
+  "id": "admin-gate",
+  "width": 390,
+  "path": "/admin/masuk",
+  "finalPath": "/admin/masuk",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 158.5,
+    "h": 29,
+    "min": 29
+   }
+  ],
+  "smallCount": 1,
+  "interactiveCount": 4,
+  "textCount": 13
+ },
+ {
+  "id": "admin-queue",
+  "width": 390,
+  "path": "/admin",
+  "finalPath": "/admin",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "text": "Tinjau",
+    "w": 58,
+    "h": 16,
+    "min": 16
+   },
+   {
+    "tag": "a",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "text": "Tinjau",
+    "w": 58,
+    "h": 16,
+    "min": 16
+   },
+   {
+    "tag": "a",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "text": "Tinjau",
+    "w": 58,
+    "h": 16,
+    "min": 16
+   },
+   {
+    "tag": "a",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "text": "Tinjau",
+    "w": 58,
+    "h": 16,
+    "min": 16
+   },
+   {
+    "tag": "a",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "text": "Tinjau",
+    "w": 58,
+    "h": 16,
+    "min": 16
+   },
+   {
+    "tag": "a",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "text": "Tinjau",
+    "w": 58,
+    "h": 16,
+    "min": 16
+   },
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 158.5,
+    "h": 29,
+    "min": 29
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 215,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "Cari aduan",
+    "w": 273.4,
+    "h": 42,
+    "min": 42
+   }
+  ],
+  "smallCount": 9,
+  "interactiveCount": 24,
+  "textCount": 75
+ },
+ {
+  "id": "admin-audit",
+  "width": 390,
+  "path": "/admin/audit",
+  "finalPath": "/admin/audit",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 158.5,
+    "h": 29,
+    "min": 29
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 215,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 2,
+  "interactiveCount": 10,
+  "textCount": 13
+ },
+ {
+  "id": "admin-sop",
+  "width": 390,
+  "path": "/admin/sop",
+  "finalPath": "/admin/sop",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 158.5,
+    "h": 29,
+    "min": 29
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 215,
+    "h": 40,
+    "min": 40
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Penerimaan cerita Draft v1 · 3 Des 2026",
+    "w": 288,
+    "h": 41,
+    "min": 41
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Pemeriksaan bukti Draft v1 · 3 Des 2026",
+    "w": 288,
+    "h": 41,
+    "min": 41
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Permintaan kelengkapan Draft v1 · 3 Des ",
+    "w": 288,
+    "h": 41,
+    "min": 41
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Penutupan aduan Draft v1 · 3 Des 2026",
+    "w": 288,
+    "h": 41,
+    "min": 41
+   }
+  ],
+  "smallCount": 6,
+  "interactiveCount": 14,
+  "textCount": 27
+ },
+ {
+  "id": "admin-detail",
+  "width": 390,
+  "path": "/admin/aduan/POLA-DEMO-2026",
+  "finalPath": "/admin/aduan/POLA-DEMO-2026",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "staff-back _staff-back_19uft_746 active",
+    "text": "Kembali ke antrean",
+    "w": 135,
+    "h": 16,
+    "min": 16
+   },
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 158.5,
+    "h": 29,
+    "min": 29
+   },
+   {
+    "tag": "button",
+    "cls": "",
+    "text": "Bukti",
+    "w": 32,
+    "h": 44,
+    "min": 32
+   },
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Percakapan yang disetujui untuk disertak",
+    "w": 324,
+    "h": 34.8,
+    "min": 34.75
+   },
+   {
+    "tag": "a",
+    "cls": "active",
+    "text": "Ringkasan & review",
+    "w": 121,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Ruang bukti",
+    "w": 73,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Analisis kasus",
+    "w": 87,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Temuan SYN-001",
+    "w": 107,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "a",
+    "cls": "",
+    "text": "Tindak lanjut",
+    "w": 78,
+    "h": 37,
+    "min": 37
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 215,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 10,
+  "interactiveCount": 24,
+  "textCount": 44
+ },
+ {
+  "id": "admin-analisis",
+  "width": 390,
+  "path": "/admin/aduan/POLA-DEMO-2026/analisis",
+  "finalPath": "/admin/aduan/POLA-DEMO-2026/analisis",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "w": 13,
+    "h": 44,
+    "min": 13
+   },
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 158.5,
+    "h": 29,
+    "min": 29
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 215,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 3,
+  "interactiveCount": 12,
+  "textCount": 26
+ },
+ {
+  "id": "admin-tindak-lanjut",
+  "width": 390,
+  "path": "/admin/aduan/POLA-DEMO-2026/tindak-lanjut",
+  "finalPath": "/admin/aduan/POLA-DEMO-2026/tindak-lanjut",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 158.5,
+    "h": 29,
+    "min": 29
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 215,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 2,
+  "interactiveCount": 14,
+  "textCount": 18
+ },
+ {
+  "id": "admin-temuan-detail",
+  "width": 390,
+  "path": "/admin/aduan/POLA-DEMO-2026/temuan",
+  "finalPath": "/admin/aduan/POLA-DEMO-2026/temuan",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 158.5,
+    "h": 29,
+    "min": 29
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 215,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 2,
+  "interactiveCount": 10,
+  "textCount": 9
+ },
+ {
+  "id": "admin-penugasan-supervisor",
+  "width": 390,
+  "path": "/admin/penugasan",
+  "finalPath": "/admin/penugasan",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 158.5,
+    "h": 29,
+    "min": 29
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 215,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 2,
+  "interactiveCount": 17,
+  "textCount": 26
+ },
+ {
+  "id": "admin-eskalasi",
+  "width": 390,
+  "path": "/admin/eskalasi",
+  "finalPath": "/admin/eskalasi",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 158.5,
+    "h": 29,
+    "min": 29
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 215,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 2,
+  "interactiveCount": 15,
+  "textCount": 16
+ },
+ {
+  "id": "admin-intelijen",
+  "width": 390,
+  "path": "/admin/intelijen",
+  "finalPath": "/admin/intelijen",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "summary",
+    "cls": "",
+    "text": "Lihat tabel data yang diizinkan",
+    "w": 288,
+    "h": 20,
+    "min": 20
+   },
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 158.5,
+    "h": 29,
+    "min": 29
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 215,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 3,
+  "interactiveCount": 16,
+  "textCount": 41
+ },
+ {
+  "id": "admin-temuan",
+  "width": 390,
+  "path": "/admin/temuan",
+  "finalPath": "/admin/temuan",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 158.5,
+    "h": 29,
+    "min": 29
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 215,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 2,
+  "interactiveCount": 22,
+  "textCount": 31
+ },
+ {
+  "id": "admin-pengguna",
+  "width": 390,
+  "path": "/admin/pengguna",
+  "finalPath": "/admin/pengguna",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 158.5,
+    "h": 29,
+    "min": 29
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 215,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 2,
+  "interactiveCount": 11,
+  "textCount": 20
+ },
+ {
+  "id": "admin-pengaturan",
+  "width": 390,
+  "path": "/admin/pengaturan",
+  "finalPath": "/admin/pengaturan",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "input",
+    "cls": "",
+    "text": "on",
+    "w": 13,
+    "h": 44,
+    "min": 13
+   },
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 158.5,
+    "h": 29,
+    "min": 29
+   },
+   {
+    "tag": "select",
+    "cls": "",
+    "text": "Petugas\nSupervisor\nAdmin teknis",
+    "w": 215,
+    "h": 40,
+    "min": 40
+   }
+  ],
+  "smallCount": 3,
+  "interactiveCount": 11,
+  "textCount": 15
+ },
+ {
+  "id": "admin-404",
+  "width": 390,
+  "path": "/admin/tidak-ada",
+  "finalPath": "/admin/tidak-ada",
+  "contrastFails": [],
+  "indeterminate": [],
+  "indeterminateCount": 0,
+  "smallTargets": [
+   {
+    "tag": "a",
+    "cls": "admin-logo _admin-logo_19uft_1537 active",
+    "text": "pola\n.\nAdmin",
+    "w": 158.5,
+    "h": 29,
+    "min": 29
+   }
+  ],
+  "smallCount": 1,
+  "interactiveCount": 3,
+  "textCount": 7
+ }
+]

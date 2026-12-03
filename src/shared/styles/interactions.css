@@ -1,0 +1,197 @@
+/* Interaksi v3.1 — "smooth seperti Apple": gerak pendek, easing ber-spring
+   halus, hanya transform/opacity, dan selalu bisa dimatikan.
+
+   Aturan: feedback 120–200 ms, transisi halaman 240 ms, dialog 220 ms,
+   tidak ada animasi yang menunda aksi atau menutupi konten. Safe exit
+   (quick-exit) tetap tanpa animasi. */
+
+:root {
+  --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --snap: cubic-bezier(0.2, 0.9, 0.25, 1);
+  --press: 0.972;
+}
+
+/* ---------- Kontrol ---------- */
+button,
+.button,
+a[class*="_pill_"] {
+  transition:
+    transform 180ms var(--spring),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 180ms var(--snap);
+  transform-origin: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root[data-input="pointer"] button:not(:disabled):not([class*="_quick-exit_"]):active,
+:root[data-input="pointer"] [class*="_button_"]:not([class*="_quick-exit_"]):active {
+  transform: scale(var(--press));
+}
+
+/* Safe exit tidak pernah dianimasikan. */
+[class*="_quick-exit_"],
+[class*="_quick-exit_"]:active {
+  transition: none !important;
+  transform: none !important;
+}
+
+/* Ikon di dalam tombol ikut bergerak sedikit agar tekanannya terasa. */
+button:not(:disabled):active svg {
+  transform: scale(0.94);
+  transition: transform 160ms var(--spring);
+}
+
+/* ---------- Bidang isian ---------- */
+input,
+select,
+textarea {
+  transition:
+    border-color 160ms ease,
+    box-shadow 180ms var(--snap),
+    background-color 160ms ease;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--info) 18%, transparent);
+}
+
+/* ---------- Tautan & baris ---------- */
+a[class*="_text-link_"],
+a[class*="_quiet_"] {
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+
+[class*="_staff-table-wrap_"] tbody tr {
+  transition: background-color 140ms ease;
+}
+
+/* ---------- Tab: indikator bergeser, bukan berkedip ---------- */
+[class*="_tabs_"] button,
+[class*="_staff-tabs_"] button {
+  position: relative;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+[class*="_tabs_"] button::after,
+[class*="_staff-tabs_"] button::after {
+  content: "";
+  position: absolute;
+  inset: auto 10px 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms var(--spring);
+}
+
+[class*="_tabs_"] button[aria-selected="true"]::after,
+[class*="_staff-tabs_"] button[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Dialog ---------- */
+[class*="_modal-wrap_"] {
+  animation: pola-fade 180ms ease-out both;
+}
+
+[role="dialog"] {
+  box-shadow: var(--shadow-3);
+}
+
+@keyframes pola-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Toast ---------- */
+[class*="_toast_"] {
+  animation: pola-toast 240ms var(--spring) both;
+}
+
+@keyframes pola-toast {
+  from {
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- Pesan percakapan ---------- */
+[class*="_message_"] {
+  animation: pola-msg 260ms var(--ease-enter) both;
+}
+
+@keyframes pola-msg {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- Detail yang dibuka ---------- */
+details > *:not(summary) {
+  animation: pola-msg 200ms var(--ease-enter) both;
+}
+
+/* ---------- Transisi halaman ---------- */
+/* Animasi dipasang pada #main itu sendiri (tanpa pembungkus tambahan),
+   supaya tinggi chat calc(100dvh - header) tidak berubah. */
+.route-transition {
+  animation: pola-route 240ms var(--ease-enter) both;
+}
+
+/* Tanpa animasi opasitas: teks tidak boleh sempat memudar (kontras
+   transien juga memicu axe color-contrast). Gerak saja. */
+@keyframes pola-route {
+  from {
+    transform: translateY(7px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- Kinerja & preferensi ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [class*="_modal-wrap_"],
+  [class*="_toast_"],
+  [class*="_message_"],
+  details > *:not(summary),
+  .route-transition,
+  [class*="_tabs_"] button::after,
+  [class*="_staff-tabs_"] button::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  button,
+  .button,
+  input,
+  select,
+  textarea {
+    transition: none !important;
+  }
+
+  :root[data-input="pointer"] button:not(:disabled):active,
+  :root[data-input="pointer"] .button:active {
+    transform: none;
+  }
+}
+
+html[data-reduce-motion="true"] .route-transition,
+html[data-reduce-motion="true"] .toast,
+html[data-reduce-motion="true"] [class*="_message_"] {
+  animation: none !important;
+}

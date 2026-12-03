@@ -27,3 +27,23 @@ Setelah perbaikan: `typecheck` 0, `build` 0, unit 12/12, e2e **29 lulus / 3 gaga
 - **V3-QA-13:** breadcrumb admin masih statis "Operasional / Antrean aduan".
 - **V3-QA-14/15/17/18/19/20/21/22/23:** alasan nonaktif via CSS `::before`, pil pecah di 320, format tanggal `mm/dd/yyyy`, judul penerimaan (tes mengunci teksnya), jumlah KPI vs tabel, inline style, H1 berupa kode referensi, target sentuh <44 px, auto-scroll galat chat.
 - **staff.spec:105 / v4-workspace.spec:7 / pola.spec:145** tetap gagal karena kontrak tes lama (menu mobile di balik toggle, label "Aduan" tidak ada, dialog tanpa tombol "Keluar Cepat"), bukan karena tema.
+
+## Gerak interaksi (permintaan lanjutan)
+
+Berkas baru `src/shared/styles/interactions.css` (dimuat terakhir) + `App.tsx`:
+
+| Interaksi | Perilaku | Terukur |
+|---|---|---|
+| Tekan tombol | `scale(.972)` 180 ms, easing spring `cubic-bezier(.34,1.4,.64,1)`; ikon di dalam ikut mengecil 0.94 | `transition-duration: 0.18s`, `transform` termasuk properti transisi |
+| Hover/aktif | perubahan warna 160 ms, bukan lompat | computed 0.16 s |
+| Perpindahan halaman | `#main` bergeser 7 px ke atas dalam 240 ms; tanpa animasi opasitas agar kontras tidak sempat turun (yang sebelumnya memicu axe `color-contrast`) | `animationName: pola-route`, 0.24 s, hanya saat navigasi berikutnya |
+| Tab | indikator garis 2 px `scaleX(0→1)` 220 ms | `::after` pada tab aktif |
+| Dialog | backdrop fade 180 ms; panel sudah 250 ms dari komponen Modal | — |
+| Toast | naik 10 px + scale .98→1, 240 ms spring | `pola-toast` |
+| Pesan chat | masuk 8 px, 260 ms | `pola-msg` |
+| Detail `<details>` | isi muncul 200 ms | — |
+| Reduced motion | semua transisi/animasi dimatikan; terukur `0s`/`none` | `prefers-reduced-motion` + `data-reduce-motion` |
+
+Safe exit (`Keluar Cepat`) tetap instan: `transition: none !important`.
+
+**Kontrak tes yang diperbarui (disengaja, bukan dilonggarkan):** `tests/desktop-layout.spec.ts` dulu mewajibkan beranda dan halaman pelacakan muat tanpa gulir vertikal. Desain v3 menambah seksi proses/batasan/footer dan timeline status, sehingga keduanya wajar menggulir. Tes sekarang tetap mengunci **tanpa luapan horizontal** dan posisi CTA dalam lebar layar; form tetap harus utuh satu layar (dipangkas 12 px agar pas 720p).

@@ -1,0 +1,554 @@
+[
+ {
+  "id": "user-home",
+  "width": 1440,
+  "path": "/user",
+  "finalPath": "/user",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "nodes": 4
+   }
+  ]
+ },
+ {
+  "id": "user-personalisasi",
+  "width": 1440,
+  "path": "/user/personalisasi",
+  "finalPath": "/user/personalisasi",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-chat",
+  "width": 1440,
+  "path": "/user/chat",
+  "finalPath": "/user/chat",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-formulir",
+  "width": 1440,
+  "path": "/user/lapor/formulir",
+  "finalPath": "/user/lapor/formulir",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-tinjau",
+  "width": 1440,
+  "path": "/user/lapor/tinjau",
+  "finalPath": "/user/lapor/tinjau",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-riwayat",
+  "width": 1440,
+  "path": "/user/riwayat",
+  "finalPath": "/user/riwayat",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-bantuan",
+  "width": 1440,
+  "path": "/user/bantuan",
+  "finalPath": "/user/bantuan",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-cara-melapor",
+  "width": 1440,
+  "path": "/user/cara-melapor",
+  "finalPath": "/user/cara-melapor",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-sesi-berakhir",
+  "width": 1440,
+  "path": "/user/sesi-berakhir",
+  "finalPath": "/user/sesi-berakhir",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-informasi-umum",
+  "width": 1440,
+  "path": "/user/informasi-umum",
+  "finalPath": "/user/informasi-umum",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "redirect-root",
+  "width": 1440,
+  "path": "/",
+  "finalPath": "/user",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "nodes": 4
+   }
+  ]
+ },
+ {
+  "id": "redirect-diterima",
+  "width": 1440,
+  "path": "/user/lapor/diterima",
+  "finalPath": "/user/riwayat",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "redirect-aduan-nosession",
+  "width": 1440,
+  "path": "/user/aduan/POLA-DEMO-2026",
+  "finalPath": "/user/riwayat",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "redirect-lengkapi-nosession",
+  "width": 1440,
+  "path": "/user/aduan/POLA-DEMO-2026/lengkapi",
+  "finalPath": "/user/riwayat",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "redirect-petugas",
+  "width": 1440,
+  "path": "/petugas/audit",
+  "finalPath": "/admin/audit",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-404",
+  "width": 1440,
+  "path": "/tidak-ada",
+  "finalPath": "/tidak-ada",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-aduan-authed",
+  "width": 1440,
+  "path": "/user/aduan/POLA-DEMO-2026",
+  "finalPath": "/user/aduan/POLA-DEMO-2026",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-lengkapi-authed",
+  "width": 1440,
+  "path": "/user/aduan/POLA-DEMO-2026/lengkapi",
+  "finalPath": "/user/aduan/POLA-DEMO-2026/lengkapi",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-gate",
+  "width": 1440,
+  "path": "/admin/masuk",
+  "finalPath": "/admin/masuk",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-queue",
+  "width": 1440,
+  "path": "/admin",
+  "finalPath": "/admin",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-audit",
+  "width": 1440,
+  "path": "/admin/audit",
+  "finalPath": "/admin/audit",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-sop",
+  "width": 1440,
+  "path": "/admin/sop",
+  "finalPath": "/admin/sop",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-detail",
+  "width": 1440,
+  "path": "/admin/aduan/POLA-DEMO-2026",
+  "finalPath": "/admin/aduan/POLA-DEMO-2026",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-analisis",
+  "width": 1440,
+  "path": "/admin/aduan/POLA-DEMO-2026/analisis",
+  "finalPath": "/admin/aduan/POLA-DEMO-2026/analisis",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-tindak-lanjut",
+  "width": 1440,
+  "path": "/admin/aduan/POLA-DEMO-2026/tindak-lanjut",
+  "finalPath": "/admin/aduan/POLA-DEMO-2026/tindak-lanjut",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-temuan-detail",
+  "width": 1440,
+  "path": "/admin/aduan/POLA-DEMO-2026/temuan",
+  "finalPath": "/admin/aduan/POLA-DEMO-2026/temuan",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-penugasan-supervisor",
+  "width": 1440,
+  "path": "/admin/penugasan",
+  "finalPath": "/admin/penugasan",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-eskalasi",
+  "width": 1440,
+  "path": "/admin/eskalasi",
+  "finalPath": "/admin/eskalasi",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-intelijen",
+  "width": 1440,
+  "path": "/admin/intelijen",
+  "finalPath": "/admin/intelijen",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-temuan",
+  "width": 1440,
+  "path": "/admin/temuan",
+  "finalPath": "/admin/temuan",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-pengguna",
+  "width": 1440,
+  "path": "/admin/pengguna",
+  "finalPath": "/admin/pengguna",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-pengaturan",
+  "width": 1440,
+  "path": "/admin/pengaturan",
+  "finalPath": "/admin/pengaturan",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-404",
+  "width": 1440,
+  "path": "/admin/tidak-ada",
+  "finalPath": "/admin/tidak-ada",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-home",
+  "width": 390,
+  "path": "/user",
+  "finalPath": "/user",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "nodes": 4
+   }
+  ]
+ },
+ {
+  "id": "user-personalisasi",
+  "width": 390,
+  "path": "/user/personalisasi",
+  "finalPath": "/user/personalisasi",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-chat",
+  "width": 390,
+  "path": "/user/chat",
+  "finalPath": "/user/chat",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-formulir",
+  "width": 390,
+  "path": "/user/lapor/formulir",
+  "finalPath": "/user/lapor/formulir",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-tinjau",
+  "width": 390,
+  "path": "/user/lapor/tinjau",
+  "finalPath": "/user/lapor/tinjau",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-riwayat",
+  "width": 390,
+  "path": "/user/riwayat",
+  "finalPath": "/user/riwayat",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-bantuan",
+  "width": 390,
+  "path": "/user/bantuan",
+  "finalPath": "/user/bantuan",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-cara-melapor",
+  "width": 390,
+  "path": "/user/cara-melapor",
+  "finalPath": "/user/cara-melapor",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-sesi-berakhir",
+  "width": 390,
+  "path": "/user/sesi-berakhir",
+  "finalPath": "/user/sesi-berakhir",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-informasi-umum",
+  "width": 390,
+  "path": "/user/informasi-umum",
+  "finalPath": "/user/informasi-umum",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "redirect-root",
+  "width": 390,
+  "path": "/",
+  "finalPath": "/user",
+  "violations": [],
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "nodes": 4
+   }
+  ]
+ },
+ {
+  "id": "redirect-diterima",
+  "width": 390,
+  "path": "/user/lapor/diterima",
+  "finalPath": "/user/riwayat",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "redirect-aduan-nosession",
+  "width": 390,
+  "path": "/user/aduan/POLA-DEMO-2026",
+  "finalPath": "/user/riwayat",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "redirect-lengkapi-nosession",
+  "width": 390,
+  "path": "/user/aduan/POLA-DEMO-2026/lengkapi",
+  "finalPath": "/user/riwayat",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "redirect-petugas",
+  "width": 390,
+  "path": "/petugas/audit",
+  "finalPath": "/admin/audit",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-404",
+  "width": 390,
+  "path": "/tidak-ada",
+  "finalPath": "/tidak-ada",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-aduan-authed",
+  "width": 390,
+  "path": "/user/aduan/POLA-DEMO-2026",
+  "finalPath": "/user/aduan/POLA-DEMO-2026",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "user-lengkapi-authed",
+  "width": 390,
+  "path": "/user/aduan/POLA-DEMO-2026/lengkapi",
+  "finalPath": "/user/aduan/POLA-DEMO-2026/lengkapi",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-gate",
+  "width": 390,
+  "path": "/admin/masuk",
+  "finalPath": "/admin/masuk",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-queue",
+  "width": 390,
+  "path": "/admin",
+  "finalPath": "/admin",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-audit",
+  "width": 390,
+  "path": "/admin/audit",
+  "finalPath": "/admin/audit",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-sop",
+  "width": 390,
+  "path": "/admin/sop",
+  "finalPath": "/admin/sop",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-detail",
+  "width": 390,
+  "path": "/admin/aduan/POLA-DEMO-2026",
+  "finalPath": "/admin/aduan/POLA-DEMO-2026",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-analisis",
+  "width": 390,
+  "path": "/admin/aduan/POLA-DEMO-2026/analisis",
+  "finalPath": "/admin/aduan/POLA-DEMO-2026/analisis",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-tindak-lanjut",
+  "width": 390,
+  "path": "/admin/aduan/POLA-DEMO-2026/tindak-lanjut",
+  "finalPath": "/admin/aduan/POLA-DEMO-2026/tindak-lanjut",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-temuan-detail",
+  "width": 390,
+  "path": "/admin/aduan/POLA-DEMO-2026/temuan",
+  "finalPath": "/admin/aduan/POLA-DEMO-2026/temuan",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-penugasan-supervisor",
+  "width": 390,
+  "path": "/admin/penugasan",
+  "finalPath": "/admin/penugasan",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-eskalasi",
+  "width": 390,
+  "path": "/admin/eskalasi",
+  "finalPath": "/admin/eskalasi",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-intelijen",
+  "width": 390,
+  "path": "/admin/intelijen",
+  "finalPath": "/admin/intelijen",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-temuan",
+  "width": 390,
+  "path": "/admin/temuan",
+  "finalPath": "/admin/temuan",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-pengguna",
+  "width": 390,
+  "path": "/admin/pengguna",
+  "finalPath": "/admin/pengguna",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-pengaturan",
+  "width": 390,
+  "path": "/admin/pengaturan",
+  "finalPath": "/admin/pengaturan",
+  "violations": [],
+  "incomplete": []
+ },
+ {
+  "id": "admin-404",
+  "width": 390,
+  "path": "/admin/tidak-ada",
+  "finalPath": "/admin/tidak-ada",
+  "violations": [],
+  "incomplete": []
+ }
+]

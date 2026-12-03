@@ -1,0 +1,672 @@
+{
+ "structure": [
+  {
+   "id": "user-home",
+   "h1": [
+    "Ada ruang untuk ceritamu."
+   ],
+   "h2": 5,
+   "h3": 3,
+   "landmarks": [
+    "HEADER",
+    "NAV[Navigasi utama]",
+    "MAIN",
+    "FOOTER",
+    "NAV[Mulai]",
+    "NAV[Pelajari]",
+    "NAV[Peninjau]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA — Portal Pelapor"
+  },
+  {
+   "id": "user-personalisasi",
+   "h1": [
+    "Pilih teman visual untuk bercerita."
+   ],
+   "h2": 3,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "NAV[Navigasi utama]",
+    "MAIN",
+    "FOOTER",
+    "NAV[Mulai]",
+    "NAV[Pelajari]",
+    "NAV[Peninjau]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA — Portal Pelapor"
+  },
+  {
+   "id": "user-chat",
+   "h1": [
+    "Percakapan dengan asisten POLA"
+   ],
+   "h2": 3,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "NAV[Navigasi utama]",
+    "MAIN",
+    "ASIDE",
+    "FOOTER",
+    "NAV[Mulai]",
+    "NAV[Pelajari]",
+    "NAV[Peninjau]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA — Portal Pelapor"
+  },
+  {
+   "id": "user-formulir",
+   "h1": [
+    "Sampaikan dengan cara Anda."
+   ],
+   "h2": 4,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "NAV[Navigasi utama]",
+    "MAIN",
+    "ASIDE",
+    "FOOTER",
+    "NAV[Mulai]",
+    "NAV[Pelajari]",
+    "NAV[Peninjau]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA — Portal Pelapor"
+  },
+  {
+   "id": "user-tinjau",
+   "h1": [
+    "Cerita Anda, tetap milik Anda."
+   ],
+   "h2": 7,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "NAV[Navigasi utama]",
+    "MAIN",
+    "ASIDE",
+    "FOOTER",
+    "NAV[Mulai]",
+    "NAV[Pelajari]",
+    "NAV[Peninjau]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA — Portal Pelapor"
+  },
+  {
+   "id": "user-riwayat",
+   "h1": [
+    "Lanjutkan langkah yang sudah dimulai."
+   ],
+   "h2": 4,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "NAV[Navigasi utama]",
+    "MAIN",
+    "FOOTER",
+    "NAV[Mulai]",
+    "NAV[Pelajari]",
+    "NAV[Peninjau]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA — Portal Pelapor"
+  },
+  {
+   "id": "user-bantuan",
+   "h1": [
+    "Pahami setiap langkahnya."
+   ],
+   "h2": 3,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "NAV[Navigasi utama]",
+    "MAIN",
+    "FOOTER",
+    "NAV[Mulai]",
+    "NAV[Pelajari]",
+    "NAV[Peninjau]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA — Portal Pelapor"
+  },
+  {
+   "id": "user-cara-melapor",
+   "h1": [
+    "Mulai dari cerita. Lanjut sesuai kesiapan."
+   ],
+   "h2": 7,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "NAV[Navigasi utama]",
+    "MAIN",
+    "FOOTER",
+    "NAV[Mulai]",
+    "NAV[Pelajari]",
+    "NAV[Peninjau]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA — Portal Pelapor"
+  },
+  {
+   "id": "user-sesi-berakhir",
+   "h1": [
+    "Sesi Anda telah berakhir."
+   ],
+   "h2": 3,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "NAV[Navigasi utama]",
+    "MAIN",
+    "FOOTER",
+    "NAV[Mulai]",
+    "NAV[Pelajari]",
+    "NAV[Peninjau]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA — Portal Pelapor"
+  },
+  {
+   "id": "user-informasi-umum",
+   "h1": [
+    "Luangkan waktu sejenak."
+   ],
+   "h2": 0,
+   "h3": 0,
+   "landmarks": [
+    "MAIN"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "Informasi umum"
+  },
+  {
+   "id": "redirect-root",
+   "h1": [
+    "Ada ruang untuk ceritamu."
+   ],
+   "h2": 5,
+   "h3": 3,
+   "landmarks": [
+    "HEADER",
+    "NAV[Navigasi utama]",
+    "MAIN",
+    "FOOTER",
+    "NAV[Mulai]",
+    "NAV[Pelajari]",
+    "NAV[Peninjau]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA — Portal Pelapor"
+  },
+  {
+   "id": "redirect-diterima",
+   "h1": [
+    "Lanjutkan langkah yang sudah dimulai."
+   ],
+   "h2": 4,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "NAV[Navigasi utama]",
+    "MAIN",
+    "FOOTER",
+    "NAV[Mulai]",
+    "NAV[Pelajari]",
+    "NAV[Peninjau]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA — Portal Pelapor"
+  },
+  {
+   "id": "redirect-aduan-nosession",
+   "h1": [
+    "Lanjutkan langkah yang sudah dimulai."
+   ],
+   "h2": 4,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "NAV[Navigasi utama]",
+    "MAIN",
+    "FOOTER",
+    "NAV[Mulai]",
+    "NAV[Pelajari]",
+    "NAV[Peninjau]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA — Portal Pelapor"
+  },
+  {
+   "id": "redirect-lengkapi-nosession",
+   "h1": [
+    "Lanjutkan langkah yang sudah dimulai."
+   ],
+   "h2": 4,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "NAV[Navigasi utama]",
+    "MAIN",
+    "FOOTER",
+    "NAV[Mulai]",
+    "NAV[Pelajari]",
+    "NAV[Peninjau]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA — Portal Pelapor"
+  },
+  {
+   "id": "redirect-petugas",
+   "h1": [
+    "Di balik setiap aduan, ada langkah yang berarti."
+   ],
+   "h2": 0,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "MAIN"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA Admin — Workspace Petugas"
+  },
+  {
+   "id": "user-404",
+   "h1": [
+    "Halaman tidak ditemukan"
+   ],
+   "h2": 3,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "NAV[Navigasi utama]",
+    "MAIN",
+    "FOOTER",
+    "NAV[Mulai]",
+    "NAV[Pelajari]",
+    "NAV[Peninjau]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA — Portal Pelapor"
+  },
+  {
+   "id": "user-aduan-authed",
+   "h1": [
+    "Setiap langkah, lebih jelas."
+   ],
+   "h2": 6,
+   "h3": 3,
+   "landmarks": [
+    "HEADER",
+    "NAV[Navigasi utama]",
+    "MAIN",
+    "ASIDE",
+    "FOOTER",
+    "NAV[Mulai]",
+    "NAV[Pelajari]",
+    "NAV[Peninjau]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA — Portal Pelapor"
+  },
+  {
+   "id": "user-lengkapi-authed",
+   "h1": [
+    "Lengkapi, tanpa mengulang cerita."
+   ],
+   "h2": 4,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "NAV[Navigasi utama]",
+    "MAIN",
+    "FOOTER",
+    "NAV[Mulai]",
+    "NAV[Pelajari]",
+    "NAV[Peninjau]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA — Portal Pelapor"
+  },
+  {
+   "id": "admin-gate",
+   "h1": [
+    "Di balik setiap aduan, ada langkah yang berarti."
+   ],
+   "h2": 0,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "MAIN"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA Admin — Workspace Petugas"
+  },
+  {
+   "id": "admin-queue",
+   "h1": [
+    "Antrean aduan"
+   ],
+   "h2": 1,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "MAIN",
+    "ASIDE[Navigasi ruang kerja]",
+    "NAV[Navigasi ruang kerja]",
+    "HEADER",
+    "SECTION[Ringkasan antrean]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA Admin — Workspace Petugas"
+  },
+  {
+   "id": "admin-audit",
+   "h1": [
+    "Jejak keputusan, bukan sekadar status."
+   ],
+   "h2": 1,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "MAIN",
+    "ASIDE[Navigasi ruang kerja]",
+    "NAV[Navigasi ruang kerja]",
+    "HEADER"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA Admin — Workspace Petugas"
+  },
+  {
+   "id": "admin-sop",
+   "h1": [
+    "Pedoman di setiap langkah."
+   ],
+   "h2": 0,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "MAIN",
+    "ASIDE[Navigasi ruang kerja]",
+    "NAV[Navigasi ruang kerja]",
+    "HEADER"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA Admin — Workspace Petugas"
+  },
+  {
+   "id": "admin-detail",
+   "h1": [
+    "POLA-DEMO-2026"
+   ],
+   "h2": 2,
+   "h3": 1,
+   "landmarks": [
+    "HEADER",
+    "MAIN",
+    "ASIDE[Navigasi ruang kerja]",
+    "NAV[Navigasi ruang kerja]",
+    "HEADER",
+    "NAV[Alur pemeriksaan]",
+    "ASIDE[Panel tindakan aduan]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA Admin — Workspace Petugas"
+  },
+  {
+   "id": "admin-analisis",
+   "h1": [
+    "Pahami konteks sebelum menyimpulkan."
+   ],
+   "h2": 2,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "MAIN",
+    "ASIDE[Navigasi ruang kerja]",
+    "NAV[Navigasi ruang kerja]",
+    "HEADER",
+    "ASIDE"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA Admin — Workspace Petugas"
+  },
+  {
+   "id": "admin-tindak-lanjut",
+   "h1": [
+    "Ubah keputusan menjadi langkah."
+   ],
+   "h2": 2,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "MAIN",
+    "ASIDE[Navigasi ruang kerja]",
+    "NAV[Navigasi ruang kerja]",
+    "HEADER"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA Admin — Workspace Petugas"
+  },
+  {
+   "id": "admin-temuan-detail",
+   "h1": [
+    "Akses dibatasi untuk peran ini"
+   ],
+   "h2": 0,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "MAIN",
+    "ASIDE[Navigasi ruang kerja]",
+    "NAV[Navigasi ruang kerja]"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA Admin — Workspace Petugas"
+  },
+  {
+   "id": "admin-penugasan-supervisor",
+   "h1": [
+    "Orang yang tepat. Langkah yang jelas."
+   ],
+   "h2": 2,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "MAIN",
+    "ASIDE[Navigasi ruang kerja]",
+    "NAV[Navigasi ruang kerja]",
+    "HEADER",
+    "ASIDE"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA Admin — Workspace Petugas"
+  },
+  {
+   "id": "admin-eskalasi",
+   "h1": [
+    "Jangan biarkan langkah terhenti."
+   ],
+   "h2": 0,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "MAIN",
+    "ASIDE[Navigasi ruang kerja]",
+    "NAV[Navigasi ruang kerja]",
+    "HEADER"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA Admin — Workspace Petugas"
+  },
+  {
+   "id": "admin-intelijen",
+   "h1": [
+    "Lihat pola. Pertanyakan kesimpulannya."
+   ],
+   "h2": 3,
+   "h3": 1,
+   "landmarks": [
+    "HEADER",
+    "MAIN",
+    "ASIDE[Navigasi ruang kerja]",
+    "NAV[Navigasi ruang kerja]",
+    "HEADER",
+    "ASIDE"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA Admin — Workspace Petugas"
+  },
+  {
+   "id": "admin-temuan",
+   "h1": [
+    "Setiap temuan punya pijakan."
+   ],
+   "h2": 3,
+   "h3": 1,
+   "landmarks": [
+    "HEADER",
+    "MAIN",
+    "ASIDE[Navigasi ruang kerja]",
+    "NAV[Navigasi ruang kerja]",
+    "HEADER",
+    "ASIDE"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA Admin — Workspace Petugas"
+  },
+  {
+   "id": "admin-pengguna",
+   "h1": [
+    "Kelola akses. Jaga batasnya."
+   ],
+   "h2": 0,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "MAIN",
+    "ASIDE[Navigasi ruang kerja]",
+    "NAV[Navigasi ruang kerja]",
+    "HEADER"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA Admin — Workspace Petugas"
+  },
+  {
+   "id": "admin-pengaturan",
+   "h1": [
+    "Ruang kerja yang terarah."
+   ],
+   "h2": 1,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "MAIN",
+    "ASIDE[Navigasi ruang kerja]",
+    "NAV[Navigasi ruang kerja]",
+    "HEADER"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA Admin — Workspace Petugas"
+  },
+  {
+   "id": "admin-404",
+   "h1": [
+    "Halaman admin tidak ditemukan"
+   ],
+   "h2": 0,
+   "h3": 0,
+   "landmarks": [
+    "HEADER",
+    "MAIN"
+   ],
+   "dupIds": [],
+   "lang": "id",
+   "imgs": [],
+   "title": "POLA Admin — Workspace Petugas"
+  }
+ ],
+ "findings": {
+  "path": "/admin/aduan/POLA-DEMO-2026/temuan",
+  "h1": "Setiap temuan punya pijakan.",
+  "body": "Lewati ke konten\npola\n.\nAdmin\nWorkspace penanganan aduan\nData demo\nRuang petugas\nUnit pendampingan demo\nSimulasi peran\nPetugas\nSupervisor\nAdmin teknis\nAntrean aduan\n10\nPenugasan\nPerlu perhatian\nIntelijen agregat\nReview temuan\nJejak aktivitas\nPedoman & SOP\nBuka portal pelapor ↗\n\nReview dengan cermat.\nKeputusan tetap pada manusia.\n\nAkses berdasarkan peran demo. Jangan masukkan data nyata.\nNA\nSupervisor\nSupervisor demo\nAkhiri sesi petugas\nOperasional / Detail aduan\nLingkungan demo\nEvidence-based fi"
+ },
+ "axe": [
+  {
+   "id": "admin-temuan-supervisor",
+   "width": 1440,
+   "violations": []
+  }
+ ]
+}

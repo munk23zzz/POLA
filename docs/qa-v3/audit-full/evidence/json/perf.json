@@ -1,0 +1,91 @@
+{
+ "url": "http://127.0.0.1:5199/user",
+ "width": 1440,
+ "wallClockMs": 6093,
+ "perf": {
+  "lcp": 164,
+  "lcpEl": "h1.",
+  "cls": 0.039931904775779105,
+  "shifts": [
+   {
+    "v": 0,
+    "t": 161
+   },
+   {
+    "v": 0.0399,
+    "t": 168
+   }
+  ],
+  "fcp": 164,
+  "longTasks": 1,
+  "longTaskMs": 100,
+  "lcpSize": 73280,
+  "ttfb": 1.8999999985098839,
+  "domContentLoaded": 46.79999999701977,
+  "load": 46.79999999701977,
+  "transferSize": 711,
+  "decodedBodySize": 411,
+  "resources": 8,
+  "byType": {
+   "script": 1,
+   "link": 1,
+   "css": 6
+  },
+  "transferTotal": 1490283,
+  "decodedTotal": 1868182,
+  "slowest": [
+   {
+    "url": "/fonts/inter-0.ttf",
+    "ms": 80,
+    "size": 325120
+   },
+   {
+    "url": "/fonts/inter-2.ttf",
+    "ms": 73,
+    "size": 326348
+   },
+   {
+    "url": "/fonts/inter-1.ttf",
+    "ms": 72,
+    "size": 325604
+   },
+   {
+    "url": "/fonts/instrument-serif-italic-latin.woff2",
+    "ms": 71,
+    "size": 22428
+   },
+   {
+    "url": "/fonts/instrument-serif-latin.woff2",
+    "ms": 70,
+    "size": 21332
+   },
+   {
+    "url": "/fonts/inter-3.ttf",
+    "ms": 69,
+    "size": 326768
+   }
+  ]
+ },
+ "lateLcp": null,
+ "cpu": {},
+ "requests": {
+  "total": 9,
+  "byType": {
+   "document": 1,
+   "script": 1,
+   "stylesheet": 1,
+   "font": 6
+  },
+  "list": [
+   "document /user",
+   "script /assets/index-BJDXrdJW.js",
+   "stylesheet /assets/index-DdU_-k-T.css",
+   "font /fonts/inter-0.ttf",
+   "font /fonts/inter-3.ttf",
+   "font /fonts/inter-2.ttf",
+   "font /fonts/instrument-serif-latin.woff2",
+   "font /fonts/instrument-serif-italic-latin.woff2",
+   "font /fonts/inter-1.ttf"
+  ]
+ }
+}

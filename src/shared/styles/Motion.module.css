@@ -65,12 +65,10 @@
   }
 }
 
-/* Fast repeated controls and urgent exits remain immediate. */
+/* Hanya keluar cepat yang harus instan. Kontrol lain mendapat transisi
+   pendek dari interactions.css. */
 
-.quick-exit,
-.tabs button,
-.staff-tabs button,
-.suggestions button {
+[class*="_quick-exit_"] {
   transition: none !important;
 }
 

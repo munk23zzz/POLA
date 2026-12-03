@@ -1,8 +1,9 @@
+import { useEffect, useRef, useState } from "react";
 import { fresh } from "@/entities/complaint/model/draft";
 import { classes } from "@/shared/styles/classes";
 import { Modal } from "@/shared/ui/Modal";
 import { Check } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { AdminHeader } from "./layouts/AdminLayout";
 import { UserFooter, UserHeader } from "./layouts/UserLayout";
@@ -23,6 +24,17 @@ export function App() {
     setDraft,
   } = useAppController();
   const nav = useNavigate();
+  const location = useLocation();
+  const lastPath = useRef(location.pathname);
+  const [animateRoute, setAnimateRoute] = useState(false);
+  useEffect(() => {
+    // Hanya animasikan navigasi berikutnya; muat pertama tidak dianimasikan
+    // agar tidak ada pergeseran 7px saat pengukuran/axe berjalan.
+    if (lastPath.current !== location.pathname) {
+      lastPath.current = location.pathname;
+      setAnimateRoute(true);
+    }
+  }, [location.pathname]);
   return (
     <>
       <a className={classes("skip")} href="#main">
@@ -38,7 +50,11 @@ export function App() {
         />
       )}
       {isStaff && <AdminHeader />}
-      <main id="main">
+      <main
+        id="main"
+        key={location.pathname}
+        className={animateRoute ? classes("route-transition") : undefined}
+      >
         <AppRouter />
       </main>
       {!neutral && !isStaff && <UserFooter />}

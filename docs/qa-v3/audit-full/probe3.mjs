@@ -1,0 +1,36 @@
+import { chromium } from '/home/munk/Downloads/POLA-FRONTEND-V4/pola/node_modules/playwright/index.mjs';
+const BASE = 'http://127.0.0.1:5199';
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+const p = await ctx.newPage();
+p.on('console', m => { if (m.type() === 'error') console.log('CONSOLE', m.text()); });
+const spaLinks = async (path) => {
+  await p.evaluate((to) => {
+    document.querySelectorAll('#qa-tmp-link').forEach(n => n.remove());
+    const a = document.createElement('a');
+    a.id = 'qa-tmp-link'; a.href = to; a.textContent = 'qa'; a.style.cssText='position:fixed;left:2px;top:2px;z-index:99999;background:#fff;color:#000;padding:2px;font-size:10px';
+    document.body.appendChild(a);
+  }, path);
+  await p.mouse.click(12, 8);
+  await p.waitForTimeout(500);
+  await p.evaluate(() => document.querySelectorAll('#qa-tmp-link').forEach(n => n.remove()));
+};
+await p.goto(BASE + '/admin', { waitUntil: 'networkidle' });
+await p.getByRole('button', { name: /Masuk sebagai/i }).click();
+await p.waitForTimeout(400);
+console.log('queue', (await p.locator('#main h1').first().innerText()).slice(0,50));
+await spaLinks('/admin/penugasan');
+console.log('penugasan@petugas', p.url(), (await p.locator('#main h1').first().innerText()).slice(0,50));
+await p.selectOption('label:has-text("Simulasi peran") select', 'supervisor');
+await p.waitForTimeout(400);
+console.log('after role', p.url(), (await p.locator('#main h1').first().innerText()).slice(0,50));
+await spaLinks('/admin/intelijen');
+console.log('intelijen', p.url(), (await p.locator('#main h1').first().innerText()).slice(0,50));
+await p.goto(BASE + '/user/riwayat', { waitUntil: 'networkidle' });
+await p.getByRole('button', { name: /Isi kredensial demo/i }).click();
+await p.getByRole('button', { name: /Buka aduan/i }).click();
+await p.waitForTimeout(500);
+console.log('after open', p.url());
+await spaLinks('/user/aduan/POLA-DEMO-2026/lengkapi');
+console.log('lengkapi', p.url(), (await p.locator('#main h1').first().innerText()).slice(0,50));
+await b.close();

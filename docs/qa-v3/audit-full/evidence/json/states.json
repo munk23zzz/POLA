@@ -1,0 +1,100 @@
+[
+ {
+  "id": "S1-form-empty",
+  "pass": true,
+  "detail": "alert=\"Periksa isian berikut Cerita kejadian belum diisi\" aria-invalid=true focus=TEXTAREA:Cerita kejadian step=Tentang kejadian",
+  "alert": "Periksa isian berikut Cerita kejadian belum diisi",
+  "alertRole": "alert",
+  "invalid": "true",
+  "describedby": "_r_0_-error",
+  "focus": "TEXTAREA:Cerita kejadian",
+  "step": "Tentang kejadian",
+  "consoleErrors": []
+ },
+ {
+  "id": "S2-upload-fail",
+  "pass": true,
+  "detail": "salah tipe=\"Gunakan foto JPEG, PNG, atau WebP.\"; terlalu besar=\"Ukuran foto maksimal 10 MB.\"; foto terpasang=0",
+  "e1": "Gunakan foto JPEG, PNG, atau WebP.",
+  "e2": "Ukuran foto maksimal 10 MB.",
+  "photos": 0,
+  "consoleErrors": []
+ },
+ {
+  "id": "S3-chat-send",
+  "pass": true,
+  "detail": "pesan 2→3; aria-live=1; tombol-kirim-kosong-disabled=true; tail=\" bercerita tentang kejadian di sekolah. Asisten AI POLA 22.43 Apakah Anda aman untuk menggunakan perangkat ini sekarang?\"",
+  "count": 3,
+  "text": "22.43 Saya ingin bercerita tentang kejadian di sekolah. Asisten AI POLA 22.43 Apakah Anda aman untuk menggunakan perangkat ini sekarang?",
+  "live": 1,
+  "console": 0,
+  "before": 2,
+  "emptyDisabled": true,
+  "consoleErrors": []
+ },
+ {
+  "id": "S4-admin-filter-empty",
+  "pass": true,
+  "detail": "rows 6→0→6; status=\"0 aduan\"; empty=\"Tidak ada aduan yang cocok\"",
+  "count": "0 aduan",
+  "empty": "Tidak ada aduan yang cocok",
+  "rows": 0,
+  "rowsBefore": 6,
+  "rowsAfter": 6,
+  "consoleErrors": []
+ },
+ {
+  "id": "S5-admin-audit-empty",
+  "pass": true,
+  "detail": "empty=\"Belum ada aktivitas yang cocok\"",
+  "empty": "Belum ada aktivitas yang cocok",
+  "consoleErrors": []
+ },
+ {
+  "id": "S6-404",
+  "pass": true,
+  "detail": "h1=\"Halaman tidak ditemukan\" klik-beranda→/user",
+  "h1": "Halaman tidak ditemukan",
+  "final": "/user",
+  "consoleErrors": []
+ },
+ {
+  "id": "S7-403",
+  "pass": true,
+  "detail": "tabTemuan=1; h1=\"Akses dibatasi untuk peran ini\"",
+  "h1": "Akses dibatasi untuk peran ini",
+  "tabCount": 1,
+  "consoleErrors": []
+ },
+ {
+  "id": "S8-session-expired",
+  "pass": false,
+  "detail": "awal=/user/aduan/POLA-DEMO-2026; setelah 15m=/user/riwayat; h1=\"Lanjutkan langkah\nyang sudah dimulai.\"; referensi terlihat=false",
+  "path": "/user/riwayat",
+  "h1": "Lanjutkan langkah\nyang sudah dimulai.",
+  "body": false,
+  "buttons": [
+   "Kode pemulihan hilang?"
+  ],
+  "urlBefore": "/user/aduan/POLA-DEMO-2026",
+  "consoleErrors": []
+ },
+ {
+  "id": "S9-submit",
+  "pass": true,
+  "detail": "path=/user/lapor/diterima; referensi=POLA-DEMO-85655B43; h1=\"Aduan Anda telah diterima.\"",
+  "path": "/user/lapor/diterima",
+  "h1": "Aduan Anda telah diterima.",
+  "body": "Lewati ke konten\npola\n.\nDemo\nCara melapor\nBantuan\nPersonalisasi\nRiwayat\nKunci riwayat\nKeluar Cepat\nPengiriman demo berhasil\nAduan Anda telah diterima.\n\nTerima kasih sudah menyusun cerita Anda.\nSimpan informasi berikut untuk membuka aduan kembali pada sesi demo ini.\n\nNomor referensi\nPOLA-DEMO-85655B43\nKode pemulihan\n•••• •••• •••• ••••\nSalin informasi akses\nKode adalah rahasia akses, berbeda dari nomor referensi. Simpan di tempat yang hanya dapat Anda akses. Reload menghapus aduan baru pada demo ini.\nLihat status aduan\n\nData fiktif. Belum diteruskan ke lembaga atau petugas nyata.\n\npola\n.\n\nRuang cerita, langkah berarti.\n\nHalaman ini adalah prototipe untuk demo. Tidak ada aduan yang benar-benar diteruskan.\n\nMulai\nMulai bercerita\nIsi formulir aduan\nRiwayat aduan\nPelajari\nCara melapor\nBantuan & privasi\nPersonalisasi\nPeninjau\nCoba ruang petugas\nHalaman netral\n\nPrototipe. Data sintetis. Bukan layanan darurat.\n\nDemo kompetisi, 2026.",
+  "ref": "POLA-DEMO-85655B43",
+  "consoleErrors": []
+ },
+ {
+  "id": "S10-send-timeout",
+  "pass": true,
+  "detail": "path=/user/lapor/tinjau; alert=\"Penerimaan belum dapat dikonfirmasi. Simulasi timeout tidak membuat aduan. Data tetap ada. Kembali ke tinjauan\"",
+  "path": "/user/lapor/tinjau",
+  "alert": "Penerimaan belum dapat dikonfirmasi. Simulasi timeout tidak membuat aduan. Data tetap ada. Kembali ke tinjauan",
+  "consoleErrors": []
+ }
+]

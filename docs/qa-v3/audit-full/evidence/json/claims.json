@@ -1,0 +1,351 @@
+{
+ "kpi": {
+  "cards": [
+   {
+    "label": "Menunggu review",
+    "n": "01",
+    "sub": "Cerita baru & pelengkapan"
+   },
+   {
+    "label": "Sedang diperiksa",
+    "n": "03",
+    "sub": "Review oleh petugas"
+   },
+   {
+    "label": "Menunggu pelapor",
+    "n": "01",
+    "sub": "Kelengkapan telah diminta"
+   },
+   {
+    "label": "Dalam tindak lanjut",
+    "n": "02",
+    "sub": "Langkah berikutnya tercatat"
+   }
+  ],
+  "status": "8 aduan",
+  "sidebar": "7",
+  "pageInfo": "Halaman 1 / 2",
+  "rows": 6,
+  "tally": {
+   "Perlu dilengkapi": 1,
+   "Diterima": 1,
+   "Dalam tindak lanjut": 2,
+   "Sedang diperiksa": 3,
+   "Ditutup": 1
+  },
+  "pages": 2,
+  "allRows": [
+   {
+    "ref": "POLA-DEMO-2026",
+    "status": "Perlu dilengkapi",
+    "owner": "NA Nadia"
+   },
+   {
+    "ref": "POLA-DEMO-2026-B",
+    "status": "Diterima",
+    "owner": "NA Nadia"
+   },
+   {
+    "ref": "POLA-DEMO-2026-C",
+    "status": "Dalam tindak lanjut",
+    "owner": "NA Nadia"
+   },
+   {
+    "ref": "POLA-SYN-005",
+    "status": "Sedang diperiksa",
+    "owner": "NA Nadia"
+   },
+   {
+    "ref": "POLA-SYN-006",
+    "status": "Sedang diperiksa",
+    "owner": "NA Nadia"
+   },
+   {
+    "ref": "POLA-SYN-008",
+    "status": "Sedang diperiksa",
+    "owner": "NA Nadia"
+   },
+   {
+    "ref": "POLA-SYN-009",
+    "status": "Dalam tindak lanjut",
+    "owner": "NA Nadia"
+   },
+   {
+    "ref": "POLA-SYN-011",
+    "status": "Ditutup",
+    "owner": "NA Nadia"
+   }
+  ]
+ },
+ "dates": [
+  {
+   "id": "user-home",
+   "dates": []
+  },
+  {
+   "id": "user-personalisasi",
+   "dates": []
+  },
+  {
+   "id": "user-chat",
+   "dates": []
+  },
+  {
+   "id": "user-formulir",
+   "dates": []
+  },
+  {
+   "id": "user-tinjau",
+   "dates": []
+  },
+  {
+   "id": "user-riwayat",
+   "dates": []
+  },
+  {
+   "id": "user-bantuan",
+   "dates": []
+  },
+  {
+   "id": "user-cara-melapor",
+   "dates": []
+  },
+  {
+   "id": "user-sesi-berakhir",
+   "dates": []
+  },
+  {
+   "id": "user-informasi-umum",
+   "dates": []
+  },
+  {
+   "id": "redirect-root",
+   "dates": []
+  },
+  {
+   "id": "redirect-diterima",
+   "dates": []
+  },
+  {
+   "id": "redirect-aduan-nosession",
+   "dates": []
+  },
+  {
+   "id": "redirect-lengkapi-nosession",
+   "dates": []
+  },
+  {
+   "id": "redirect-petugas",
+   "dates": []
+  },
+  {
+   "id": "user-404",
+   "dates": []
+  },
+  {
+   "id": "admin",
+   "dates": []
+  },
+  {
+   "id": "admin/audit",
+   "dates": []
+  },
+  {
+   "id": "admin/sop",
+   "dates": []
+  },
+  {
+   "id": "admin/intelijen",
+   "dates": []
+  },
+  {
+   "id": "admin/temuan",
+   "dates": []
+  },
+  {
+   "id": "admin/penugasan",
+   "dates": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "user-home",
+   "hits": []
+  },
+  {
+   "id": "user-personalisasi",
+   "hits": []
+  },
+  {
+   "id": "user-chat",
+   "hits": []
+  },
+  {
+   "id": "user-formulir",
+   "hits": []
+  },
+  {
+   "id": "user-tinjau",
+   "hits": []
+  },
+  {
+   "id": "user-riwayat",
+   "hits": []
+  },
+  {
+   "id": "user-bantuan",
+   "hits": []
+  },
+  {
+   "id": "user-cara-melapor",
+   "hits": []
+  },
+  {
+   "id": "user-sesi-berakhir",
+   "hits": []
+  },
+  {
+   "id": "user-informasi-umum",
+   "hits": []
+  },
+  {
+   "id": "redirect-root",
+   "hits": []
+  },
+  {
+   "id": "redirect-diterima",
+   "hits": []
+  },
+  {
+   "id": "redirect-aduan-nosession",
+   "hits": []
+  },
+  {
+   "id": "redirect-lengkapi-nosession",
+   "hits": []
+  },
+  {
+   "id": "redirect-petugas",
+   "hits": []
+  },
+  {
+   "id": "user-404",
+   "hits": []
+  },
+  {
+   "id": "admin",
+   "hits": []
+  },
+  {
+   "id": "admin/audit",
+   "hits": []
+  },
+  {
+   "id": "admin/sop",
+   "hits": []
+  },
+  {
+   "id": "admin/intelijen",
+   "hits": []
+  },
+  {
+   "id": "admin/temuan",
+   "hits": []
+  },
+  {
+   "id": "admin/penugasan",
+   "hits": []
+  }
+ ],
+ "labels": {
+  "user-home": {
+   "hasDemo": true,
+   "len": 2066
+  },
+  "user-personalisasi": {
+   "hasDemo": true,
+   "len": 837
+  },
+  "user-chat": {
+   "hasDemo": true,
+   "len": 662
+  },
+  "user-formulir": {
+   "hasDemo": true,
+   "len": 578
+  },
+  "user-tinjau": {
+   "hasDemo": true,
+   "len": 1464
+  },
+  "user-riwayat": {
+   "hasDemo": true,
+   "len": 491
+  },
+  "user-bantuan": {
+   "hasDemo": true,
+   "len": 830
+  },
+  "user-cara-melapor": {
+   "hasDemo": true,
+   "len": 1042
+  },
+  "user-sesi-berakhir": {
+   "hasDemo": true,
+   "len": 554
+  },
+  "user-informasi-umum": {
+   "hasDemo": false,
+   "len": 131
+  },
+  "redirect-root": {
+   "hasDemo": true,
+   "len": 2066
+  },
+  "redirect-diterima": {
+   "hasDemo": true,
+   "len": 491
+  },
+  "redirect-aduan-nosession": {
+   "hasDemo": true,
+   "len": 491
+  },
+  "redirect-lengkapi-nosession": {
+   "hasDemo": true,
+   "len": 491
+  },
+  "redirect-petugas": {
+   "hasDemo": true,
+   "len": 529
+  },
+  "user-404": {
+   "hasDemo": true,
+   "len": 532
+  },
+  "admin": {
+   "hasDemo": true,
+   "len": 2219
+  },
+  "admin/audit": {
+   "hasDemo": true,
+   "len": 737
+  },
+  "admin/sop": {
+   "hasDemo": true,
+   "len": 770
+  },
+  "admin/intelijen": {
+   "hasDemo": true,
+   "len": 1543
+  },
+  "admin/temuan": {
+   "hasDemo": true,
+   "len": 1597
+  },
+  "admin/penugasan": {
+   "hasDemo": true,
+   "len": 1201
+  }
+ },
+ "intelijen": "Lewati ke konten\npola\n.\nAdmin\nWorkspace penanganan aduan\nData demo\nRuang petugas\nUnit pendampingan demo\nSimulasi peran\nPetugas\nSupervisor\nAdmin teknis\nAntrean aduan\n10\nPenugasan\nPerlu perhatian\nIntelijen agregat\nReview temuan\nJejak aktivitas\nPedoman & SOP\nBuka portal pelapor ↗\n\nReview dengan cermat.\nKeputusan tetap pada manusia.\n\nAkses berdasarkan peran demo. Jangan masukkan data nyata.\nNA\nSupervisor\nSupervisor demo\nAkhiri sesi petugas\nOperasional / Antrean aduan\nLingkungan demo\nSystemic intelligence · P2 demo\nLihat pola. Pertanyakan kesimpulannya.\n\nPembacaan agregat pada batch sintetis. Indikasi berulang membantu menyusun pertanyaan; tidak menetapkan penyebab atau menilai individu.\n\nSesi sementara · Data sintetis\nBatch analisis\nSemua\nTanpa pola\nKelompok kecil\nMulai dari apa yang benar-benar tersedia\n\nDesember 2026 · 11 aduan sintetis · Analisis deskriptif demo\n\nDistribusi status penanganan\n\nKelompok dengan kurang dari 5 aduan disembunyikan. Ambang ini hanya konfigurasi demo, bukan jaminan privasi.\n\nPerlu dilengkapi\nDitahan\nDiterima\nDitahan\nDalam tindak lanjut\nDitahan\nSedang diperiksa\n5\nDitutup\nDitahan\nLihat tabel data yang diizinkan\nHipotesis untuk ditinjau\n\nKebutuhan klarifikasi dan penugasan mungkin memengaruhi alur penanganan. Perlu membandingkan konteks dan lama proses sebelum menyimpulkan.\n\nPenjelasan alternatif\n\nPerbedaan kelengkapan awal, kapasitas petugas, dan waktu masuk aduan dapat menghasilkan distribusi yang serupa.\n\nBuka meja review temuan\n\n Analisis ini tidak menggunakan model AI atau data korban nyata."
+}
