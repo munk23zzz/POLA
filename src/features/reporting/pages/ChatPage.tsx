@@ -116,7 +116,7 @@ export function Chat({
     }, 450);
   }
   const chips =
-    step === 0
+    step <= 0
       ? ["Ya, aman", "Tidak yakin"]
       : step === 1
         ? ["Korban", "Pendamping", "Keluarga", "Saksi"]
@@ -174,9 +174,15 @@ export function Chat({
           </div>
           <div className={classes("chat-header-controls")}>
             <span className={classes("pill")}>Sementara</span>
+            {!draft.story.trim() && (
+              <small className={classes("chat-review-hint")}>
+                Ceritakan dulu untuk meninjau
+              </small>
+            )}
             <button
               disabled={!draft.story.trim() || busy}
               onClick={() => nav("/user/lapor/tinjau")}
+              title={!draft.story.trim() ? "Ceritakan dulu sebelum meninjau" : undefined}
             >
               Tinjau aduan <ArrowRight size={16} />
             </button>

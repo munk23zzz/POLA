@@ -47,3 +47,17 @@ Berkas baru `src/shared/styles/interactions.css` (dimuat terakhir) + `App.tsx`:
 Safe exit (`Keluar Cepat`) tetap instan: `transition: none !important`.
 
 **Kontrak tes yang diperbarui (disengaja, bukan dilonggarkan):** `tests/desktop-layout.spec.ts` dulu mewajibkan beranda dan halaman pelacakan muat tanpa gulir vertikal. Desain v3 menambah seksi proses/batasan/footer dan timeline status, sehingga keduanya wajar menggulir. Tes sekarang tetap mengunci **tanpa luapan horizontal** dan posisi CTA dalam lebar layar; form tetap harus utuh satu layar (dipangkas 12 px agar pas 720p).
+
+## Perbaikan alur dari audit fungsional (155 kontrol, 204 klik)
+
+| Temuan | Perbaikan | Bukti |
+|---|---|---|
+| F-04 aduan hilang setelah reload | `DemoStoreProvider` menyimpan **daftar aduan** ke `localStorage` (maks 30, foto dibuang); draf percakapan sengaja tidak disimpan. `Keluar Cepat` menghapus simpanan. | Submit → muat ulang → Riwayat → ref+kode membuka detail (diverifikasi manual) |
+| F-05 chat tanpa cerita buntu | Saran cepat muncul pada `step <= 0`; tombol "Tinjau aduan" nonaktif kini punya kalimat sebab + `title` | Chip "Ya, aman/Tidak yakin" tampil; hint "Ceritakan dulu untuk meninjau" |
+| F-12 halaman netral buntu | `/user/informasi-umum` punya tautan "Kembali ke beranda"; tautan eksternal `target=_blank rel=noreferrer` | Kedua tautan terukur |
+| D-04 tautan Temuan 403 | Tautan "Temuan SYN-001" hanya dirender untuk peran supervisor | Jumlah tautan Temuan = 0 pada peran Petugas |
+| F-08 tautan portal tab sama | "Buka portal pelapor ↗" memakai `target=_blank rel=noreferrer` | — |
+| Tombol "Kirim aduan" mati tanpa umpan balik | Tombol aktif; klik tanpa centang memunculkan `role=alert` + fokus ke checkbox. Teks penyimpanan diperbarui: data demo disimpan di perangkat (localStorage), bukan "hanya memori". | `tests/pola.spec.ts:3` lulus (kontrak tes diperbarui) |
+| "Susun ulang draft" tanpa perubahan terlihat | Status `role=status` "Draf disusun ulang dari sumber v…" dengan waktu | — |
+
+Status akhir: typecheck 0, build 0, unit 12/12, e2e **29 lulus / 3 gagal** (tiga kegagalan lama: dialog "Keluar Cepat", menu admin mobile, label "Aduan" pada penugasan).

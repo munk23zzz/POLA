@@ -18,6 +18,7 @@ export function FindingsPage() {
   const [selected, setSelected] = useState("F-001");
   const [reason, setReason] = useState("");
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   if (role !== "supervisor") return <Forbidden />;
   if (!w.p2)
     return (
@@ -132,10 +133,21 @@ export function FindingsPage() {
                 );
                 w.log("Draft temuan disusun ulang", f.id + " menggunakan sumber aktif");
                 setError("");
+                setNotice(
+                  `Draf disusun ulang dari sumber v${w.sourceVersion} · ${new Date().toLocaleTimeString(
+                    "id-ID",
+                    { hour: "2-digit", minute: "2-digit" },
+                  )}`,
+                );
               }}
             >
               Susun ulang draft dari sumber aktif
             </button>
+            {notice && (
+              <p className={s.source} role="status">
+                {notice}
+              </p>
+            )}
           </section>
         </section>
         <aside className={s.panel}>

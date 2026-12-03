@@ -21,6 +21,7 @@ export function Review({
   const nav = useNavigate();
   const [edit, setEdit] = useState(false);
   const [consent, setConsent] = useState(false);
+  const consentRef = useRef<HTMLInputElement>(null);
   const [transcript, setTranscript] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -34,7 +35,12 @@ export function Review({
     [],
   );
   function send() {
-    if (busy || !consent) return;
+    if (busy) return;
+    if (!consent) {
+      setErrors({ consent: "Centang persetujuan sebelum mengirim aduan demo." });
+      consentRef.current?.focus();
+      return;
+    }
     const e = validate(draft);
     setErrors(e);
     if (Object.keys(e).length) {
@@ -157,8 +163,8 @@ export function Review({
             <ShieldCheck size={27} />
             <h2>Sebelum Anda mengirim</h2>
             <p>
-              Pada demo ini, informasi disimpan hanya dalam memori aplikasi selama halaman
-              belum dimuat ulang. Tidak dikirim ke lembaga atau penyedia AI.
+              Pada demo ini, informasi disimpan di perangkat Anda (localStorage) sebagai
+              data sintetis. Tidak dikirim ke lembaga atau penyedia AI.
             </p>
             <p>
               Pada layanan nyata, akses dan penyimpanan mengikuti kebijakan pengelola yang
@@ -167,8 +173,17 @@ export function Review({
             <label className={classes("checkbox")}>
               <input
                 type="checkbox"
+                ref={consentRef}
                 checked={consent}
-                onChange={(e) => setConsent(e.target.checked)}
+                aria-invalid={!!errors.consent}
+                onChange={(e) => {
+                  setConsent(e.target.checked);
+                  setErrors((prev) => {
+                    const next = { ...prev };
+                    delete next.consent;
+                    return next;
+                  });
+                }}
               />
               <span>
                 Saya telah memeriksa informasi dan setuju mendaftarkan aduan demo ini.
@@ -187,9 +202,14 @@ export function Review({
                 </span>
               </label>
             )}
+            {errors.consent && (
+              <p role="alert" className={classes("form-error-summary")}>
+                <strong>{errors.consent}</strong>
+              </p>
+            )}
             <button
               className={classes("primary full")}
-              disabled={!consent || busy}
+              disabled={busy}
               onClick={send}
             >
               {busy ? "Mengirim demo…" : "Kirim aduan"}

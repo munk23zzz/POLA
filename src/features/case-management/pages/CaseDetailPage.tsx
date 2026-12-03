@@ -6,6 +6,7 @@ import { classes } from "@/shared/styles/classes";
 import { AlertCircle, ArrowLeft, CheckCircle2, CircleDot, Clock3, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
+import { useSessionState } from "@/app/providers/SessionProvider";
 import { AuditTimeline } from "../components/AuditTimeline";
 import { CaseActionPanel } from "../components/CaseActionPanel";
 import { CaseNarrative } from "../components/CaseNarrative";
@@ -18,6 +19,7 @@ export function CaseDetail({
   c: Complaint;
   update: (c: Complaint) => void;
 }) {
+  const { role } = useSessionState();
   const { section } = useParams();
   const [tab, setTab] = useState(section === "bukti" ? "Bukti" : "Ringkasan");
   return (
@@ -51,7 +53,7 @@ export function CaseDetail({
         </NavLink>
         <NavLink to={"/admin/aduan/" + c.reference + "/bukti"}>Ruang bukti</NavLink>
         <NavLink to={"/admin/aduan/" + c.reference + "/analisis"}>Analisis kasus</NavLink>
-        {c.reference === "POLA-DEMO-2026" && (
+        {(c.reference === "POLA-DEMO-2026" && role === "supervisor") && (
           <NavLink to={"/admin/aduan/" + c.reference + "/temuan"}>Temuan SYN-001</NavLink>
         )}
         <NavLink to={"/admin/aduan/" + c.reference + "/tindak-lanjut"}>

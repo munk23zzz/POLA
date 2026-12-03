@@ -80,6 +80,11 @@ function useController() {
         : "POLA — Portal Pelapor");
   }, [loc.pathname]);
   function exit() {
+    try {
+      localStorage.removeItem("pola-demo-store-v1");
+    } catch {
+      /* diabaikan */
+    }
     draft.photos.forEach((p) => URL.revokeObjectURL(p.url));
     setDraft(fresh());
     setAccess(null);

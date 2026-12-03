@@ -579,3 +579,11 @@ body:has(.chat-layout) :global(#main) {
     padding-bottom: 10px;
   }
 }
+
+.chat-review-hint {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  max-width: 120px;
+  text-align: right;
+  line-height: 1.35;
+}

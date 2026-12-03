@@ -17,9 +17,10 @@ test("chat sampai kirim, kunci, verifikasi dan kelengkapan", async ({ page }) =>
     .click();
   await page.getByRole("button", { name: "Tinjau aduan", exact: true }).click();
   await page.getByLabel("Nama pelapor", { exact: true }).fill("Dina Fiktif");
-  await expect(
-    page.getByRole("button", { name: "Kirim aduan", exact: true }),
-  ).toBeDisabled();
+  // Tombol aktif dan menjelaskan sebabnya saat diklik (bukan mati tanpa
+  // umpan balik): klik tanpa centang harus memunculkan pesan + fokus.
+  await page.getByRole("button", { name: "Kirim aduan", exact: true }).click();
+  await expect(page.getByRole("alert")).toContainText("Centang persetujuan");
   await page.getByLabel("Saya telah memeriksa informasi", { exact: false }).check();
   await page.getByLabel("Saya setuju seluruh percakapan", { exact: false }).check();
   await page.getByRole("button", { name: "Kirim aduan", exact: true }).click();

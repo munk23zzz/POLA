@@ -1,0 +1,1087 @@
+[
+ {
+  "page": "Beranda",
+  "label": "Header: pola. Demo",
+  "result": "nav push /user (halaman sama), tanpa perubahan visual",
+  "cls": "OK",
+  "cause": "UserLayout.tsx:30 (NavLink self)"
+ },
+ {
+  "page": "Beranda",
+  "label": "Header: Cara melapor",
+  "result": "/user → /user/cara-melapor; H1 'Mulai dari cerita. Lanjut sesuai kesiapan.'",
+  "cls": "OK",
+  "cause": ""
+ },
+ {
+  "page": "Beranda",
+  "label": "Header: Bantuan",
+  "result": "/user → /user/bantuan; 7 FAQ tampil",
+  "cls": "OK",
+  "cause": ""
+ },
+ {
+  "page": "Beranda",
+  "label": "Header: Personalisasi",
+  "result": "/user → /user/personalisasi; 4 pilihan persona tampil",
+  "cls": "OK",
+  "cause": ""
+ },
+ {
+  "page": "Beranda",
+  "label": "Header: Riwayat",
+  "result": "/user → /user/riwayat; form kredensial tampil",
+  "cls": "OK",
+  "cause": ""
+ },
+ {
+  "page": "Beranda",
+  "label": "Keluar Cepat",
+  "result": "/user → /user/informasi-umum; header & footer hilang",
+  "cls": "OK",
+  "cause": "AppProviders.tsx:92"
+ },
+ {
+  "page": "Beranda",
+  "label": "Baca cara melapor",
+  "result": "→ /user/cara-melapor",
+  "cls": "OK",
+  "cause": "HomePage.tsx:40"
+ },
+ {
+  "page": "Beranda",
+  "label": "Mulai bercerita (composer kosong)",
+  "result": "→ /user/chat; percakapan kosong tanpa saran cepat",
+  "cls": "OK",
+  "cause": "HomePage.tsx:75"
+ },
+ {
+  "page": "Beranda",
+  "label": "Coba cerita demo",
+  "result": "→ /user/chat; 2 pesan (cerita + pertanyaan pertama)",
+  "cls": "OK",
+  "cause": "HomePage.tsx:87"
+ },
+ {
+  "page": "Beranda",
+  "label": "Isi formulir aduan",
+  "result": "→ /user/lapor/formulir; step 1",
+  "cls": "OK",
+  "cause": "HomePage.tsx:97"
+ },
+ {
+  "page": "Beranda",
+  "label": "Buka aduan sebelumnya",
+  "result": "→ /user/riwayat",
+  "cls": "OK",
+  "cause": "HomePage.tsx:102"
+ },
+ {
+  "page": "Beranda",
+  "label": "Footer: Mulai bercerita",
+  "result": "→ /user (self)",
+  "cls": "OK",
+  "cause": "UserLayout.tsx:105"
+ },
+ {
+  "page": "Beranda",
+  "label": "Footer: Isi formulir aduan",
+  "result": "→ /user/lapor/formulir",
+  "cls": "OK",
+  "cause": "UserLayout.tsx:106"
+ },
+ {
+  "page": "Beranda",
+  "label": "Footer: Riwayat aduan",
+  "result": "→ /user/riwayat",
+  "cls": "OK",
+  "cause": "UserLayout.tsx:107"
+ },
+ {
+  "page": "Beranda",
+  "label": "Footer: Cara melapor",
+  "result": "→ /user/cara-melapor",
+  "cls": "OK",
+  "cause": "UserLayout.tsx:111"
+ },
+ {
+  "page": "Beranda",
+  "label": "Footer: Bantuan & privasi",
+  "result": "→ /user/bantuan",
+  "cls": "OK",
+  "cause": "UserLayout.tsx:112"
+ },
+ {
+  "page": "Beranda",
+  "label": "Footer: Personalisasi",
+  "result": "→ /user/personalisasi",
+  "cls": "OK",
+  "cause": "UserLayout.tsx:113"
+ },
+ {
+  "page": "Beranda",
+  "label": "Footer: Coba ruang petugas",
+  "result": "→ /admin; halaman masuk petugas",
+  "cls": "OK",
+  "cause": "UserLayout.tsx:117"
+ },
+ {
+  "page": "Beranda",
+  "label": "Footer: Halaman netral",
+  "result": "→ /user/informasi-umum",
+  "cls": "OK",
+  "cause": "UserLayout.tsx:118"
+ },
+ {
+  "page": "Beranda (390)",
+  "label": "Menu",
+  "result": "aria-expanded false→true; Cara melapor/Bantuan/Personalisasi tampil; scrollWidth 390",
+  "cls": "OK",
+  "cause": "UserLayout.tsx:39"
+ },
+ {
+  "page": "Personalisasi",
+  "label": "Header + footer (13 tautan)",
+  "result": "semua menuju rute yang benar; personalisasi self tanpa perubahan",
+  "cls": "OK",
+  "cause": ""
+ },
+ {
+  "page": "Personalisasi",
+  "label": "Standar / Ilustrasi / Robot / Hewan",
+  "result": "aria-pressed berpindah; label 'Dipilih' pindah; persona terbawa ke header chat",
+  "cls": "OK",
+  "cause": "PersonalizationPage.tsx:28"
+ },
+ {
+  "page": "Personalisasi",
+  "label": "checkbox Kurangi gerakan antarmuka",
+  "result": "checked false→true; html[data-reduce-motion] berubah",
+  "cls": "OK",
+  "cause": "SessionProvider.tsx:15"
+ },
+ {
+  "page": "Personalisasi",
+  "label": "Lanjut bercerita",
+  "result": "→ /user/chat",
+  "cls": "OK",
+  "cause": "PersonalizationPage.tsx:53"
+ },
+ {
+  "page": "Personalisasi",
+  "label": "Lewati personalisasi",
+  "result": "persona→Standar; → /user/chat",
+  "cls": "OK",
+  "cause": "PersonalizationPage.tsx:56"
+ },
+ {
+  "page": "Cara melapor",
+  "label": "Mulai bercerita",
+  "result": "→ /user/chat",
+  "cls": "OK",
+  "cause": "ReportingGuidePage.tsx:43"
+ },
+ {
+  "page": "Cara melapor",
+  "label": "Isi formulir aduan",
+  "result": "→ /user/lapor/formulir",
+  "cls": "OK",
+  "cause": "ReportingGuidePage.tsx:46"
+ },
+ {
+  "page": "Cara melapor",
+  "label": "Header + footer",
+  "result": "semua tautan mendarat di halaman yang benar",
+  "cls": "OK",
+  "cause": ""
+ },
+ {
+  "page": "Bantuan",
+  "label": "7 FAQ (summary)",
+  "result": "dibuka: teks jawaban muncul; ditutup kembali",
+  "cls": "OK",
+  "cause": "HelpPage.tsx:15"
+ },
+ {
+  "page": "Bantuan",
+  "label": "Header + footer",
+  "result": "semua tautan benar",
+  "cls": "OK",
+  "cause": ""
+ },
+ {
+  "page": "Chat",
+  "label": "Tinjau aduan (draft kosong)",
+  "result": "disabled; tidak ada alasan terlihat di dekat tombol",
+  "cls": "BLOCKED",
+  "cause": "ChatPage.tsx:178"
+ },
+ {
+  "page": "Chat",
+  "label": "Kirim pesan (input kosong)",
+  "result": "disabled + helper 'Tulis pesan dulu untuk mengirim'",
+  "cls": "OK",
+  "cause": "ChatPage.tsx:319"
+ },
+ {
+  "page": "Chat",
+  "label": "Saran cepat 'Ya, aman'",
+  "result": "pesan user + balasan asisten + chips peran",
+  "cls": "OK",
+  "cause": "ChatPage.tsx:289"
+ },
+ {
+  "page": "Chat",
+  "label": "Saran cepat 'Korban'",
+  "result": "role tersimpan; lanjut pertanyaan waktu",
+  "cls": "OK",
+  "cause": "ChatPage.tsx:122"
+ },
+ {
+  "page": "Chat",
+  "label": "Saran cepat 'Lewati pertanyaan'",
+  "result": "time='Belum diketahui'; lanjut pertanyaan lokasi",
+  "cls": "OK",
+  "cause": "ChatPage.tsx:87"
+ },
+ {
+  "page": "Chat",
+  "label": "Kirim pesan (teks terisi)",
+  "result": "pesan masuk; balasan muncul ~450 ms; auto-scroll",
+  "cls": "OK",
+  "cause": "ChatPage.tsx:63"
+ },
+ {
+  "page": "Chat",
+  "label": "Ubah teman visual",
+  "result": "→ /user/personalisasi",
+  "cls": "OK",
+  "cause": "ChatPage.tsx:142"
+ },
+ {
+  "page": "Chat",
+  "label": "Tentang percakapan ini",
+  "result": "→ /user/bantuan",
+  "cls": "OK",
+  "cause": "ChatPage.tsx:147"
+ },
+ {
+  "page": "Chat",
+  "label": "Akhiri sesi",
+  "result": "modal 'Akhiri percakapan sementara?' terbuka",
+  "cls": "OK",
+  "cause": "App.tsx:62"
+ },
+ {
+  "page": "Chat",
+  "label": "Modal: Akhiri sesi",
+  "result": "→ /user; draft & pesan dibuang",
+  "cls": "OK",
+  "cause": "App.tsx:72"
+ },
+ {
+  "page": "Chat",
+  "label": "Modal: Lanjut bercerita",
+  "result": "modal tutup; tetap di chat",
+  "cls": "OK",
+  "cause": "App.tsx:69"
+ },
+ {
+  "page": "Chat",
+  "label": "Kontrol demo (summary)",
+  "result": "panel terbuka; checkbox tampil",
+  "cls": "OK",
+  "cause": "ChatPage.tsx:153"
+ },
+ {
+  "page": "Chat",
+  "label": "checkbox Simulasikan respons gagal",
+  "result": "checked; kirim → alert 'Respons belum tersedia. Cerita Anda tetap ada pada sesi ini.'",
+  "cls": "OK",
+  "cause": "ChatPage.tsx:97"
+ },
+ {
+  "page": "Chat",
+  "label": "Coba lagi",
+  "result": "alert hilang; balasan asisten ditambahkan",
+  "cls": "OK",
+  "cause": "ChatPage.tsx:245"
+ },
+ {
+  "page": "Chat",
+  "label": "Lampiran foto (summary)",
+  "result": "panel upload terbuka",
+  "cls": "OK",
+  "cause": "ChatPage.tsx:325"
+ },
+ {
+  "page": "Chat",
+  "label": "Tambah foto opsional",
+  "result": "dialog file native terbuka (tidak ada perubahan DOM)",
+  "cls": "OK",
+  "cause": "EvidenceUpload.tsx:47"
+ },
+ {
+  "page": "Chat (390)",
+  "label": "Lanjut lewat formulir",
+  "result": "→ /user/lapor/formulir; story draft terbawa",
+  "cls": "OK",
+  "cause": "ChatPage.tsx:335"
+ },
+ {
+  "page": "Chat (390)",
+  "label": "Akhiri sesi",
+  "result": "modal terbuka",
+  "cls": "OK",
+  "cause": "ChatPage.tsx:338"
+ },
+ {
+  "page": "Formulir",
+  "label": "Rail step 2 'Hubungan & identitas' (belum tercapai)",
+  "result": "disabled; tidak ada alasan tekstual",
+  "cls": "BLOCKED",
+  "cause": "ReportFormPage.tsx:68"
+ },
+ {
+  "page": "Formulir",
+  "label": "Rail step 3 'Foto pendukung' (belum tercapai)",
+  "result": "disabled; tidak ada alasan tekstual",
+  "cls": "BLOCKED",
+  "cause": "ReportFormPage.tsx:68"
+ },
+ {
+  "page": "Formulir",
+  "label": "Rail step 1 (aktif)",
+  "result": "klik tidak mengubah apa pun (step aktif)",
+  "cls": "NO-OP",
+  "cause": "ReportFormPage.tsx:62"
+ },
+ {
+  "page": "Formulir",
+  "label": "Lanjut (cerita kosong)",
+  "result": "alert 'Periksa isian berikut — Cerita kejadian belum diisi'",
+  "cls": "OK",
+  "cause": "ReportFormPage.tsx:37"
+ },
+ {
+  "page": "Formulir",
+  "label": "Lanjut (cerita terisi)",
+  "result": "step 1 → step 2",
+  "cls": "OK",
+  "cause": "ReportFormPage.tsx:49"
+ },
+ {
+  "page": "Formulir",
+  "label": "Kembali (step 1)",
+  "result": "→ /user",
+  "cls": "OK",
+  "cause": "ReportFormPage.tsx:153"
+ },
+ {
+  "page": "Formulir",
+  "label": "Kembali (step 2)",
+  "result": "step 2 → step 1; isian tetap",
+  "cls": "OK",
+  "cause": "ReportFormPage.tsx:153"
+ },
+ {
+  "page": "Formulir",
+  "label": "Rail step 1 dari step 3",
+  "result": "kembali ke step 1 (isian tetap)",
+  "cls": "OK",
+  "cause": "ReportFormPage.tsx:66"
+ },
+ {
+  "page": "Formulir",
+  "label": "Lanjut (step 2, nama & peran kosong)",
+  "result": "lolos ke step 3 (dinyatakan opsional)",
+  "cls": "OK",
+  "cause": "validation.ts:3"
+ },
+ {
+  "page": "Formulir",
+  "label": "Tinjau aduan (step 3)",
+  "result": "→ /user/lapor/tinjau; sumber 'Diisi melalui formulir'",
+  "cls": "OK",
+  "cause": "ReportFormPage.tsx:46"
+ },
+ {
+  "page": "Formulir",
+  "label": "Tambah foto opsional",
+  "result": "dialog file native",
+  "cls": "OK",
+  "cause": "EvidenceUpload.tsx:47"
+ },
+ {
+  "page": "Tinjau",
+  "label": "Ubah informasi",
+  "result": "field edit muncul; label → 'Tutup edit'",
+  "cls": "OK",
+  "cause": "ReviewPage.tsx:65"
+ },
+ {
+  "page": "Tinjau",
+  "label": "Tutup edit",
+  "result": "kembali ke ringkasan baca",
+  "cls": "OK",
+  "cause": "ReviewPage.tsx:66"
+ },
+ {
+  "page": "Tinjau",
+  "label": "Kirim aduan (tanpa consent)",
+  "result": "disabled + teks 'Persetujuan Anda diperlukan sebelum mengirim.'",
+  "cls": "OK",
+  "cause": "ReviewPage.tsx:190"
+ },
+ {
+  "page": "Tinjau",
+  "label": "checkbox persetujuan",
+  "result": "checked; tombol Kirim aktif",
+  "cls": "OK",
+  "cause": "ReviewPage.tsx:167"
+ },
+ {
+  "page": "Tinjau",
+  "label": "checkbox transkrip (sumber chat)",
+  "result": "checked; copy 'Hanya isi tinjauan...' hilang",
+  "cls": "OK",
+  "cause": "ReviewPage.tsx:177"
+ },
+ {
+  "page": "Tinjau",
+  "label": "Kirim aduan",
+  "result": "→ /user/lapor/diterima; ref POLA-DEMO-XXXXXXXX",
+  "cls": "OK",
+  "cause": "AppProviders.tsx:99"
+ },
+ {
+  "page": "Tinjau",
+  "label": "Simulasikan timeout + Kirim",
+  "result": "error 'Penerimaan belum dapat dikonfirmasi.'",
+  "cls": "OK",
+  "cause": "ReviewPage.tsx:47"
+ },
+ {
+  "page": "Tinjau",
+  "label": "Kembali ke tinjauan",
+  "result": "error hilang; tetap di /user/lapor/tinjau",
+  "cls": "OK",
+  "cause": "ReviewPage.tsx:213"
+ },
+ {
+  "page": "Tinjau",
+  "label": "Kembali ke cerita (sumber formulir)",
+  "result": "→ /user/lapor/formulir (step 1)",
+  "cls": "OK",
+  "cause": "ReviewPage.tsx:236"
+ },
+ {
+  "page": "Tinjau",
+  "label": "Kembali ke cerita (sumber chat)",
+  "result": "→ /user/chat; 2 pesan restored",
+  "cls": "OK",
+  "cause": "ReviewPage.tsx:236"
+ },
+ {
+  "page": "Tinjau",
+  "label": "details Percakapan yang dapat disertakan",
+  "result": "terbuka; '0 pesan'",
+  "cls": "OK",
+  "cause": "ReviewPage.tsx:140"
+ },
+ {
+  "page": "Penerimaan",
+  "label": "Tampilkan kode (ikon mata)",
+  "result": "•••• → kode 24 karakter; aria-label → Sembunyikan kode",
+  "cls": "OK",
+  "cause": "ReceiptPage.tsx:47"
+ },
+ {
+  "page": "Penerimaan",
+  "label": "Salin informasi akses",
+  "result": "toast 'Belum dapat menyalin...' (clipboard diblokir harness); tidak ada teks tersalin terverifikasi",
+  "cls": "OK",
+  "cause": "ReceiptPage.tsx:16"
+ },
+ {
+  "page": "Penerimaan",
+  "label": "Lihat status aduan",
+  "result": "→ /user/aduan/POLA-DEMO-xxxxxxxx",
+  "cls": "OK",
+  "cause": "ReceiptPage.tsx:68"
+ },
+ {
+  "page": "Penerimaan",
+  "label": "Muat ulang halaman (F5)",
+  "result": "redirect ke /user/riwayat; ref+kode yang baru dibuat ditolak",
+  "cls": "DEAD",
+  "cause": "DemoStoreProvider.tsx:11; ReceiptPage.tsx:65"
+ },
+ {
+  "page": "Riwayat",
+  "label": "Tampilkan kode",
+  "result": "input type password→text",
+  "cls": "OK",
+  "cause": "RecoveryPage.tsx:90"
+ },
+ {
+  "page": "Riwayat",
+  "label": "Buka aduan (field kosong)",
+  "result": "disabled",
+  "cls": "BLOCKED",
+  "cause": "RecoveryPage.tsx:108"
+ },
+ {
+  "page": "Riwayat",
+  "label": "Buka aduan (kredensial demo)",
+  "result": "POLA-DEMO-2026 / CERITA-DEMO-2026 → /user/aduan/POLA-DEMO-2026",
+  "cls": "OK",
+  "cause": "RecoveryPage.tsx:106"
+ },
+ {
+  "page": "Riwayat",
+  "label": "Buka aduan (ref hasil submit setelah reload)",
+  "result": "alert 'Riwayat belum bisa dibuka. Periksa nomor referensi dan kode pemulihan Anda.'",
+  "cls": "DEAD",
+  "cause": "DemoStoreProvider.tsx:11"
+ },
+ {
+  "page": "Riwayat",
+  "label": "Kode pemulihan hilang?",
+  "result": "→ /user/bantuan",
+  "cls": "OK",
+  "cause": "RecoveryPage.tsx:113"
+ },
+ {
+  "page": "Riwayat",
+  "label": "Coba dengan aduan fiktif",
+  "result": "nomor & kode tampil",
+  "cls": "OK",
+  "cause": "RecoveryPage.tsx:116"
+ },
+ {
+  "page": "Riwayat",
+  "label": "Isi kredensial demo",
+  "result": "field terisi otomatis; tombol Buka aktif",
+  "cls": "OK",
+  "cause": "RecoveryPage.tsx:123"
+ },
+ {
+  "page": "Pelacakan",
+  "label": "Tab Ringkasan / Lampiran / Percakapan",
+  "result": "panel berganti: cerita | 'Tidak ada foto yang disertakan.' | 'Aduan ini tidak menyertakan transkrip percakapan.'",
+  "cls": "OK",
+  "cause": "ComplaintStatusPage.tsx:106"
+ },
+ {
+  "page": "Pelacakan",
+  "label": "Lengkapi aduan",
+  "result": "→ /user/aduan/POLA-DEMO-2026/lengkapi",
+  "cls": "OK",
+  "cause": "ComplaintStatusPage.tsx:64"
+ },
+ {
+  "page": "Pelacakan",
+  "label": "Butuh penjelasan?",
+  "result": "→ /user/bantuan",
+  "cls": "OK",
+  "cause": "ComplaintStatusPage.tsx:214"
+ },
+ {
+  "page": "Pelacakan",
+  "label": "Kunci riwayat",
+  "result": "→ /user/riwayat; akses dilepas",
+  "cls": "OK",
+  "cause": "AppProviders.tsx:94"
+ },
+ {
+  "page": "Lengkapi",
+  "label": "Tinjau tambahan (kosong)",
+  "result": "alert 'Lengkapi kedua jawaban, atau jelaskan jika belum diketahui.'",
+  "cls": "OK",
+  "cause": "SupplementPage.tsx:82"
+ },
+ {
+  "page": "Lengkapi",
+  "label": "Tinjau tambahan (terisi)",
+  "result": "mode tinjau: waktu & lokasi tampil",
+  "cls": "OK",
+  "cause": "SupplementPage.tsx:85"
+ },
+ {
+  "page": "Lengkapi",
+  "label": "Ubah jawaban",
+  "result": "kembali ke isian",
+  "cls": "OK",
+  "cause": "SupplementPage.tsx:72"
+ },
+ {
+  "page": "Lengkapi",
+  "label": "Kirim kelengkapan",
+  "result": "→ detail; toast 'Kelengkapan demo berhasil dikirim.'; status Diterima",
+  "cls": "OK",
+  "cause": "router.tsx:171"
+ },
+ {
+  "page": "Lengkapi",
+  "label": "Kembali",
+  "result": "→ detail",
+  "cls": "OK",
+  "cause": "SupplementPage.tsx:73"
+ },
+ {
+  "page": "Sesi berakhir",
+  "label": "Verifikasi ulang",
+  "result": "→ /user/riwayat",
+  "cls": "OK",
+  "cause": "router.tsx:190"
+ },
+ {
+  "page": "404 pelapor",
+  "label": "Ke beranda",
+  "result": "→ /user",
+  "cls": "OK",
+  "cause": "router.tsx:209"
+ },
+ {
+  "page": "Informasi umum",
+  "label": "Buka ensiklopedia",
+  "result": "→ https://www.wikipedia.org (tab yang sama, tanpa target=_blank)",
+  "cls": "OK",
+  "cause": "router.tsx:202"
+ },
+ {
+  "page": "Admin masuk",
+  "label": "Pilih peran demo",
+  "result": "role berubah; 'Admin teknis' → /admin/pengguna saat masuk",
+  "cls": "OK",
+  "cause": "StaffDemoEntryPage.tsx:33"
+ },
+ {
+  "page": "Admin masuk",
+  "label": "Masuk sebagai petugas demo",
+  "result": "→ /admin; antrean 6 baris / 7 aktif",
+  "cls": "OK",
+  "cause": "StaffDemoEntryPage.tsx:45"
+ },
+ {
+  "page": "Admin antrean",
+  "label": "Sidebar: Antrean aduan",
+  "result": "tetap /admin (self), tanpa perubahan",
+  "cls": "NO-OP",
+  "cause": "StaffSidebar.tsx:61"
+ },
+ {
+  "page": "Admin antrean",
+  "label": "Sidebar: Jejak aktivitas",
+  "result": "→ /admin/audit",
+  "cls": "OK",
+  "cause": "StaffSidebar.tsx:85"
+ },
+ {
+  "page": "Admin antrean",
+  "label": "Sidebar: Pedoman & SOP",
+  "result": "→ /admin/sop",
+  "cls": "OK",
+  "cause": "StaffSidebar.tsx:85"
+ },
+ {
+  "page": "Admin antrean",
+  "label": "Sidebar: Buka portal pelapor ↗",
+  "result": "→ /user pada tab yang sama (panah ↗ menyiratkan tab baru)",
+  "cls": "MISLEAD",
+  "cause": "StaffSidebar.tsx:90"
+ },
+ {
+  "page": "Admin antrean",
+  "label": "Akhiri sesi petugas",
+  "result": "→ halaman masuk (staffEnabled=false)",
+  "cls": "OK",
+  "cause": "StaffSidebar.tsx:108"
+ },
+ {
+  "page": "Admin antrean",
+  "label": "Kartu Menunggu review",
+  "result": "daftar terfilter: 1 aduan",
+  "cls": "OK",
+  "cause": "QueueSummary.tsx"
+ },
+ {
+  "page": "Admin antrean",
+  "label": "Kartu Sedang diperiksa",
+  "result": "daftar terfilter: 3 aduan",
+  "cls": "OK",
+  "cause": "QueueSummary.tsx"
+ },
+ {
+  "page": "Admin antrean",
+  "label": "Kartu Menunggu pelapor",
+  "result": "daftar terfilter: 1 aduan",
+  "cls": "OK",
+  "cause": "QueueSummary.tsx"
+ },
+ {
+  "page": "Admin antrean",
+  "label": "Kartu Dalam tindak lanjut",
+  "result": "daftar terfilter: 2 aduan",
+  "cls": "OK",
+  "cause": "QueueSummary.tsx"
+ },
+ {
+  "page": "Admin antrean",
+  "label": "Cari aduan 'SYN-002'",
+  "result": "6 → 1 baris",
+  "cls": "OK",
+  "cause": "QueueFilters.tsx:26"
+ },
+ {
+  "page": "Admin antrean",
+  "label": "Filter status → Ditutup",
+  "result": "6 → 1 baris",
+  "cls": "OK",
+  "cause": "QueueFilters.tsx:33"
+ },
+ {
+  "page": "Admin antrean",
+  "label": "Hapus filter (hasil 0)",
+  "result": "query kosong; 6 baris kembali",
+  "cls": "OK",
+  "cause": "CaseQueuePage.tsx:192"
+ },
+ {
+  "page": "Admin antrean",
+  "label": "Tinjau (baris 1)",
+  "result": "→ /admin/aduan/POLA-DEMO-2026",
+  "cls": "OK",
+  "cause": "CaseTable.tsx:45"
+ },
+ {
+  "page": "Admin antrean",
+  "label": "Berikutnya",
+  "result": "halaman 1 → 2; 2 baris",
+  "cls": "OK",
+  "cause": "CaseQueuePage.tsx:172"
+ },
+ {
+  "page": "Admin antrean",
+  "label": "Sebelumnya (halaman 1)",
+  "result": "disabled; 'Halaman 1 / 2' terlihat",
+  "cls": "OK",
+  "cause": "CaseQueuePage.tsx:163"
+ },
+ {
+  "page": "Admin antrean",
+  "label": "Urutkan → Status",
+  "result": "urutan baris berubah (C, SYN-009, B, ...)",
+  "cls": "OK",
+  "cause": "CaseQueuePage.tsx:180"
+ },
+ {
+  "page": "Admin detail",
+  "label": "Kembali ke antrean",
+  "result": "→ /admin",
+  "cls": "OK",
+  "cause": "CaseDetailPage.tsx:25"
+ },
+ {
+  "page": "Admin detail",
+  "label": "Ruang bukti",
+  "result": "→ /admin/aduan/POLA-DEMO-2026/bukti",
+  "cls": "OK",
+  "cause": "CaseDetailPage.tsx:52"
+ },
+ {
+  "page": "Admin detail",
+  "label": "Analisis kasus",
+  "result": "→ /analisis; H1 'Pahami konteks sebelum menyimpulkan.'",
+  "cls": "OK",
+  "cause": "CaseDetailPage.tsx:53"
+ },
+ {
+  "page": "Admin detail",
+  "label": "Temuan SYN-001",
+  "result": "→ /temuan; H1 'Akses dibatasi untuk peran ini' (peran Petugas)",
+  "cls": "DEAD",
+  "cause": "CaseDetailPage.tsx:54; IntelligencePages.tsx:21"
+ },
+ {
+  "page": "Admin detail",
+  "label": "Tindak lanjut",
+  "result": "→ /tindak-lanjut",
+  "cls": "OK",
+  "cause": "CaseDetailPage.tsx:57"
+ },
+ {
+  "page": "Admin detail",
+  "label": "Tab Bukti",
+  "result": "panel 'Lampiran pelapor'",
+  "cls": "OK",
+  "cause": "CaseDetailPage.tsx:71"
+ },
+ {
+  "page": "Admin detail",
+  "label": "Tab Pelengkapan 0",
+  "result": "panel pelengkapan kosong",
+  "cls": "OK",
+  "cause": "CaseDetailPage.tsx:72"
+ },
+ {
+  "page": "Admin detail",
+  "label": "Tab Riwayat",
+  "result": "timeline audit",
+  "cls": "OK",
+  "cause": "CaseDetailPage.tsx:72"
+ },
+ {
+  "page": "Admin detail",
+  "label": "details Percakapan yang disetujui",
+  "result": "terbuka",
+  "cls": "OK",
+  "cause": "CaseNarrative"
+ },
+ {
+  "page": "Admin detail",
+  "label": "Tindakan → Minta kelengkapan",
+  "result": "field pertanyaan + catatan muncul",
+  "cls": "OK",
+  "cause": "CaseActionPanel.tsx:92"
+ },
+ {
+  "page": "Admin detail",
+  "label": "Tambah pertanyaan",
+  "result": "1 → 2 field",
+  "cls": "OK",
+  "cause": "CaseActionPanel.tsx:141"
+ },
+ {
+  "page": "Admin detail",
+  "label": "Hapus pertanyaan",
+  "result": "2 → 1 field",
+  "cls": "OK",
+  "cause": "CaseActionPanel.tsx:131"
+ },
+ {
+  "page": "Admin detail",
+  "label": "Kirim permintaan (1 pertanyaan)",
+  "result": "sukses 'Permintaan terkirim ke pelacakan demo.'; status Perlu dilengkapi",
+  "cls": "OK",
+  "cause": "CaseActionPanel.tsx:199"
+ },
+ {
+  "page": "Admin detail",
+  "label": "Simpan status (catatan kosong)",
+  "result": "alert 'Tuliskan alasan atau catatan tindakan.'",
+  "cls": "OK",
+  "cause": "transitions.ts:56"
+ },
+ {
+  "page": "Admin detail",
+  "label": "Simpan status (catatan terisi)",
+  "result": "sukses; badge 'Dalam tindak lanjut'",
+  "cls": "OK",
+  "cause": "CaseActionPanel.tsx:47"
+ },
+ {
+  "page": "Admin detail",
+  "label": "Status → Ditutup + catatan",
+  "result": "modal 'Tutup aduan demo ini?'",
+  "cls": "OK",
+  "cause": "CaseActionPanel.tsx:64"
+ },
+ {
+  "page": "Admin detail",
+  "label": "Modal: Kembali periksa",
+  "result": "modal tutup",
+  "cls": "OK",
+  "cause": "CaseActionPanel.tsx:228"
+ },
+ {
+  "page": "Admin detail",
+  "label": "Modal: Konfirmasi penutupan",
+  "result": "panel 'Aduan demo ditutup'; status Ditutup",
+  "cls": "OK",
+  "cause": "CaseActionPanel.tsx:229"
+ },
+ {
+  "page": "Admin bukti",
+  "label": "Metadata sumber demo",
+  "result": "details terbuka",
+  "cls": "OK",
+  "cause": "EvidencePanel"
+ },
+ {
+  "page": "Admin analisis",
+  "label": "Susun analisis demo",
+  "result": "status 'Perlu review manusia' + Informasi yang tersedia",
+  "cls": "OK",
+  "cause": "CaseAnalysisPage.tsx:24"
+ },
+ {
+  "page": "Admin analisis",
+  "label": "Simulasi penyedia gagal + Susun",
+  "result": "'Gagal: penyedia demo tidak tersedia. Narasi tetap utuh.'",
+  "cls": "OK",
+  "cause": "CaseAnalysisPage.tsx:28"
+ },
+ {
+  "page": "Admin analisis",
+  "label": "Kembali ke aduan",
+  "result": "→ /admin/aduan/POLA-DEMO-2026",
+  "cls": "OK",
+  "cause": "CaseAnalysisPage.tsx:86"
+ },
+ {
+  "page": "Admin tindak lanjut",
+  "label": "Tambahkan tindak lanjut (kosong)",
+  "result": "tidak ada perubahan DOM; validasi required native",
+  "cls": "OK",
+  "cause": "CaseAnalysisPage.tsx:142"
+ },
+ {
+  "page": "Admin tindak lanjut",
+  "label": "Tambahkan tindak lanjut (terisi)",
+  "result": "baris di 'Langkah yang tercatat' muncul",
+  "cls": "OK",
+  "cause": "CaseAnalysisPage.tsx:110"
+ },
+ {
+  "page": "Admin tindak lanjut",
+  "label": "Tandai selesai",
+  "result": "label → 'Selesai', tombol disabled",
+  "cls": "OK",
+  "cause": "CaseAnalysisPage.tsx:158"
+ },
+ {
+  "page": "Admin tindak lanjut",
+  "label": "Kembali ke detail dan status",
+  "result": "→ detail",
+  "cls": "OK",
+  "cause": "CaseAnalysisPage.tsx:176"
+ },
+ {
+  "page": "Admin penugasan",
+  "label": "Simpan penugasan (alasan kosong)",
+  "result": "tidak ada perubahan; required native",
+  "cls": "OK",
+  "cause": "OperationsPages.tsx:104"
+ },
+ {
+  "page": "Admin penugasan",
+  "label": "Simpan penugasan (alasan terisi)",
+  "result": "status 'Penugasan tersimpan. Antrean petugas telah diperbarui.'",
+  "cls": "OK",
+  "cause": "OperationsPages.tsx:78"
+ },
+ {
+  "page": "Admin eskalasi",
+  "label": "Tinjau aduan",
+  "result": "→ /admin/aduan/POLA-DEMO-2026",
+  "cls": "OK",
+  "cause": "OperationsPages.tsx:244"
+ },
+ {
+  "page": "Admin intelijen",
+  "label": "Batch → Kelompok kecil",
+  "result": "'Rincian kelompok ditahan' (di bawah ambang 5)",
+  "cls": "OK",
+  "cause": "IntelligencePages.tsx:199"
+ },
+ {
+  "page": "Admin intelijen",
+  "label": "Buka meja review temuan",
+  "result": "→ /admin/temuan",
+  "cls": "OK",
+  "cause": "IntelligencePages.tsx:299"
+ },
+ {
+  "page": "Admin temuan",
+  "label": "Pilih F-002 (tidak didukung)",
+  "result": "panel berganti; 'Terima untuk internal' disabled",
+  "cls": "OK",
+  "cause": "IntelligencePages.tsx:164"
+ },
+ {
+  "page": "Admin temuan",
+  "label": "Terima untuk internal (tanpa alasan)",
+  "result": "alert 'Alasan review wajib diisi.'",
+  "cls": "OK",
+  "cause": "workspace.ts:74"
+ },
+ {
+  "page": "Admin temuan",
+  "label": "Minta revisi (tanpa alasan)",
+  "result": "alert 'Alasan review wajib diisi.'",
+  "cls": "OK",
+  "cause": "workspace.ts:74"
+ },
+ {
+  "page": "Admin temuan",
+  "label": "Tolak klaim (tanpa alasan)",
+  "result": "alert 'Alasan review wajib diisi.'",
+  "cls": "OK",
+  "cause": "workspace.ts:74"
+ },
+ {
+  "page": "Admin temuan",
+  "label": "Simulasikan versi sumber baru",
+  "result": "v1→v2; peringatan versi; Terima disabled",
+  "cls": "OK",
+  "cause": "IntelligencePages.tsx:100"
+ },
+ {
+  "page": "Admin temuan",
+  "label": "Susun ulang draft dari sumber aktif",
+  "result": "tidak ada perubahan terlihat saat versi sumber = v1",
+  "cls": "NO-OP",
+  "cause": "IntelligencePages.tsx:115"
+ },
+ {
+  "page": "Admin temuan",
+  "label": "Buka konteks SYN-001",
+  "result": "→ /admin/aduan/POLA-DEMO-2026",
+  "cls": "OK",
+  "cause": "IntelligencePages.tsx:177"
+ },
+ {
+  "page": "Admin audit",
+  "label": "Cari aktivitas 'zzz' (log 1 baris)",
+  "result": "empty state 'Belum ada aktivitas yang cocok'",
+  "cls": "OK",
+  "cause": "OperationsPages.tsx:172"
+ },
+ {
+  "page": "Admin SOP",
+  "label": "Details 'Penerimaan cerita'",
+  "result": "teks pedoman muncul",
+  "cls": "OK",
+  "cause": "OperationsPages.tsx:293"
+ },
+ {
+  "page": "Admin SOP",
+  "label": "Cari pedoman 'bukti'",
+  "result": "4 → 1 dokumen",
+  "cls": "OK",
+  "cause": "OperationsPages.tsx:291"
+ },
+ {
+  "page": "Admin pengguna",
+  "label": "Simulasikan nonaktif",
+  "result": "label → 'Aktifkan demo'; status berubah",
+  "cls": "OK",
+  "cause": "OperationsPages.tsx:328"
+ },
+ {
+  "page": "Admin pengaturan",
+  "label": "Simpan konfigurasi demo",
+  "result": "status 'Konfigurasi tersimpan untuk sesi ini.'",
+  "cls": "OK",
+  "cause": "OperationsPages.tsx:361"
+ },
+ {
+  "page": "Admin 404",
+  "label": "Ke dashboard admin",
+  "result": "→ /admin (halaman masuk); document.title tetap 'Antrean aduan · POLA Admin'",
+  "cls": "MISLEAD",
+  "cause": "AppProviders.tsx:74"
+ }
+]

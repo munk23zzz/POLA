@@ -199,7 +199,10 @@ export function AppRouter() {
             <small>Informasi umum</small>
             <h1>Luangkan waktu sejenak.</h1>
             <p>Temukan ruang untuk membaca, belajar, dan beristirahat.</p>
-            <a href="https://www.wikipedia.org/">Buka ensiklopedia</a>
+            <a href="https://www.wikipedia.org/" target="_blank" rel="noreferrer">
+              Buka ensiklopedia
+            </a>
+            <a href="/user">Kembali ke beranda</a>
           </div>
         }
       />

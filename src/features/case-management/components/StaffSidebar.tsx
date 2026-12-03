@@ -87,7 +87,7 @@ export function StaffSidebar({
             {label}
           </NavLink>
         ))}
-        <NavLink to="/user">Buka portal pelapor ↗</NavLink>
+        <a href="/user" target="_blank" rel="noreferrer">Buka portal pelapor ↗</a>
       </nav>
       <div className={classes("staff-sidebar-note")}>
         <LockKeyhole size={20} />
