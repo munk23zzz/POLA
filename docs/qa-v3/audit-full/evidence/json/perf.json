@@ -1,28 +1,28 @@
 {
  "url": "http://127.0.0.1:5199/user",
  "width": 1440,
- "wallClockMs": 6093,
+ "wallClockMs": 6084,
  "perf": {
-  "lcp": 164,
+  "lcp": 148,
   "lcpEl": "h1.",
-  "cls": 0.039931904775779105,
+  "cls": 0.04000061936031807,
   "shifts": [
    {
     "v": 0,
-    "t": 161
+    "t": 145
    },
    {
-    "v": 0.0399,
-    "t": 168
+    "v": 0.04,
+    "t": 156
    }
   ],
-  "fcp": 164,
+  "fcp": 148,
   "longTasks": 1,
-  "longTaskMs": 100,
+  "longTaskMs": 91,
   "lcpSize": 73280,
-  "ttfb": 1.8999999985098839,
-  "domContentLoaded": 46.79999999701977,
-  "load": 46.79999999701977,
+  "ttfb": 1.9000000022351742,
+  "domContentLoaded": 41.100000001490116,
+  "load": 41.100000001490116,
   "transferSize": 711,
   "decodedBodySize": 411,
   "resources": 8,
@@ -31,37 +31,37 @@
    "link": 1,
    "css": 6
   },
-  "transferTotal": 1490283,
-  "decodedTotal": 1868182,
+  "transferTotal": 1490860,
+  "decodedTotal": 1871102,
   "slowest": [
    {
     "url": "/fonts/inter-0.ttf",
-    "ms": 80,
+    "ms": 75,
     "size": 325120
    },
    {
     "url": "/fonts/inter-2.ttf",
-    "ms": 73,
+    "ms": 68,
     "size": 326348
    },
    {
     "url": "/fonts/inter-1.ttf",
-    "ms": 72,
+    "ms": 68,
     "size": 325604
    },
    {
-    "url": "/fonts/instrument-serif-italic-latin.woff2",
-    "ms": 71,
-    "size": 22428
-   },
-   {
     "url": "/fonts/instrument-serif-latin.woff2",
-    "ms": 70,
+    "ms": 66,
     "size": 21332
    },
    {
+    "url": "/fonts/instrument-serif-italic-latin.woff2",
+    "ms": 66,
+    "size": 22428
+   },
+   {
     "url": "/fonts/inter-3.ttf",
-    "ms": 69,
+    "ms": 65,
     "size": 326768
    }
   ]
@@ -78,8 +78,8 @@
   },
   "list": [
    "document /user",
-   "script /assets/index-BJDXrdJW.js",
-   "stylesheet /assets/index-DdU_-k-T.css",
+   "script /assets/index-B_jRqYFz.js",
+   "stylesheet /assets/index-aoXRqLv2.css",
    "font /fonts/inter-0.ttf",
    "font /fonts/inter-3.ttf",
    "font /fonts/inter-2.ttf",

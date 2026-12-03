@@ -127,7 +127,10 @@ export function AppRouter() {
           received ? (
             <Receipt report={received} notify={notify} />
           ) : (
-            <Navigate to="/user/riwayat" replace />
+            <Navigate
+              to={sessionStorage.getItem("pola-expired") ? "/user/sesi-berakhir" : "/user/riwayat"}
+              replace
+            />
           )
         }
       />
@@ -149,7 +152,10 @@ export function AppRouter() {
           current && loc.pathname === "/user/aduan/" + access ? (
             <Detail report={current} />
           ) : (
-            <Navigate to="/user/riwayat" replace />
+            <Navigate
+              to={sessionStorage.getItem("pola-expired") ? "/user/sesi-berakhir" : "/user/riwayat"}
+              replace
+            />
           )
         }
       />
@@ -166,7 +172,10 @@ export function AppRouter() {
               }}
             />
           ) : (
-            <Navigate to="/user/riwayat" replace />
+            <Navigate
+              to={sessionStorage.getItem("pola-expired") ? "/user/sesi-berakhir" : "/user/riwayat"}
+              replace
+            />
           )
         }
       />

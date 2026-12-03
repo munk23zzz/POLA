@@ -25,10 +25,7 @@ export function QueueSummary({
         >
           <span>{label}</span>
           <strong>
-            {reports
-              .filter((r) => r.status === status)
-              .length.toString()
-              .padStart(2, "0")}
+            {reports.filter((r) => r.status === status).length}
           </strong>
           <small>{sub}</small>
         </button>

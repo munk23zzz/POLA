@@ -207,7 +207,7 @@ export function Chat({
               </span>
               <div className={classes("message assistant")}>
                 <div className={classes("message-meta")}>
-                  <small>Asisten AI POLA</small>
+                  <small>Asisten AI POLA · simulasi</small>
                 </div>
                 <p>
                   Anda dapat mulai dengan hal yang ingin Anda sampaikan. Saya membantu

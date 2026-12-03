@@ -19,7 +19,7 @@ export function StaffSidebar({
   return (
     <aside
       className={classes("staff-sidebar")}
-      aria-label="Navigasi ruang kerja"
+      aria-label="Ruang kerja petugas"
       onKeyDown={(e) => {
         if (e.key === "Escape" && open) {
           setOpen(false);

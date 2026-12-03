@@ -7,8 +7,24 @@
 
 /* Formulir harus utuh dalam satu layar 720p: rapikan napas atas/bawah. */
 .form-workspace.content-shell {
-  padding-top: 36px;
-  padding-bottom: 26px;
+  max-width: 1120px;
+  padding: 32px 24px 24px;
+}
+
+/* Grid formulir mengisi lebar kontainer: rail 240 + jarak 64 + kartu sisa.
+   Sebelumnya kartu 760 px menyisakan ~220 px kosong di kanan. */
+.form-workspace .form-layout {
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 64px;
+}
+
+.form-workspace .form-card {
+  width: 100%;
+  padding-bottom: 24px;
+}
+
+.form-navigation button {
+  border-radius: var(--r-pill);
 }
 
 .page-title {
@@ -1637,8 +1653,8 @@
    garis baca dari judul ke isian. Kartu tetap terpusat seperti semula. */
 @media (min-width: 1024px) {
   .form-workspace.content-shell .page-title {
-    padding-left: max(32px, calc((100% - 760px) / 2));
-    padding-right: max(32px, calc((100% - 760px) / 2));
+    padding-left: 304px;
+    padding-right: 0;
   }
 
   .form-workspace.content-shell .form-card h2 {

@@ -94,8 +94,9 @@
 
 .hero-split {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(32px, 4.2vw, 72px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.98fr);
+  gap: clamp(40px, 5vw, 88px);
+  align-items: start;
   align-items: start;
   padding-top: clamp(28px, 4vw, 56px);
 }
@@ -164,16 +165,7 @@
 }
 
 .hero-stage::after {
-  content: "";
-  position: absolute;
-  left: -3px;
-  bottom: 0;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--paper);
-  border: 1px solid var(--ink-soft);
-  z-index: 2;
+  display: none;
 }
 
 .story-composer {
@@ -293,7 +285,7 @@
   justify-content: space-between;
   gap: 12px 32px;
   flex-wrap: wrap;
-  margin-top: clamp(36px, 4.6vw, 64px);
+  margin-top: clamp(28px, 3vw, 44px);
 }
 
 .hero-caption,

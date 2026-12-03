@@ -75,6 +75,7 @@
 
 .nav-history {
   border: 0;
+  background: transparent;
   padding: 8px 0;
   color: var(--ink-soft);
   font-weight: 400;

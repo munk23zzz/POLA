@@ -6,8 +6,8 @@ import { classes } from "@/shared/styles/classes";
 import { Field } from "@/shared/ui/FormField";
 import { PageTitle } from "@/shared/ui/PageTitle";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 export function ReportForm({
   draft,
   setDraft,
@@ -16,7 +16,18 @@ export function ReportForm({
   setDraft: (d: Draft) => void;
 }) {
   const nav = useNavigate();
-  const [step, setStep] = useState(0);
+  const [params, setParams] = useSearchParams();
+  const urlStep = Math.min(2, Math.max(0, Number(params.get("langkah") || 1) - 1));
+  const [step, setStep] = useState(urlStep);
+  // Langkah disimpan di URL supaya tombol Back dan muat ulang tetap di tempat
+  // yang sama, bukan melempar pengguna keluar dari formulir.
+  const go = (n: number) => {
+    setStep(n);
+    setParams(n === 0 ? {} : { langkah: String(n + 1) });
+  };
+  useEffect(() => {
+    setStep(urlStep);
+  }, [urlStep]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const labels = ["Tentang kejadian", "Hubungan & identitas", "Foto pendukung"];
   /* Ringkasan memakai nama field, bukan pesan galat, agar pesan yang sama
@@ -46,7 +57,7 @@ export function ReportForm({
     if (step === 2) {
       setDraft({ ...draft, source: "form" });
       nav("/user/lapor/tinjau");
-    } else setStep(step + 1);
+    } else go(step + 1);
   }
   return (
     <div className={classes("content-shell form-workspace")}>
@@ -63,7 +74,7 @@ export function ReportForm({
               key={s}
               className={classes(step === i ? "active" : "")}
               onClick={() => {
-                if (i < step) setStep(i);
+                if (i < step) go(i);
               }}
               disabled={i > step}
             >
@@ -150,7 +161,7 @@ export function ReportForm({
             </>
           )}
           <div className={classes("form-navigation")}>
-            <button onClick={() => (step ? setStep(step - 1) : nav("/user"))}>
+            <button onClick={() => (step ? go(step - 1) : nav("/user"))}>
               <ArrowLeft size={16} />
               Kembali
             </button>

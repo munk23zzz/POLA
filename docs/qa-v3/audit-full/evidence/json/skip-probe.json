@@ -1,0 +1,27 @@
+{
+ "initial": "H1:Ada ruang untuk ceritamu.",
+ "firstTab": "A:Baca cara melapor",
+ "shiftTabChain": [
+  "BUTTON:Keluar Cepat",
+  "BUTTON:Riwayat",
+  "A:Personalisasi",
+  "A:Bantuan",
+  "A:Cara melapor",
+  "A:pola. Demo — beranda",
+  "A:Lewati ke konten",
+  "BODY:Lewati ke konten pola . Demo Car"
+ ],
+ "skipStyle": {
+  "text": "Lewati ke konten",
+  "top": 10,
+  "height": 48,
+  "outline": "3px solid rgb(73, 109, 173)",
+  "bg": "rgb(23, 59, 101)",
+  "color": "rgb(255, 255, 255)"
+ },
+ "afterEnter": {
+  "hash": "#main",
+  "active": "BODY#"
+ },
+ "tabAfterEnter": "A:Baca cara melapor"
+}

@@ -342,24 +342,24 @@
   "contrastFails": [
    {
     "text": "Hubungan & identitas",
-    "selector": "div.content-shell._content-shell_1619v_1>div.form-layout._form-layout_1619v_294>aside.step-rail._step-rail_1619v_303>button",
+    "selector": "div.content-shell._content-shell_1f37p_1>div.form-layout._form-layout_1f37p_300>aside.step-rail._step-rail_1f37p_309>button",
     "color": "rgb(119, 133, 155)",
     "size": 13.5,
     "weight": 400,
     "large": false,
-    "bg": "main#main>div.content-shell._content-shell_1619v_1>div.form-layout._form-layout_1619v_294>aside.step-rail._step-rail_1619v_303",
+    "bg": "main#main>div.content-shell._content-shell_1f37p_1>div.form-layout._form-layout_1f37p_300>aside.step-rail._step-rail_1f37p_309",
     "bgImage": false,
     "contrast": 3.53,
     "area": 9744
    },
    {
     "text": "Foto pendukung",
-    "selector": "div.content-shell._content-shell_1619v_1>div.form-layout._form-layout_1619v_294>aside.step-rail._step-rail_1619v_303>button",
+    "selector": "div.content-shell._content-shell_1f37p_1>div.form-layout._form-layout_1f37p_300>aside.step-rail._step-rail_1f37p_309>button",
     "color": "rgb(119, 133, 155)",
     "size": 13.5,
     "weight": 400,
     "large": false,
-    "bg": "main#main>div.content-shell._content-shell_1619v_1>div.form-layout._form-layout_1619v_294>aside.step-rail._step-rail_1619v_303",
+    "bg": "main#main>div.content-shell._content-shell_1f37p_1>div.form-layout._form-layout_1f37p_300>aside.step-rail._step-rail_1f37p_309",
     "bgImage": false,
     "contrast": 3.53,
     "area": 9744
@@ -405,12 +405,12 @@
   "contrastFails": [
    {
     "text": "Kirim aduan",
-    "selector": "div.review-layout._review-layout_1619v_541>aside.review-aside._review-aside_1619v_614>div.consent-card._consent-card_1619v_620>button.primary._primary_19uft_1061",
+    "selector": "div.review-layout._review-layout_1f37p_547>aside.review-aside._review-aside_1f37p_620>div.consent-card._consent-card_1f37p_626>button.primary._primary_19uft_1061",
     "color": "rgb(119, 133, 155)",
     "size": 14,
     "weight": 600,
     "large": false,
-    "bg": "div.review-layout._review-layout_1619v_541>aside.review-aside._review-aside_1619v_614>div.consent-card._consent-card_1619v_620>button.primary._primary_19uft_1061",
+    "bg": "div.review-layout._review-layout_1f37p_547>aside.review-aside._review-aside_1f37p_620>div.consent-card._consent-card_1f37p_626>button.primary._primary_19uft_1061",
     "bgImage": false,
     "contrast": 3.45,
     "area": 12144
@@ -504,12 +504,12 @@
   "contrastFails": [
    {
     "text": "Buka aduan",
-    "selector": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "selector": "div.recovery._recovery_1f37p_899>section.recovery-card._recovery-card_1f37p_956>form>button.primary._primary_19uft_1061",
     "color": "rgb(119, 133, 155)",
     "size": 14,
     "weight": 600,
     "large": false,
-    "bg": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "bg": "div.recovery._recovery_1f37p_899>section.recovery-card._recovery-card_1f37p_956>form>button.primary._primary_19uft_1061",
     "bgImage": false,
     "contrast": 3.45,
     "area": 19780
@@ -1102,12 +1102,12 @@
   "contrastFails": [
    {
     "text": "Buka aduan",
-    "selector": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "selector": "div.recovery._recovery_1f37p_899>section.recovery-card._recovery-card_1f37p_956>form>button.primary._primary_19uft_1061",
     "color": "rgb(119, 133, 155)",
     "size": 14,
     "weight": 600,
     "large": false,
-    "bg": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "bg": "div.recovery._recovery_1f37p_899>section.recovery-card._recovery-card_1f37p_956>form>button.primary._primary_19uft_1061",
     "bgImage": false,
     "contrast": 3.45,
     "area": 19780
@@ -1161,12 +1161,12 @@
   "contrastFails": [
    {
     "text": "Buka aduan",
-    "selector": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "selector": "div.recovery._recovery_1f37p_899>section.recovery-card._recovery-card_1f37p_956>form>button.primary._primary_19uft_1061",
     "color": "rgb(119, 133, 155)",
     "size": 14,
     "weight": 600,
     "large": false,
-    "bg": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "bg": "div.recovery._recovery_1f37p_899>section.recovery-card._recovery-card_1f37p_956>form>button.primary._primary_19uft_1061",
     "bgImage": false,
     "contrast": 3.45,
     "area": 19780
@@ -1220,12 +1220,12 @@
   "contrastFails": [
    {
     "text": "Buka aduan",
-    "selector": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "selector": "div.recovery._recovery_1f37p_899>section.recovery-card._recovery-card_1f37p_956>form>button.primary._primary_19uft_1061",
     "color": "rgb(119, 133, 155)",
     "size": 14,
     "weight": 600,
     "large": false,
-    "bg": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "bg": "div.recovery._recovery_1f37p_899>section.recovery-card._recovery-card_1f37p_956>form>button.primary._primary_19uft_1061",
     "bgImage": false,
     "contrast": 3.45,
     "area": 19780
@@ -1576,7 +1576,7 @@
   "smallTargets": [
    {
     "tag": "a",
-    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_1or01_36",
     "text": "Tinjau",
     "w": 81.5,
     "h": 16,
@@ -1584,7 +1584,7 @@
    },
    {
     "tag": "a",
-    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_1or01_36",
     "text": "Tinjau",
     "w": 81.5,
     "h": 16,
@@ -1592,7 +1592,7 @@
    },
    {
     "tag": "a",
-    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_1or01_36",
     "text": "Tinjau",
     "w": 81.5,
     "h": 16,
@@ -1600,7 +1600,7 @@
    },
    {
     "tag": "a",
-    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_1or01_36",
     "text": "Tinjau",
     "w": 81.5,
     "h": 16,
@@ -1608,7 +1608,7 @@
    },
    {
     "tag": "a",
-    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_1or01_36",
     "text": "Tinjau",
     "w": 81.5,
     "h": 16,
@@ -1616,7 +1616,7 @@
    },
    {
     "tag": "a",
-    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_1or01_36",
     "text": "Tinjau",
     "w": 81.5,
     "h": 16,
@@ -3019,7 +3019,7 @@
    },
    {
     "tag": "button",
-    "cls": "active _active_imk9w_72 _active_1619v_345 _active_1swkz_160",
+    "cls": "active _active_imk9w_72 _active_1f37p_351 _active_1swkz_160",
     "text": "1\nTentang kejadian",
     "w": 144,
     "h": 40,
@@ -3118,12 +3118,12 @@
   "contrastFails": [
    {
     "text": "Kirim aduan",
-    "selector": "div.review-layout._review-layout_1619v_541>aside.review-aside._review-aside_1619v_614>div.consent-card._consent-card_1619v_620>button.primary._primary_19uft_1061",
+    "selector": "div.review-layout._review-layout_1f37p_547>aside.review-aside._review-aside_1f37p_620>div.consent-card._consent-card_1f37p_626>button.primary._primary_19uft_1061",
     "color": "rgb(119, 133, 155)",
     "size": 14,
     "weight": 600,
     "large": false,
-    "bg": "div.review-layout._review-layout_1619v_541>aside.review-aside._review-aside_1619v_614>div.consent-card._consent-card_1619v_620>button.primary._primary_19uft_1061",
+    "bg": "div.review-layout._review-layout_1f37p_547>aside.review-aside._review-aside_1f37p_620>div.consent-card._consent-card_1f37p_626>button.primary._primary_19uft_1061",
     "bgImage": false,
     "contrast": 3.45,
     "area": 13024
@@ -3273,12 +3273,12 @@
   "contrastFails": [
    {
     "text": "Buka aduan",
-    "selector": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "selector": "div.recovery._recovery_1f37p_899>section.recovery-card._recovery-card_1f37p_956>form>button.primary._primary_19uft_1061",
     "color": "rgb(119, 133, 155)",
     "size": 14,
     "weight": 600,
     "large": false,
-    "bg": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "bg": "div.recovery._recovery_1f37p_899>section.recovery-card._recovery-card_1f37p_956>form>button.primary._primary_19uft_1061",
     "bgImage": false,
     "contrast": 3.45,
     "area": 13800
@@ -3895,12 +3895,12 @@
   "contrastFails": [
    {
     "text": "Buka aduan",
-    "selector": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "selector": "div.recovery._recovery_1f37p_899>section.recovery-card._recovery-card_1f37p_956>form>button.primary._primary_19uft_1061",
     "color": "rgb(119, 133, 155)",
     "size": 14,
     "weight": 600,
     "large": false,
-    "bg": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "bg": "div.recovery._recovery_1f37p_899>section.recovery-card._recovery-card_1f37p_956>form>button.primary._primary_19uft_1061",
     "bgImage": false,
     "contrast": 3.45,
     "area": 13800
@@ -4010,12 +4010,12 @@
   "contrastFails": [
    {
     "text": "Buka aduan",
-    "selector": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "selector": "div.recovery._recovery_1f37p_899>section.recovery-card._recovery-card_1f37p_956>form>button.primary._primary_19uft_1061",
     "color": "rgb(119, 133, 155)",
     "size": 14,
     "weight": 600,
     "large": false,
-    "bg": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "bg": "div.recovery._recovery_1f37p_899>section.recovery-card._recovery-card_1f37p_956>form>button.primary._primary_19uft_1061",
     "bgImage": false,
     "contrast": 3.45,
     "area": 13800
@@ -4125,12 +4125,12 @@
   "contrastFails": [
    {
     "text": "Buka aduan",
-    "selector": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "selector": "div.recovery._recovery_1f37p_899>section.recovery-card._recovery-card_1f37p_956>form>button.primary._primary_19uft_1061",
     "color": "rgb(119, 133, 155)",
     "size": 14,
     "weight": 600,
     "large": false,
-    "bg": "div.recovery._recovery_1619v_893>section.recovery-card._recovery-card_1619v_950>form>button.primary._primary_19uft_1061",
+    "bg": "div.recovery._recovery_1f37p_899>section.recovery-card._recovery-card_1f37p_956>form>button.primary._primary_19uft_1061",
     "bgImage": false,
     "contrast": 3.45,
     "area": 13800
@@ -4577,7 +4577,7 @@
   "smallTargets": [
    {
     "tag": "a",
-    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_1or01_36",
     "text": "Tinjau",
     "w": 58,
     "h": 16,
@@ -4585,7 +4585,7 @@
    },
    {
     "tag": "a",
-    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_1or01_36",
     "text": "Tinjau",
     "w": 58,
     "h": 16,
@@ -4593,7 +4593,7 @@
    },
    {
     "tag": "a",
-    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_1or01_36",
     "text": "Tinjau",
     "w": 58,
     "h": 16,
@@ -4601,7 +4601,7 @@
    },
    {
     "tag": "a",
-    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_1or01_36",
     "text": "Tinjau",
     "w": 58,
     "h": 16,
@@ -4609,7 +4609,7 @@
    },
    {
     "tag": "a",
-    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_1or01_36",
     "text": "Tinjau",
     "w": 58,
     "h": 16,
@@ -4617,7 +4617,7 @@
    },
    {
     "tag": "a",
-    "cls": "staff-open _staff-open_19uft_586 _staff-open_fmmia_36",
+    "cls": "staff-open _staff-open_19uft_586 _staff-open_1or01_36",
     "text": "Tinjau",
     "w": 58,
     "h": 16,

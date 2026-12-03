@@ -146,6 +146,18 @@
   }
 }
 
+@media (max-width: 1023px) {
+  /* Header harus muat dengan sesi aktif (Kunci riwayat + Keluar Cepat):
+     navigasi dilipat ke menu sejak 1023px, bukan hanya di ponsel. */
+  .header nav {
+    margin-left: auto;
+    gap: 0;
+  }
+  .header nav:not(.is-open) > a {
+    display: none;
+  }
+}
+
 @media (max-width: 767px) {
   .header {
     padding: 0 18px;

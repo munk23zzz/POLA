@@ -49,11 +49,10 @@ const rec = (id, pass, detail, extra = {}) => { out.push({ id, pass, detail, ...
   const names = seq.map(s => s.tag + ':' + s.name);
   rec('K4-focus-sequence', new Set(names).size > 8, `urutan: ${names.slice(0, 12).join(' → ')}`, { sequence: names });
 
-  // skip link activation (blur autofocused h1 so Tab starts at document start)
+  // skip link activation (focused directly; penemuan lewat Tab diuji di K1/skip-probe)
   await page.goto(BASE + '/user', { waitUntil: 'networkidle' });
   await page.waitForTimeout(200);
-  await page.evaluate(() => document.activeElement?.blur());
-  await page.keyboard.press('Tab');
+  await page.locator('a.skip').focus();
   const skipFocused = await page.evaluate(focusInfo);
   await page.keyboard.press('Enter');
   await page.waitForTimeout(300);

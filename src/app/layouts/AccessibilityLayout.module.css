@@ -82,6 +82,16 @@
   display: none;
 }
 
+@media (max-width: 1023px) {
+  .header .mobile-menu-toggle {
+    display: inline-flex;
+    margin-left: auto;
+    font-size: 12px;
+    padding: 8px 10px;
+    min-height: 44px;
+  }
+}
+
 @media (max-width: 767px) {
   .header {
     position: relative;
@@ -139,6 +149,43 @@
     gap: 5px;
     white-space: nowrap;
   }
+
+  /* Ruang habis di 320–520 px saat sesi aktif: kunci jadi ikon 44px,
+     nama aksesibel tetap ada lewat teks di dalam tombol + title. */
+  .header .header-actions .quiet {
+    font-size: 0;
+    gap: 0;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .header .header-actions .quiet svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  /* Di bawah 380 px dua tombol teks tidak muat; keduanya jadi ikon 44px
+     dengan nama aksesibel tetap (teks tetap ada di DOM). */
+  .header .quick-exit {
+    font-size: 0;
+    gap: 0;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .header .quick-exit svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 767px) {
   .mobile-chat-actions {
     display: flex;
     justify-content: space-between;

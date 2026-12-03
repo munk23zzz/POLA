@@ -23,9 +23,9 @@
  {
   "id": "S3-chat-send",
   "pass": true,
-  "detail": "pesan 2→3; aria-live=1; tombol-kirim-kosong-disabled=true; tail=\" bercerita tentang kejadian di sekolah. Asisten AI POLA 22.43 Apakah Anda aman untuk menggunakan perangkat ini sekarang?\"",
+  "detail": "pesan 2→3; aria-live=1; tombol-kirim-kosong-disabled=true; tail=\" bercerita tentang kejadian di sekolah. Asisten AI POLA 22.56 Apakah Anda aman untuk menggunakan perangkat ini sekarang?\"",
   "count": 3,
-  "text": "22.43 Saya ingin bercerita tentang kejadian di sekolah. Asisten AI POLA 22.43 Apakah Anda aman untuk menggunakan perangkat ini sekarang?",
+  "text": "22.56 Saya ingin bercerita tentang kejadian di sekolah. Asisten AI POLA 22.56 Apakah Anda aman untuk menggunakan perangkat ini sekarang?",
   "live": 1,
   "console": 0,
   "before": 2,
@@ -82,11 +82,11 @@
  {
   "id": "S9-submit",
   "pass": true,
-  "detail": "path=/user/lapor/diterima; referensi=POLA-DEMO-85655B43; h1=\"Aduan Anda telah diterima.\"",
+  "detail": "path=/user/lapor/diterima; referensi=POLA-DEMO-49890072; h1=\"Aduan Anda telah diterima.\"",
   "path": "/user/lapor/diterima",
   "h1": "Aduan Anda telah diterima.",
-  "body": "Lewati ke konten\npola\n.\nDemo\nCara melapor\nBantuan\nPersonalisasi\nRiwayat\nKunci riwayat\nKeluar Cepat\nPengiriman demo berhasil\nAduan Anda telah diterima.\n\nTerima kasih sudah menyusun cerita Anda.\nSimpan informasi berikut untuk membuka aduan kembali pada sesi demo ini.\n\nNomor referensi\nPOLA-DEMO-85655B43\nKode pemulihan\n•••• •••• •••• ••••\nSalin informasi akses\nKode adalah rahasia akses, berbeda dari nomor referensi. Simpan di tempat yang hanya dapat Anda akses. Reload menghapus aduan baru pada demo ini.\nLihat status aduan\n\nData fiktif. Belum diteruskan ke lembaga atau petugas nyata.\n\npola\n.\n\nRuang cerita, langkah berarti.\n\nHalaman ini adalah prototipe untuk demo. Tidak ada aduan yang benar-benar diteruskan.\n\nMulai\nMulai bercerita\nIsi formulir aduan\nRiwayat aduan\nPelajari\nCara melapor\nBantuan & privasi\nPersonalisasi\nPeninjau\nCoba ruang petugas\nHalaman netral\n\nPrototipe. Data sintetis. Bukan layanan darurat.\n\nDemo kompetisi, 2026.",
-  "ref": "POLA-DEMO-85655B43",
+  "body": "Lewati ke konten\npola\n.\nDemo\nCara melapor\nBantuan\nPersonalisasi\nRiwayat\nKunci riwayat\nKeluar Cepat\nPengiriman demo berhasil\nAduan Anda telah diterima.\n\nTerima kasih sudah menyusun cerita Anda.\nSimpan informasi berikut untuk membuka aduan kembali pada sesi demo ini.\n\nNomor referensi\nPOLA-DEMO-49890072\nKode pemulihan\n•••• •••• •••• ••••\nSalin informasi akses\nKode adalah rahasia akses, berbeda dari nomor referensi. Simpan di tempat yang hanya dapat Anda akses. Reload menghapus aduan baru pada demo ini.\nLihat status aduan\n\nData fiktif. Belum diteruskan ke lembaga atau petugas nyata.\n\npola\n.\n\nRuang cerita, langkah berarti.\n\nHalaman ini adalah prototipe untuk demo. Tidak ada aduan yang benar-benar diteruskan.\n\nMulai\nMulai bercerita\nIsi formulir aduan\nRiwayat aduan\nPelajari\nCara melapor\nBantuan & privasi\nPersonalisasi\nPeninjau\nCoba ruang petugas\nHalaman netral\n\nPrototipe. Data sintetis. Bukan layanan darurat.\n\nDemo kompetisi, 2026.",
+  "ref": "POLA-DEMO-49890072",
   "consoleErrors": []
  },
  {

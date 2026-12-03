@@ -421,6 +421,13 @@ body:has(.staff-shell) .footer {
   font-size: 13.5px;
 }
 
+.staff-table-wrap td a,
+.staff-table-wrap td button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .staff-table-wrap {
   overflow: auto;
   max-width: 100%;

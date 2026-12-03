@@ -138,7 +138,7 @@ test("URL dan shell admin terpisah dari portal user", async ({ page }) => {
   await expect(page.locator(".admin-header")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Petugas demo" })).toHaveCount(0);
   await page.goto("/admin");
-  await expect(page).toHaveTitle("POLA Admin — Workspace Petugas");
+  await expect(page).toHaveTitle("Antrean aduan · POLA Admin");
   await expect(page.locator(".admin-header")).toBeVisible();
   await expect(page.locator(".header")).toHaveCount(0);
   await expect(

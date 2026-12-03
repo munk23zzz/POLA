@@ -52,6 +52,7 @@ export function App() {
       {isStaff && <AdminHeader />}
       <main
         id="main"
+        tabIndex={-1}
         key={location.pathname}
         className={animateRoute ? classes("route-transition") : undefined}
       >

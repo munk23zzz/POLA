@@ -69,7 +69,7 @@ export function CaseDetail({
             </p>
           </div>
           <div className={classes("staff-tabs")} role="group" aria-label="Bagian detail aduan">
-            {["Ringkasan", "Bukti", "Pelengkapan", "Riwayat"].map((t) => (
+            {["Ringkasan", "Lampiran", "Pelengkapan", "Riwayat"].map((t) => (
               <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
                 {t}
                 {t === "Pelengkapan" && (
@@ -79,7 +79,7 @@ export function CaseDetail({
             ))}
           </div>
           {tab === "Ringkasan" && <CaseNarrative c={c} />}
-          {tab === "Bukti" && <EvidencePanel c={c} />}
+          {tab === "Lampiran" && <EvidencePanel c={c} />}
           {tab === "Pelengkapan" && <SupplementPanel c={c} />}
           {tab === "Riwayat" && <AuditTimeline c={c} />}
         </div>

@@ -18,7 +18,15 @@ export function UserHeader({
   const nav = useNavigate();
   const isStaff = false;
   return (
-    <header className={classes("header")}>
+    <header
+      className={classes("header")}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && menuOpen) {
+          setMenuOpen(false);
+          (e.currentTarget.querySelector(".mobile-menu-toggle") as HTMLButtonElement | null)?.focus();
+        }
+      }}
+    >
       <NavLink className={classes("logo")} to="/user" aria-label="pola. Demo — beranda">
         <span className={classes("logo-symbol")}>
           <i />
@@ -60,12 +68,12 @@ export function UserHeader({
       </nav>
       <div className={classes("header-actions")}>
         {access && !isStaff && (
-          <button className={classes("quiet")} onClick={lock}>
+          <button className={classes("quiet")} onClick={lock} title="Kunci riwayat">
             <LockKeyhole size={16} />
             Kunci riwayat
           </button>
         )}
-        <button className={classes("quick-exit")} onClick={exit}>
+        <button className={classes("quick-exit")} onClick={exit} title="Keluar Cepat">
           <LogOut size={16} />
           Keluar Cepat
         </button>

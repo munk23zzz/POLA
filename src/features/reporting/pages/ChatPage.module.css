@@ -282,6 +282,11 @@ body:has(.chat-layout) :global(#main) {
   color: color-mix(in srgb, var(--surface) 74%, var(--ink));
 }
 
+.messages {
+  width: min(760px, 100%);
+  margin-inline: auto;
+}
+
 .chat-panel .chat-input-area {
   width: min(832px, 100%);
   margin: 0 auto;
@@ -354,6 +359,15 @@ body:has(.chat-layout) :global(#main) {
 .chat-input-area .composer-bottom > span {
   font-size: 12px;
   color: var(--ink-soft);
+}
+
+/* Hint nonaktif tidak boleh menabrak tombol kirim. */
+.chat-input-area .composer-bottom::before {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .chat-input-area .composer-bottom > button {
@@ -471,7 +485,12 @@ body:has(.chat-layout) :global(#main) {
     padding-left: max(40px, calc((100% - 880px) / 2));
     padding-right: max(40px, calc((100% - 880px) / 2));
   }
-  .chat-panel .chat-input-area {
+  .messages {
+  width: min(760px, 100%);
+  margin-inline: auto;
+}
+
+.chat-panel .chat-input-area {
     width: 944px;
   }
 }
@@ -489,7 +508,12 @@ body:has(.chat-layout) :global(#main) {
   .chat-panel .messages {
     padding: 20px 25px;
   }
-  .chat-panel .chat-input-area {
+  .messages {
+  width: min(760px, 100%);
+  margin-inline: auto;
+}
+
+.chat-panel .chat-input-area {
     padding: 8px 25px 14px;
   }
   .chat-header-controls .pill {
@@ -533,7 +557,12 @@ body:has(.chat-layout) :global(#main) {
     height: 24px;
     margin-top: 2px;
   }
-  .chat-panel .chat-input-area {
+  .messages {
+  width: min(760px, 100%);
+  margin-inline: auto;
+}
+
+.chat-panel .chat-input-area {
     padding: 8px 16px 12px;
   }
   .chat-panel .message.user {

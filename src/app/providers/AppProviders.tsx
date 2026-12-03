@@ -6,7 +6,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { DemoStoreProvider, useDemoStore } from "./DemoStoreProvider";
 import { SessionProvider, useSessionState } from "./SessionProvider";
 
-import { createContext, useContext } from "react";
+import { useRef, createContext, useContext } from "react";
 function useController() {
   useEffect(() => {
     const pointer = () => {
@@ -38,17 +38,46 @@ function useController() {
       return () => clearTimeout(t);
     }
   }, [toast]);
+  const lastFocusPath = useRef(loc.pathname);
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
     setMenuOpen(false);
-    const heading = document.querySelector<HTMLElement>("#main h1, #main h2");
-    heading?.setAttribute("tabindex", "-1");
-    heading?.focus({ preventScroll: true });
-    document.title = loc.pathname.startsWith("/admin")
-      ? "POLA Admin — Workspace Petugas"
-      : loc.pathname === "/user/informasi-umum"
-        ? "Informasi umum"
-        : "POLA — Portal Pelapor";
+    // Fokus hanya dipindah saat rute BENAR-BENAR berubah. Pada muat pertama
+    // Tab pertama harus skip link, bukan judul.
+    if (lastFocusPath.current !== loc.pathname) {
+      lastFocusPath.current = loc.pathname;
+      const heading = document.querySelector<HTMLElement>("#main h1, #main h2");
+      heading?.setAttribute("tabindex", "-1");
+      heading?.focus({ preventScroll: true });
+    }
+    const titles: [RegExp, string][] = [
+      [/^\/user\/aduan\//, "Status aduan · POLA"],
+      [/^\/user\/chat/, "Percakapan · POLA"],
+      [/^\/user\/lapor\/formulir/, "Formulir aduan · POLA"],
+      [/^\/user\/lapor\/tinjau/, "Tinjau aduan · POLA"],
+      [/^\/user\/riwayat/, "Riwayat aduan · POLA"],
+      [/^\/user\/bantuan/, "Bantuan · POLA"],
+      [/^\/user\/cara-melapor/, "Cara melapor · POLA"],
+      [/^\/user\/personalisasi/, "Personalisasi · POLA"],
+      [/^\/user\/sesi-berakhir/, "Sesi berakhir · POLA"],
+      [/^\/user\/informasi-umum/, "Informasi umum · POLA"],
+      [/^\/admin\/audit/, "Audit · POLA Admin"],
+      [/^\/admin\/sop/, "SOP · POLA Admin"],
+      [/^\/admin\/penugasan/, "Penugasan · POLA Admin"],
+      [/^\/admin\/intelijen/, "Intelijen agregat · POLA Admin"],
+      [/^\/admin\/temuan/, "Review temuan · POLA Admin"],
+      [/^\/admin\/pengguna/, "Pengguna · POLA Admin"],
+      [/^\/admin\/pengaturan/, "Pengaturan · POLA Admin"],
+      [/^\/admin\/aduan\/[^/]+\/analisis/, "Analisis aduan · POLA Admin"],
+      [/^\/admin\/aduan\/[^/]+\/bukti/, "Bukti aduan · POLA Admin"],
+      [/^\/admin\/aduan\/[^/]+/, "Detail aduan · POLA Admin"],
+      [/^\/admin/, "Antrean aduan · POLA Admin"],
+    ];
+    document.title =
+      titles.find(([re]) => re.test(loc.pathname))?.[1] ??
+      (loc.pathname.startsWith("/admin")
+        ? "POLA Admin — Workspace Petugas"
+        : "POLA — Portal Pelapor");
   }, [loc.pathname]);
   function exit() {
     draft.photos.forEach((p) => URL.revokeObjectURL(p.url));

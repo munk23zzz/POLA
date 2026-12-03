@@ -145,7 +145,7 @@ export function Staff(props: Props) {
                     <p>Semua aduan di antrean ini adalah data sintetis.</p>
                   </div>
                   <span role="status" aria-live="polite" aria-atomic="true">
-                    {visible.length} aduan
+                    {visible.length} aduan · {visible.filter((r) => r.status !== "Ditutup").length} aktif
                   </span>
                 </div>
                 <QueueFilters

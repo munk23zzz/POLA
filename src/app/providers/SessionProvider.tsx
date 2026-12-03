@@ -27,6 +27,11 @@ function useSession() {
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(
         () => {
+          try {
+            sessionStorage.setItem("pola-expired", "1");
+          } catch {
+            /* storage bisa diblokir */
+          }
           setAccess(null);
           setReceived(null);
           nav("/user/sesi-berakhir", { replace: true });

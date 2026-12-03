@@ -195,3 +195,16 @@ html[data-reduce-motion="true"] .toast,
 html[data-reduce-motion="true"] [class*="_message_"] {
   animation: none !important;
 }
+
+/* Target sentuh untuk kontrol ringkas (summary, tautan baris). */
+summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[class*="_text-link_"],
+[class*="_quiet_"] {
+  min-height: 44px;
+}

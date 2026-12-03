@@ -193,7 +193,13 @@
   "path": "/admin/aduan/POLA-DEMO-2026",
   "finalPath": "/admin/aduan/POLA-DEMO-2026",
   "violations": [],
-  "incomplete": []
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "nodes": 1
+   }
+  ]
  },
  {
   "id": "admin-analisis",
@@ -469,7 +475,13 @@
   "path": "/admin/aduan/POLA-DEMO-2026",
   "finalPath": "/admin/aduan/POLA-DEMO-2026",
   "violations": [],
-  "incomplete": []
+  "incomplete": [
+   {
+    "id": "color-contrast",
+    "impact": "serious",
+    "nodes": 1
+   }
+  ]
  },
  {
   "id": "admin-analisis",
