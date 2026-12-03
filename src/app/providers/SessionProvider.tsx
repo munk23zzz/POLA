@@ -10,13 +10,34 @@ import {
 import { useNavigate } from "react-router-dom";
 import { useDemoStore } from "./DemoStoreProvider";
 function useSession() {
-  const [role, setRole] = useState<DemoRole>("petugas");
   const [reduceMotion, setReduceMotion] = useState(false);
   useEffect(() => {
     document.documentElement.dataset.reduceMotion = String(reduceMotion);
   }, [reduceMotion]);
   const [persona, setPersona] = useState("Standar");
-  const [staffEnabled, setStaffEnabled] = useState(false);
+  // Sesi demo staf bertahan saat halaman dimuat ulang (demo, bukan auth nyata).
+  const [staffEnabled, setStaffEnabled] = useState(
+    () => sessionStorage.getItem("pola-staff") === "1",
+  );
+  useEffect(() => {
+    try {
+      if (staffEnabled) sessionStorage.setItem("pola-staff", "1");
+      else sessionStorage.removeItem("pola-staff");
+    } catch {
+      /* diabaikan */
+    }
+  }, [staffEnabled]);
+
+  const [role, setRole] = useState<DemoRole>(
+    () => (sessionStorage.getItem("pola-staff-role") as DemoRole) || "petugas",
+  );
+  useEffect(() => {
+    try {
+      if (staffEnabled) sessionStorage.setItem("pola-staff-role", role);
+    } catch {
+      /* diabaikan */
+    }
+  }, [role, staffEnabled]);
   const [access, setAccess] = useState<string | null>(null);
   const { setReceived } = useDemoStore();
   const nav = useNavigate();

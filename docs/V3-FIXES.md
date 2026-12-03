@@ -67,3 +67,12 @@ Status akhir: typecheck 0, build 0, unit 12/12, e2e **29 lulus / 3 gagal** (tiga
 - Palet diubah ke nada lembut: tinta `#33544F` (7.98:1 di kertas), sekunder `#5C6F6A` (5.11:1), aksen clay `#A85C4A` (4.68:1), plum `#7A6C99` (4.54:1), kertas `#FBFAF7`, garis `#EAE6DC`. Semua lewat token; `ux-audit` (axe) tetap 5/5.
 - Kontras teks kecil di sidebar gelap dinaikkan (campuran putih 86–90%) setelah axe menandai 4.34:1.
 - Chat dirapikan: panel putih dengan garis pemisah, header 66 px, notice menjadi pil lembut, kolom pesan 760 px, hint nonaktif mendapat baris sendiri (bukan menempel tombol), pemisah di rail sebelum aksi bawah.
+
+## Tema ungu soft, hover tombol, header blur (revisi akhir)
+
+- Palet ungu soft: tinta `#3A3560` (10.7:1 di kertas `#FAF8FD`), sekunder `#665F82` (5.65:1), brand `#6F5BC7` (4.98:1; putih di atasnya 5.25:1), AI `#6A57BE`, rose `#A8556E` khusus keluar/galat. `ux-audit` (axe) 6/6 lulus setelah perubahan.
+- Tombol utama memakai `--brand`; hover = naik 1px + glow ungu 8/22px (terukur `matrix(…,-1)` dan shadow brand 30%), tekan `scale(.972)`, reduced-motion mematikan semuanya.
+- Header (pelapor & admin) menjadi sticky kaca: saat scroll >8px, `background` 72% kertas + `backdrop-filter: blur(16px) saturate(1.08)` (terukur aktif), dengan fallback `@supports`.
+- Audit desktop baru: `scripts/desktop-audit.mjs` memotret 9 rute × 6 lebar (1920/1600/1440/1366/1280/1024) = 54 sel; **0 luapan horizontal** di semua sel (`docs/refs/desktop-audit/`).
+- Perbaikan dari audit itu: judul formulir sejajar kartu (padding 96px dihapus), kanvas 1320px pada ≥1600, detail admin dibatasi 920px + panel 340px, rail chat 264px pada ≥1600.
+- Sesi demo staf kini bertahan saat muat ulang (`sessionStorage`), sehingga halaman admin tidak melempar ke gate setiap reload.

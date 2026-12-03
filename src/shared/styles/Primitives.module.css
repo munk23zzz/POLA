@@ -55,15 +55,15 @@ button:disabled {
 }
 
 .primary {
-  background: var(--ink) !important;
+  background: var(--brand) !important;
   color: var(--surface) !important;
-  border-color: var(--ink) !important;
+  border-color: var(--brand) !important;
   border-radius: 999px;
 }
 
 .primary:hover {
-  background: color-mix(in srgb, var(--ink) 88%, var(--text)) !important;
-  border-color: color-mix(in srgb, var(--ink) 88%, var(--text)) !important;
+  background: var(--brand-strong) !important;
+  border-color: var(--brand-strong) !important;
 }
 
 /* Primer nonaktif tidak boleh terbaca sebagai tombol biru pucat: pakai

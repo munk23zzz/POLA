@@ -122,7 +122,7 @@
 
 .hero-em {
   font-style: italic;
-  background: linear-gradient(94deg, var(--ink) 8%, var(--accent) 82%);
+  background: linear-gradient(94deg, var(--ink) 8%, var(--brand) 82%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

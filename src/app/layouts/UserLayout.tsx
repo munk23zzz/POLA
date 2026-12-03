@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { classes } from "@/shared/styles/classes";
 import { History, LockKeyhole, LogOut } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
@@ -17,9 +18,16 @@ export function UserHeader({
 }) {
   const nav = useNavigate();
   const isStaff = false;
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
     <header
-      className={classes("header")}
+      className={classes(scrolled ? "header is-scrolled" : "header")}
       onKeyDown={(e) => {
         if (e.key === "Escape" && menuOpen) {
           setMenuOpen(false);

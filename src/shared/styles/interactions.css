@@ -12,6 +12,33 @@
 }
 
 /* ---------- Kontrol ---------- */
+/* Hover: sedikit terangkat + bayangan lembut, bukan sekadar ganti warna.
+   Hanya pada perangkat berpointer presisi; sentuh tidak ikut "hover". */
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled):not([class*="_quick-exit_"]):hover,
+  [class*="_button_"]:not([class*="_quick-exit_"]):hover,
+  a[class*="_text-button_"]:hover {
+    transform: translateY(-1px);
+  }
+
+  button:not(:disabled):hover,
+  [class*="_button_"]:hover {
+    box-shadow: 0 4px 14px rgb(58 53 96 / 10%);
+  }
+
+  [class*="_primary_"]:not(:disabled):hover {
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--brand) 30%, transparent);
+  }
+
+  button:hover svg {
+    transition: transform 160ms var(--spring);
+    transform: translateY(-0.5px);
+  }
+
+  [class*="_quick-exit_"]:hover {
+    transform: none;
+  }
+}
 button,
 .button,
 a[class*="_pill_"] {
@@ -28,6 +55,14 @@ a[class*="_pill_"] {
 :root[data-input="pointer"] button:not(:disabled):not([class*="_quick-exit_"]):active,
 :root[data-input="pointer"] [class*="_button_"]:not([class*="_quick-exit_"]):active {
   transform: scale(var(--press));
+}
+
+/* Tekan tetap menang atas hover. */
+@media (hover: hover) and (pointer: fine) {
+  :root[data-input="pointer"] button:not(:disabled):not([class*="_quick-exit_"]):active,
+  :root[data-input="pointer"] [class*="_button_"]:not([class*="_quick-exit_"]):active {
+    transform: scale(var(--press));
+  }
 }
 
 /* Safe exit tidak pernah dianimasikan. */

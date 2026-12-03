@@ -100,3 +100,29 @@ a:hover {
 main > section + section {
   margin-top: var(--space-6);
 }
+
+
+/* Desktop lebar: naikkan kanvas sedikit agar tidak terasa kecil di 1600–1920,
+   tanpa membuat baris teks terlalu panjang. */
+@media (min-width: 1600px) {
+  [class*="_home_"] {
+    max-width: 1320px;
+  }
+
+  [class*="_content-shell_"] {
+    max-width: 1320px;
+  }
+
+  [class*="_chat-layout_"] {
+    grid-template-columns: 264px minmax(0, 1fr);
+  }
+
+  .chat-panel .messages {
+    padding-inline: max(24px, calc((100% - 820px) / 2));
+  }
+
+  [class*="_staff-detail-grid_"] {
+    grid-template-columns: minmax(0, 920px) 340px;
+    justify-content: center;
+  }
+}

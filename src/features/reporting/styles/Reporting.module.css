@@ -23,6 +23,12 @@
   padding-bottom: 24px;
 }
 
+/* Judul sejajar tepi kiri blok (rail + kartu). Padding bawaan 96px membuat
+   judul melayang di tengah dan tidak sejajar dengan kartu pada 1024–1440. */
+.form-workspace .page-title {
+  padding-inline: 0;
+}
+
 .form-navigation button {
   border-radius: var(--r-pill);
 }
@@ -1652,11 +1658,6 @@
 /* Desktop: judul formulir disejajarkan dengan tepi kartu 760px supaya satu
    garis baca dari judul ke isian. Kartu tetap terpusat seperti semula. */
 @media (min-width: 1024px) {
-  .form-workspace.content-shell .page-title {
-    padding-left: 304px;
-    padding-right: 0;
-  }
-
   .form-workspace.content-shell .form-card h2 {
     font-size: 22px;
   }

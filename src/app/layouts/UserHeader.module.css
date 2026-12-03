@@ -11,6 +11,25 @@
   top: 0;
   z-index: 10;
   background: var(--paper);
+  transition:
+    background-color 220ms var(--ease-standard, ease),
+    box-shadow 220ms var(--ease-standard, ease),
+    backdrop-filter 220ms var(--ease-standard, ease);
+}
+
+/* Saat menggulir: kaca buram lembut, bukan header kaku. */
+.header.is-scrolled {
+  background: color-mix(in srgb, var(--paper) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(1.08);
+  box-shadow:
+    0 1px 0 var(--hairline),
+    0 10px 30px rgb(58 53 96 / 6%);
+}
+
+@supports not (backdrop-filter: blur(2px)) {
+  .header.is-scrolled {
+    background: var(--paper);
+  }
 }
 
 .logo {

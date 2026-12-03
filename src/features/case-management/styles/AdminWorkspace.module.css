@@ -1539,6 +1539,22 @@ body:has(.staff-shell) .footer {
   position: sticky;
   top: 0;
   z-index: 20;
+  transition:
+    background-color 220ms ease,
+    box-shadow 220ms ease,
+    backdrop-filter 220ms ease;
+}
+
+.admin-header.is-scrolled {
+  background: color-mix(in srgb, var(--paper) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(1.08);
+  box-shadow: 0 10px 30px rgb(58 53 96 / 6%);
+}
+
+@supports not (backdrop-filter: blur(2px)) {
+  .admin-header.is-scrolled {
+    background: var(--paper);
+  }
 }
 
 .admin-logo {
