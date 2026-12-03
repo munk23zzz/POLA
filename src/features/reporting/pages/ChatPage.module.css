@@ -182,6 +182,8 @@ body:has(.chat-layout) :global(#main) {
 }
 
 .chat-panel .messages {
+  width: auto;
+  max-width: none;
   flex: 1;
   min-height: 0;
   max-height: none;
@@ -490,13 +492,9 @@ body:has(.chat-layout) :global(#main) {
     grid-template-columns: 260px minmax(0, 1fr);
   }
   .chat-panel .messages {
-    padding-left: max(40px, calc((100% - 880px) / 2));
-    padding-right: max(40px, calc((100% - 880px) / 2));
+    padding-left: max(24px, calc((100% - 820px) / 2));
+    padding-right: max(24px, calc((100% - 820px) / 2));
   }
-  .messages {
-  width: min(760px, 100%);
-  margin-inline: auto;
-}
 
 .chat-panel .chat-input-area {
     width: 944px;
@@ -516,10 +514,6 @@ body:has(.chat-layout) :global(#main) {
   .chat-panel .messages {
     padding: 20px 25px;
   }
-  .messages {
-  width: min(760px, 100%);
-  margin-inline: auto;
-}
 
 .chat-panel .chat-input-area {
     padding: 8px 25px 14px;
@@ -565,10 +559,6 @@ body:has(.chat-layout) :global(#main) {
     height: 24px;
     margin-top: 2px;
   }
-  .messages {
-  width: min(760px, 100%);
-  margin-inline: auto;
-}
 
 .chat-panel .chat-input-area {
     padding: 8px 16px 12px;

@@ -76,3 +76,19 @@ Status akhir: typecheck 0, build 0, unit 12/12, e2e **29 lulus / 3 gagal** (tiga
 - Audit desktop baru: `scripts/desktop-audit.mjs` memotret 9 rute × 6 lebar (1920/1600/1440/1366/1280/1024) = 54 sel; **0 luapan horizontal** di semua sel (`docs/refs/desktop-audit/`).
 - Perbaikan dari audit itu: judul formulir sejajar kartu (padding 96px dihapus), kanvas 1320px pada ≥1600, detail admin dibatasi 920px + panel 340px, rail chat 264px pada ≥1600.
 - Sesi demo staf kini bertahan saat muat ulang (`sessionStorage`), sehingga halaman admin tidak melempar ke gate setiap reload.
+
+## Bug chat 1920px (kolom 28px) — perbaikan & penjaga regresi
+
+Penyebab: di `@media (min-width: 1800px)` ada sisa aturan `.messages { width: min(760px, 100%) }`
+sementara padding dihitung `calc((100% - 880px) / 2)`. Lebar tetap 760 px dikurangi
+padding dua sisi (40 px + 40 px setelah clamp) membuat lebar konten mendekati nol;
+pada zoom peramban (viewport CSS ±2133 px) hasilnya bubble ~28 px sehingga teks
+turun satu huruf per baris.
+
+Perbaikan: semua `width: min(760px,100%)` sisa dihapus; `.messages` kembali `width:auto`
+dengan padding persentase sebagai satu-satunya mekanisme penengahan (konten 820 px di
+≥1800 px, 760 px di bawahnya), dan composer di ≥1800 px memakai `min(820px, 100%)`
+(bukan 944 px tetap).
+
+Penjaga: `tests/chat-width.spec.ts` memeriksa lebar konten ≥560 px dan bubble ≥200 px
+pada 1920/1600/1440/1280. Hasil: 4/4 lulus; suite e2e 33 lulus / 3 gagal (tiga kontrak lama).
