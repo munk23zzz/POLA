@@ -174,11 +174,6 @@ export function Chat({
           </div>
           <div className={classes("chat-header-controls")}>
             <span className={classes("pill")}>Sementara</span>
-            {!draft.story.trim() && (
-              <small className={classes("chat-review-hint")}>
-                Ceritakan dulu untuk meninjau
-              </small>
-            )}
             <button
               disabled={!draft.story.trim() || busy}
               onClick={() => nav("/user/lapor/tinjau")}

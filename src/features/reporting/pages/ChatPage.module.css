@@ -82,6 +82,8 @@ body:has(.chat-layout) :global(#main) {
 .chat-sidebar-spacer {
   flex: 1;
   min-height: 45px;
+  margin-top: 18px;
+  border-top: 1px solid var(--hairline);
 }
 
 .chat-rail .text-button {
@@ -111,29 +113,30 @@ body:has(.chat-layout) :global(#main) {
   min-height: 0;
   max-width: none;
   border: 0;
+  border-left: 1px solid var(--hairline);
   border-radius: 0;
-  background: var(--paper);
+  background: var(--surface);
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
 .chat-panel .chat-heading {
-  padding: 18px 32px;
+  padding: 12px 24px;
   border: 0;
-  border-bottom: 1px solid var(--hairline);
-  min-height: 84px;
+  border-bottom: 1px solid var(--border-soft);
+  min-height: 66px;
   flex-shrink: 0;
-  background: var(--paper);
+  background: var(--surface);
 }
 
 /* Avatar plum pekat: satu-satunya kehadiran warna di kepala percakapan.
    Cincin tipis memisahkannya dari kertas, bukan bayangan. */
 .chat-heading .ai-avatar {
-  height: 40px;
-  width: 40px;
+  height: 36px;
+  width: 36px;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--plum) 86%, var(--ink));
+  background: color-mix(in srgb, var(--plum) 80%, var(--ink));
   border: 0;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--plum) 16%, var(--paper));
   color: var(--surface);
@@ -165,11 +168,15 @@ body:has(.chat-layout) :global(#main) {
 }
 
 .chat-panel .chat-notice {
-  background: transparent;
+  align-self: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-pill);
   text-align: center;
-  border: 0;
-  padding: 0 25px 14px;
-  font-size: 11px;
+  padding: 6px 14px;
+  margin: 10px auto 0;
+  max-width: min(560px, calc(100% - 48px));
+  font-size: 11.5px;
   color: var(--ink-soft);
   flex-shrink: 0;
 }
@@ -180,7 +187,7 @@ body:has(.chat-layout) :global(#main) {
   max-height: none;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 24px max(32px, calc((100% - 800px) / 2)) 22px;
+  padding: 22px max(24px, calc((100% - 760px) / 2)) 18px;
   scrollbar-gutter: stable;
 }
 
@@ -282,18 +289,14 @@ body:has(.chat-layout) :global(#main) {
   color: color-mix(in srgb, var(--surface) 74%, var(--ink));
 }
 
-.messages {
-  width: min(760px, 100%);
-  margin-inline: auto;
-}
 
 .chat-panel .chat-input-area {
-  width: min(832px, 100%);
+  width: min(760px, 100%);
   margin: 0 auto;
-  padding: 8px 32px 16px;
+  padding: 8px 0 18px;
   border: 0;
   flex-shrink: 0;
-  background: var(--paper);
+  background: var(--surface);
   position: sticky;
   bottom: 0;
   z-index: 3;
@@ -352,8 +355,11 @@ body:has(.chat-layout) :global(#main) {
 }
 
 .chat-input-area .composer-bottom {
+  display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .chat-input-area .composer-bottom > span {
@@ -361,13 +367,12 @@ body:has(.chat-layout) :global(#main) {
   color: var(--ink-soft);
 }
 
-/* Hint nonaktif tidak boleh menabrak tombol kirim. */
+/* Hint nonaktif mendapat barisnya sendiri agar tidak menabrak tombol. */
 .chat-input-area .composer-bottom::before {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  flex: 1 0 100%;
+  order: -1;
+  margin: 0 2px 2px;
+  white-space: normal;
 }
 
 .chat-input-area .composer-bottom > button {
@@ -393,7 +398,9 @@ body:has(.chat-layout) :global(#main) {
 
 .chat-input-area .composer-bottom:has(> button:disabled)::before {
   content: "Tulis pesan dulu untuk mengirim";
-  margin-right: auto;
+  flex: 1 0 100%;
+  order: -1;
+  margin: 0 2px 4px;
   font-size: 12px;
   color: var(--ink-soft);
 }

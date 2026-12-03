@@ -61,3 +61,9 @@ Safe exit (`Keluar Cepat`) tetap instan: `transition: none !important`.
 | "Susun ulang draft" tanpa perubahan terlihat | Status `role=status` "Draf disusun ulang dari sumber v…" dengan waktu | — |
 
 Status akhir: typecheck 0, build 0, unit 12/12, e2e **29 lulus / 3 gagal** (tiga kegagalan lama: dialog "Keluar Cepat", menu admin mobile, label "Aduan" pada penugasan).
+
+## Palet soft + perapian chat (permintaan lanjutan)
+
+- Palet diubah ke nada lembut: tinta `#33544F` (7.98:1 di kertas), sekunder `#5C6F6A` (5.11:1), aksen clay `#A85C4A` (4.68:1), plum `#7A6C99` (4.54:1), kertas `#FBFAF7`, garis `#EAE6DC`. Semua lewat token; `ux-audit` (axe) tetap 5/5.
+- Kontras teks kecil di sidebar gelap dinaikkan (campuran putih 86–90%) setelah axe menandai 4.34:1.
+- Chat dirapikan: panel putih dengan garis pemisah, header 66 px, notice menjadi pil lembut, kolom pesan 760 px, hint nonaktif mendapat baris sendiri (bukan menempel tombol), pemisah di rail sebelum aksi bawah.
