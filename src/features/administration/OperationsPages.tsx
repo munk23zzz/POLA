@@ -84,7 +84,11 @@ export function AssignmentPage() {
           >
             <label>
               Aduan
-              <select value={selected} onChange={(e) => setSelected(e.target.value)}>
+              <select
+                aria-label="Aduan"
+                value={selected}
+                onChange={(e) => setSelected(e.target.value)}
+              >
                 {reports.map((c) => (
                   <option key={c.reference}>{c.reference}</option>
                 ))}
@@ -92,7 +96,11 @@ export function AssignmentPage() {
             </label>
             <label>
               Penanggung jawab
-              <select value={owner} onChange={(e) => setOwner(e.target.value)}>
+              <select
+                aria-label="Penanggung jawab"
+                value={owner}
+                onChange={(e) => setOwner(e.target.value)}
+              >
                 {["Nadia", "Raka", "Belum ditugaskan"].map((n) => (
                   <option key={n}>{n}</option>
                 ))}

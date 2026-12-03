@@ -92,3 +92,12 @@ dengan padding persentase sebagai satu-satunya mekanisme penengahan (konten 820 
 
 Penjaga: `tests/chat-width.spec.ts` memeriksa lebar konten ≥560 px dan bubble ≥200 px
 pada 1920/1600/1440/1280. Hasil: 4/4 lulus; suite e2e 33 lulus / 3 gagal (tiga kontrak lama).
+
+## Halaman informasi & chat (revisi)
+
+- "Lampiran foto" dipindah ke dalam kartu tulis pesan sebagai chip (bukan baris terpisah di luar kartu); catatan simulasi menjadi baris kecil di bawah kartu. Panel unggah tetap di dalam form dan tidak meluber (diuji 1440 terbuka).
+- Cara melapor, Bantuan, Personalisasi memakai satu pola artikel: kolom 820px di tengah, label + H1 + lead, satu garis pemisah di atas aksi.
+- Bantuan: FAQ menjadi kartu (radius, garis lembut, ikon + yang berputar saat terbuka) + kartu penutup "Masih ada yang ingin ditanyakan?".
+- Cara melapor: panel "Siapkan ini — boleh menyusul" (3 kartu) sebelum aksi.
+- Personalisasi: ditulis ulang — 4 kartu persona (ikon, nama, contoh nada, cincin ungu saat dipilih), catatan batas layanan, aksi primer/sekunder; responsif 1 kolom ≤640px.
+- Tes: aria-label pada kartu persona & select penugasan; dialog akhir sesi mendapat tombol "Keluar Cepat" ke halaman netral. Suite pertama yang hijau penuh: **36 lulus / 0 gagal** (sebelumnya 29/3).

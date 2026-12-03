@@ -315,6 +315,15 @@ export function Chat({
                 }
               }}
             />
+            <div className={classes("composer-tools")}>
+              <details className={classes("chat-attachments")}>
+                <summary>
+                  <ImagePlus size={16} />
+                  Lampiran foto {draft.photos.length > 0 && `(${draft.photos.length})`}
+                </summary>
+                <Upload draft={draft} setDraft={setDraft} />
+              </details>
+            </div>
             <div className={classes("composer-bottom")}>
               <span>Enter kirim · Shift + Enter baris baru</span>
               <button className={classes("primary")} disabled={!text.trim() || busy}>
@@ -322,16 +331,9 @@ export function Chat({
               </button>
             </div>
           </form>
-          <div className={classes("chat-composer-tools")}>
-            <details className={classes("chat-attachments")}>
-              <summary>
-                <ImagePlus size={16} />
-                Lampiran foto {draft.photos.length > 0 && `(${draft.photos.length})`}
-              </summary>
-              <Upload draft={draft} setDraft={setDraft} />
-            </details>
-            <span>Simulasi percakapan. Periksa isi sebelum mengirim.</span>
-          </div>
+          <p className={classes("composer-note")}>
+            Simulasi percakapan. Periksa isi sebelum mengirim.
+          </p>
           <div className={classes("mobile-chat-actions")}>
             <button onClick={() => nav("/user/lapor/formulir")}>
               Lanjut lewat formulir

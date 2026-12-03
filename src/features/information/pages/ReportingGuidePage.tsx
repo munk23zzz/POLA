@@ -39,6 +39,23 @@ export function Guide() {
           </div>
         ))}
       </div>
+      <section className={classes("prep")}>
+        <h2>Siapkan ini — boleh menyusul</h2>
+        <ul className={classes("prep-grid")}>
+          <li>
+            <strong>Apa yang terjadi</strong>
+            <span>Urutan kejadian singkat, tanpa istilah hukum.</span>
+          </li>
+          <li>
+            <strong>Kapan &amp; di mana</strong>
+            <span>Perkiraan waktu dan lokasi bila Anda ingat.</span>
+          </li>
+          <li>
+            <strong>Bukti bila ada</strong>
+            <span>Foto atau tangkapan layar; tidak wajib.</span>
+          </li>
+        </ul>
+      </section>
       <div className={classes("actions")}>
         <button className={classes("primary")} onClick={() => nav("/user/chat")}>
           Mulai bercerita <ArrowRight size={16} />

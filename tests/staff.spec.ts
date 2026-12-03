@@ -111,6 +111,8 @@ test("layout dashboard dan detail responsif", async ({ page }) => {
     [390, 844],
   ]) {
     await page.setViewportSize({ width, height });
+    if (width < 1024)
+      await page.getByRole("button", { name: "Menu ruang kerja" }).click();
     await page.getByRole("link", { name: "Antrean aduan", exact: false }).click();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),

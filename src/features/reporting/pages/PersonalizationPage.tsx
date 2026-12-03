@@ -1,43 +1,53 @@
 import { Bot, Flower2, HeartHandshake, Cat, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useSessionState } from "@/app/providers/SessionProvider";
-import s from "@/features/administration/Workspace.module.css";
-import r from "@/features/reporting/styles/Reporting.module.css";
+import { classes } from "@/shared/styles/classes";
 import { Eyebrow } from "@/shared/ui/Eyebrow";
+
+const personas = [
+  {
+    name: "Standar",
+    Icon: HeartHandshake,
+    note: "Nada tenang, bahasa sederhana, tanpa karakter.",
+  },
+  {
+    name: "Ilustrasi",
+    Icon: Flower2,
+    note: "Nada lembut dengan gambar garis sederhana.",
+  },
+  { name: "Robot", Icon: Bot, note: "Bahasa ringkas dan netral." },
+  { name: "Hewan", Icon: Cat, note: "Nada hangat dengan tokoh hewan." },
+];
+
 export function PersonalizationPage() {
   const { persona, setPersona, reduceMotion, setReduceMotion } = useSessionState();
   const nav = useNavigate();
   return (
-    <div
-      className={`${s.page} ${r["personal-page"]}`}
-      style={{ maxWidth: 1100, paddingTop: 64 }}
-    >
-      <Eyebrow>Ruang cerita Anda</Eyebrow>
+    <div className={classes("content-shell narrow")}>
+      <Eyebrow>Cara bercerita</Eyebrow>
       <h1>Pilih teman visual untuk bercerita.</h1>
-      <p className={s.intro}>
-        Pilih tampilan yang terasa nyaman. Semua pilihan menggunakan asisten demo yang
-        sama; bukan manusia atau tenaga profesional.
+      <p className={classes("page-lead")}>
+        Pilih tampilan yang terasa nyaman. Semua pilihan memakai asisten demo yang sama —
+        bukan manusia, bukan tenaga profesional.
       </p>
-      <div className={s.personaGrid}>
-        {[
-          { name: "Standar", Icon: HeartHandshake },
-          { name: "Ilustrasi", Icon: Flower2 },
-          { name: "Robot", Icon: Bot },
-          { name: "Hewan", Icon: Cat },
-        ].map(({ name, Icon }) => (
+      <div className={classes("persona-grid")}>
+        {personas.map(({ name, Icon, note }) => (
           <button
             key={name}
-            className={s.persona}
+            className={classes("persona-card")}
+            aria-label={name}
             aria-pressed={persona === name}
             onClick={() => setPersona(name)}
           >
-            <Icon />
-            {name}
-            {persona === name && <small>Dipilih</small>}
+            <Icon aria-hidden="true" />
+            <span>
+              <strong>{name}</strong>
+              <small>{persona === name ? "Dipilih · " + note : note}</small>
+            </span>
           </button>
         ))}
       </div>
-      <label style={{ display: "flex", alignItems: "center" }}>
+      <label className={classes("switch-row")}>
         <input
           type="checkbox"
           checked={reduceMotion}
@@ -45,12 +55,12 @@ export function PersonalizationPage() {
         />
         Kurangi gerakan antarmuka
       </label>
-      <p className={`${s.note} ${r["personal-note"]}`}>
-        Boleh melewati langkah ini. Cerita tetap milik Anda dan belum menjadi aduan
-        sebelum Anda meninjau serta mengirimnya.
+      <p className={classes("article-note")}>
+        Boleh melewati langkah ini. Cerita tetap milik Anda dan belum menjadi aduan sebelum
+        Anda meninjau serta mengirimnya.
       </p>
-      <div className={s.controls}>
-        <button className={s.primary} onClick={() => nav("/user/chat")}>
+      <div className={classes("actions")}>
+        <button className={classes("primary")} onClick={() => nav("/user/chat")}>
           Lanjut bercerita <ArrowRight size={16} />
         </button>
         <button

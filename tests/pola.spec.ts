@@ -175,7 +175,10 @@ test("foto opsional, hapus preview, respons gagal dan keluar saat dialog", async
   await expect(page.getByRole("img", { name: "Preview foto-demo.png" })).toHaveCount(0);
   await page.getByRole("button", { name: "Akhiri sesi", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
-  await page.getByRole("button", { name: "Keluar Cepat", exact: true }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Keluar Cepat", exact: true })
+    .click();
   await expect(page).toHaveURL(/informasi-umum/);
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

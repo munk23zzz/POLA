@@ -66,6 +66,14 @@ export function App() {
             terdaftar.
           </p>
           <div className={classes("actions")}>
+            <button
+              onClick={() => {
+                setConfirm(false);
+                exit();
+              }}
+            >
+              Keluar Cepat
+            </button>
             <button onClick={() => setConfirm(false)}>Lanjut bercerita</button>
             <button
               className={classes("primary")}
