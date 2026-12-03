@@ -17,7 +17,16 @@ export function StaffSidebar({
   const [open, setOpen] = useState(false);
   const { role, setRole } = useSessionState();
   return (
-    <aside className={classes("staff-sidebar")}>
+    <aside
+      className={classes("staff-sidebar")}
+      aria-label="Navigasi ruang kerja"
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          setOpen(false);
+          (e.currentTarget.querySelector("button") as HTMLButtonElement | null)?.focus();
+        }
+      }}
+    >
       <div className={classes("staff-workspace-name")}>
         <ShieldCheck size={20} />
         <span>

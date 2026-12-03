@@ -19,6 +19,19 @@ export function ReportForm({
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const labels = ["Tentang kejadian", "Hubungan & identitas", "Foto pendukung"];
+  /* Ringkasan memakai nama field, bukan pesan galat, agar pesan yang sama
+     tidak muncul dua kali di halaman. Pesan lengkap tetap di bawah field. */
+  const errorLabels: Record<string, string> = {
+    story: "Cerita kejadian belum diisi",
+    role: "Hubungan dengan kejadian belum dipilih",
+    name: "Nama pelapor belum diisi",
+  };
+  /* Mengubah isian menghapus ringkasan galat: pesan lama tidak boleh
+     menggantung di atas field yang sudah diperbaiki. */
+  function edit(patch: Partial<Draft>) {
+    setErrors({});
+    setDraft({ ...draft, ...patch });
+  }
   function next() {
     const e = validate(draft);
     if (step === 0 && e.story) {
@@ -43,7 +56,7 @@ export function ReportForm({
         description="Isi bertahap. Jika belum ingat detailnya, Anda dapat menjelaskannya sebagai perkiraan."
       />
       <div className={classes("form-layout")}>
-        <aside className={classes("step-rail")}>
+        <aside className={classes("step-rail form-steps")}>
           <div className={classes("workspace-label")}>Buat aduan</div>
           {labels.map((s, i) => (
             <button
@@ -65,6 +78,16 @@ export function ReportForm({
         </aside>
         <section className={classes("form-card")}>
           <h2>{labels[step]}</h2>
+          {Object.keys(errors).length > 0 && (
+            <div className={classes("form-error-summary")} role="alert">
+              <strong>Periksa isian berikut</strong>
+              <ul>
+                {Object.keys(errors).map((field) => (
+                  <li key={field}>{errorLabels[field] ?? field}</li>
+                ))}
+              </ul>
+            </div>
+          )}
           {step === 0 && (
             <>
               <Field
@@ -72,19 +95,19 @@ export function ReportForm({
                 value={draft.story}
                 area
                 error={errors.story}
-                onChange={(story) => setDraft({ ...draft, story })}
+                onChange={(story) => edit({ story })}
               />
               <Field
                 label="Perkiraan waktu kejadian"
                 value={draft.time}
                 optional
-                onChange={(time) => setDraft({ ...draft, time })}
+                onChange={(time) => edit({ time })}
               />
               <Field
                 label="Lokasi umum kejadian"
                 value={draft.location}
                 optional
-                onChange={(location) => setDraft({ ...draft, location })}
+                onChange={(location) => edit({ location })}
               />
               <p className={classes("help-text")}>
                 “Belum ingat” atau “Tidak yakin” boleh dituliskan. Tidak perlu menebak
@@ -100,7 +123,7 @@ export function ReportForm({
                 optional
                 value={draft.name}
                 error={errors.name}
-                onChange={(name) => setDraft({ ...draft, name })}
+                onChange={(name) => edit({ name })}
               />
               <p className={classes("help-text")}>
                 Nama bersifat opsional pada demo. Gunakan nama fiktif; NIK tidak diminta.
@@ -109,7 +132,7 @@ export function ReportForm({
                 label="Preferensi kontak yang aman"
                 optional
                 value={draft.contact}
-                onChange={(contact) => setDraft({ ...draft, contact })}
+                onChange={(contact) => edit({ contact })}
               />
               <p className={classes("help-text")}>
                 Tidak ada pesan atau panggilan yang dikirim dari prototipe ini.

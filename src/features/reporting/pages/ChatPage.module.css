@@ -85,9 +85,14 @@ body:has(.chat-layout) :global(#main) {
 }
 
 .chat-rail .text-button {
-  padding: 9px 12px;
-  font-size: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
   justify-content: flex-start;
+  border-radius: var(--r-field);
+}
+
+.chat-rail .text-button:hover {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
 }
 
 .chat-rail .end-session {
@@ -122,13 +127,16 @@ body:has(.chat-layout) :global(#main) {
   background: var(--paper);
 }
 
+/* Avatar plum pekat: satu-satunya kehadiran warna di kepala percakapan.
+   Cincin tipis memisahkannya dari kertas, bukan bayangan. */
 .chat-heading .ai-avatar {
-  height: 38px;
-  width: 38px;
+  height: 40px;
+  width: 40px;
   border-radius: 50%;
-  background: var(--plum-wash);
-  border: 1px solid color-mix(in srgb, var(--plum) 26%, transparent);
-  color: color-mix(in srgb, var(--plum) 62%, var(--ink));
+  background: color-mix(in srgb, var(--plum) 86%, var(--ink));
+  border: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--plum) 16%, var(--paper));
+  color: var(--surface);
 }
 
 .chat-header-controls {
@@ -141,10 +149,19 @@ body:has(.chat-layout) :global(#main) {
 .chat-header-controls > button {
   font-size: 13px;
   min-height: 40px;
-  padding: 8px 16px;
-  border-radius: 999px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
   border-color: var(--border-strong);
   background: var(--surface);
+}
+
+/* Nonaktif karena cerita masih kosong: tetap terbaca, bukan pudar. */
+.chat-header-controls > button:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+  background: var(--surface-3);
+  border-color: var(--border-soft);
+  color: var(--ink-soft);
 }
 
 .chat-panel .chat-notice {
@@ -163,42 +180,80 @@ body:has(.chat-layout) :global(#main) {
   max-height: none;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 26px max(32px, calc((100% - 800px) / 2)) 30px;
+  padding: 24px max(32px, calc((100% - 800px) / 2)) 22px;
   scrollbar-gutter: stable;
 }
 
-/* Asisten: kartu putih berambut dengan sudut kiri-bawah 4px.
-   Pengguna: pil tinta, teks putih. */
+/* Satu baris percakapan = avatar + gelembung. Ritme 22px membuat percakapan
+   terbaca sebagai alur, bukan tumpukan kartu. */
+.chat-panel .message-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.chat-panel .message-row.user {
+  justify-content: flex-end;
+}
+
+.chat-panel .message-avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 3px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--plum) 86%, var(--ink));
+  color: var(--surface);
+}
+
+/* Asisten: kartu putih radius 16 dengan sudut kiri-bawah 4 dan bayangan
+   paling halus. Pengguna: tinta penuh, sudut kanan-bawah 4. */
 .chat-panel .message {
+  display: flex;
+  flex-direction: column;
   width: fit-content;
-  max-width: min(100%, 66ch);
-  padding: 14px 18px 15px;
-  margin-bottom: 24px;
+  max-width: min(100%, 64ch);
+  padding: 11px 16px 13px;
   border-radius: var(--r-card) var(--r-card) var(--r-card) 4px;
   background: var(--surface);
-  border: 1px solid var(--hairline);
-  box-shadow:
-    0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent),
-    0 12px 28px color-mix(in srgb, var(--ink) 7%, transparent);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-1);
+}
+
+.chat-panel .message-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 3px;
 }
 
 .chat-panel .message.assistant p {
   font-size: 16px;
-  line-height: 1.75;
-  margin-top: 8px;
+  line-height: 1.7;
+  margin: 0;
+  color: var(--ink-deep);
 }
 
 .chat-panel .message.assistant small {
   font-weight: 600;
-  font-size: 11.5px;
-  letter-spacing: 0.01em;
+  font-size: 12px;
+  letter-spacing: 0.005em;
+  color: var(--ink-soft);
+}
+
+.chat-panel .message-time {
+  font-size: 12px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
   color: var(--ink-soft);
 }
 
 .chat-panel .message.user {
-  max-width: min(80%, 58ch);
-  margin-left: auto;
-  padding: 13px 18px;
+  max-width: min(82%, 58ch);
+  padding: 11px 16px 10px;
   background: var(--ink);
   border-color: var(--ink);
   border-radius: var(--r-card) var(--r-card) 4px var(--r-card);
@@ -208,18 +263,29 @@ body:has(.chat-layout) :global(#main) {
 .chat-panel .message.user p {
   font-size: 15px;
   line-height: 1.65;
-  margin-top: 0;
+  margin: 0;
   color: var(--surface);
+}
+
+/* Di gelembung tinta, waktu turun ke bawah teks agar nama tidak berulang. */
+.chat-panel .message.user .message-meta {
+  order: 2;
+  justify-content: flex-end;
+  margin: 6px 0 0;
 }
 
 .chat-panel .message.user small {
   display: none;
 }
 
+.chat-panel .message.user .message-time {
+  color: color-mix(in srgb, var(--surface) 74%, var(--ink));
+}
+
 .chat-panel .chat-input-area {
-  width: min(864px, 100%);
+  width: min(832px, 100%);
   margin: 0 auto;
-  padding: 8px 32px 18px;
+  padding: 8px 32px 16px;
   border: 0;
   flex-shrink: 0;
   background: var(--paper);
@@ -228,56 +294,83 @@ body:has(.chat-layout) :global(#main) {
   z-index: 3;
 }
 
+/* Saran cepat: pil 40px, sejajar dengan tinggi kontrol lain. */
 .chat-input-area .suggestions {
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .chat-input-area .suggestions button {
   min-height: 40px;
-  padding: 8px 14px;
-  font-size: 12.5px;
+  height: 40px;
+  padding: 0 15px;
+  font-size: 13px;
   font-weight: 500;
   background: var(--surface);
   border-color: var(--border-strong);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   color: var(--ink-deep);
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    background var(--dur-fast) var(--ease-standard);
+}
+
+.chat-input-area .suggestions button:hover {
+  border-color: var(--ink);
+  background: var(--surface-2);
 }
 
 .chat-input-area form {
-  border: 1px solid var(--hairline);
-  border-radius: var(--r-panel);
-  padding: 16px 18px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-card);
+  padding: 12px 14px 10px;
   background: var(--surface);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-2);
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard);
+}
+
+.chat-input-area form:focus-within {
+  border-color: var(--plum);
+  box-shadow:
+    var(--shadow-2),
+    0 0 0 3px color-mix(in srgb, var(--plum) 14%, transparent);
 }
 
 .chat-panel .chat-input-area textarea {
-  min-height: 52px;
-  max-height: 130px;
+  min-height: 48px;
+  max-height: 128px;
+  padding: 4px 2px;
   font-size: 16px;
   line-height: 1.6;
 }
 
+.chat-input-area .composer-bottom {
+  align-items: center;
+  gap: 12px;
+}
+
 .chat-input-area .composer-bottom > span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 
 .chat-input-area .composer-bottom > button {
   min-height: 44px;
-  font-size: 13px;
-  padding: 0 18px;
-  border-radius: 999px;
+  font-size: 13.5px;
+  padding: 0 16px;
+  border-radius: var(--r-pill);
 }
 
-/* Tombol kirim nonaktif dijelaskan, bukan sekadar diredupkan: teks bantuan
-   diganti kalimat sebab, lalu tombol tetap di kanan. */
+/* Tombol kirim nonaktif dijelaskan, bukan sekadar diredupkan: hint diganti
+   kalimat sebab, tombol tetap di kanan. */
 .chat-input-area .composer-bottom > button:disabled {
   background: var(--surface-3) !important;
-  color: var(--ink-mute) !important;
+  color: var(--ink-soft) !important;
   border-color: var(--border-soft) !important;
   opacity: 1;
+  cursor: not-allowed;
 }
 
 .chat-input-area .composer-bottom:has(> button:disabled) > span {
@@ -287,7 +380,7 @@ body:has(.chat-layout) :global(#main) {
 .chat-input-area .composer-bottom:has(> button:disabled)::before {
   content: "Tulis pesan dulu untuk mengirim";
   margin-right: auto;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-soft);
 }
 
@@ -296,15 +389,49 @@ body:has(.chat-layout) :global(#main) {
   align-items: flex-start;
   justify-content: space-between;
   gap: 14px;
-  margin-top: 11px;
+  margin-top: 10px;
   color: var(--ink-soft);
-  font-size: 10px;
+  font-size: 11.5px;
   line-height: 1.6;
 }
 
 .chat-composer-tools > span {
   text-align: right;
   padding-top: 3px;
+}
+
+/* Keadaan memuat: satu baris tenang, bukan animasi berulang. */
+.chat-panel .processing {
+  margin: 0 0 18px 40px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.chat-panel .processing::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 7px;
+  border-radius: 50%;
+  background: var(--plum);
+  vertical-align: middle;
+}
+
+/* Galat percakapan: panel kecil dengan aksi coba lagi, bukan teks merah liar. */
+.chat-panel .notice.error {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  border-radius: var(--r-md);
+}
+
+.chat-panel .notice.error button {
+  min-height: 36px;
+  margin-top: 8px;
+  padding: 0 14px;
+  font-size: 12.5px;
 }
 
 .chat-attachments {
@@ -397,11 +524,23 @@ body:has(.chat-layout) :global(#main) {
   .chat-panel .messages {
     padding: 14px 18px;
   }
+  .chat-panel .message-row {
+    gap: 9px;
+    margin-bottom: 16px;
+  }
+  .chat-panel .message-avatar {
+    width: 24px;
+    height: 24px;
+    margin-top: 2px;
+  }
   .chat-panel .chat-input-area {
     padding: 8px 16px 12px;
   }
   .chat-panel .message.user {
     max-width: 90%;
+  }
+  .chat-panel .processing {
+    margin-left: 33px;
   }
   .chat-composer-tools > span {
     max-width: 180px;

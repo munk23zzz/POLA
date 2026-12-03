@@ -71,7 +71,7 @@ export function CaseActionPanel({
   }
   return (
     <>
-      <aside className={classes("staff-action-panel")}>
+      <aside className={classes("staff-action-panel")} aria-label="Panel tindakan aduan">
         <div className={classes("staff-action-title")}>
           <ClipboardList size={20} />
           <h2>Langkah berikutnya</h2>

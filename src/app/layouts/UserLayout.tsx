@@ -1,5 +1,5 @@
 import { classes } from "@/shared/styles/classes";
-import { ArrowUpRight, History, LockKeyhole, LogOut } from "lucide-react";
+import { History, LockKeyhole, LogOut } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 
 export function UserHeader({
@@ -19,7 +19,7 @@ export function UserHeader({
   const isStaff = false;
   return (
     <header className={classes("header")}>
-      <NavLink className={classes("logo")} to="/user" aria-label="POLA Beranda">
+      <NavLink className={classes("logo")} to="/user" aria-label="pola. Demo — beranda">
         <span className={classes("logo-symbol")}>
           <i />
           <i />
@@ -75,18 +75,45 @@ export function UserHeader({
 }
 export function UserFooter() {
   return (
-    <footer className={classes("footer")}>
-      <span>
-        POLA <i /> Ruang cerita, langkah berarti.
-      </span>
-      <div>
-        <span className={classes("demo-dot")} />
-        Prototipe · Data fiktif · Bukan layanan darurat
+    <footer className={classes("footer v3-footer")}>
+      <div className={classes("footer-inner")}>
+        <div className={classes("footer-brand")}>
+          <span className={classes("footer-wordmark")}>
+            <span className={classes("footer-mark")} aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            pola<span className={classes("footer-dot")}>.</span>
+          </span>
+          <p className={classes("footer-tagline")}>Ruang cerita, langkah berarti.</p>
+          <p className={classes("footer-note")}>
+            Halaman ini adalah prototipe untuk demo. Tidak ada aduan yang benar-benar
+            diteruskan.
+          </p>
+        </div>
+        <nav className={classes("footer-col")} aria-label="Mulai">
+          <h2>Mulai</h2>
+          <NavLink to="/user">Mulai bercerita</NavLink>
+          <NavLink to="/user/lapor/formulir">Isi formulir aduan</NavLink>
+          <NavLink to="/user/riwayat">Riwayat aduan</NavLink>
+        </nav>
+        <nav className={classes("footer-col")} aria-label="Pelajari">
+          <h2>Pelajari</h2>
+          <NavLink to="/user/cara-melapor">Cara melapor</NavLink>
+          <NavLink to="/user/bantuan">Bantuan &amp; privasi</NavLink>
+          <NavLink to="/user/personalisasi">Personalisasi</NavLink>
+        </nav>
+        <nav className={classes("footer-col")} aria-label="Peninjau">
+          <h2>Peninjau</h2>
+          <NavLink to="/admin">Coba ruang petugas</NavLink>
+          <NavLink to="/user/informasi-umum">Halaman netral</NavLink>
+        </nav>
       </div>
-      <NavLink to="/admin">Coba ruang petugas ↗</NavLink>
-      <NavLink to="/user/bantuan">
-        Privasi & keamanan <ArrowUpRight size={13} />
-      </NavLink>
+      <div className={classes("footer-meta")}>
+        <p>Prototipe. Data sintetis. Bukan layanan darurat.</p>
+        <p>Demo kompetisi, 2026.</p>
+      </div>
     </footer>
   );
 }

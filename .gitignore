@@ -3,3 +3,7 @@ dist/
 test-results/
 playwright-report/
 *.tsbuildinfo
+
+# bukti tangkapan layar besar disimpan di arsip, bukan git
+docs/refs/
+docs/qa-v3/evidence/

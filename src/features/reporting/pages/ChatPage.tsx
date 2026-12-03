@@ -37,6 +37,11 @@ export function Chat({
   const [busy, setBusy] = useState(false);
   const [fail, setFail] = useState(false);
   const [simulate, setSimulate] = useState(false);
+  /* Waktu kirim disimpan per indeks pesan; hanya pesan sesi ini yang punya
+     cap waktu, pesan yang diwarisi dari beranda tidak dikarang. */
+  const [times, setTimes] = useState<Record<number, string>>({});
+  const clock = () =>
+    new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -83,6 +88,8 @@ export function Chat({
       if (step === 2) next.time = "Belum diketahui";
       if (step === 3) next.location = "Belum diketahui";
     }
+    const sentAt = clock();
+    setTimes((t) => ({ ...t, [next.messages.length - 1]: sentAt }));
     setDraft(next);
     setBusy(true);
     timer.current = setTimeout(() => {
@@ -100,6 +107,7 @@ export function Chat({
         reply =
           "Anda boleh berhenti kapan saja atau menggunakan Keluar Cepat. POLA demo bukan layanan darurat. " +
           (questions[nextStep] || "Anda dapat meninjau cerita jika ingin melanjutkan.");
+      setTimes((t) => ({ ...t, [next.messages.length]: clock() }));
       setDraft({
         ...next,
         messages: [...next.messages, { role: "assistant", text: reply }],
@@ -155,6 +163,7 @@ export function Chat({
         </details>
       </aside>
       <section className={classes("chat-panel")}>
+        <h1 className={classes("sr-only")}>Percakapan dengan asisten POLA</h1>
         <div className={classes("chat-heading")}>
           <span className={classes("ai-avatar")}>
             <PersonaIcon size={21} />
@@ -192,18 +201,37 @@ export function Chat({
           aria-relevant="additions"
         >
           {draft.messages.length === 0 && (
-            <div className={classes("message assistant")}>
-              <small>Asisten AI POLA</small>
-              <p>
-                Anda dapat mulai dengan hal yang ingin Anda sampaikan. Saya membantu
-                merapikan informasi, dan Anda menentukan langkah berikutnya.
-              </p>
+            <div className={classes("message-row")}>
+              <span className={classes("message-avatar")} aria-hidden="true">
+                <PersonaIcon size={16} />
+              </span>
+              <div className={classes("message assistant")}>
+                <div className={classes("message-meta")}>
+                  <small>Asisten AI POLA</small>
+                </div>
+                <p>
+                  Anda dapat mulai dengan hal yang ingin Anda sampaikan. Saya membantu
+                  merapikan informasi, dan Anda menentukan langkah berikutnya.
+                </p>
+              </div>
             </div>
           )}
           {draft.messages.map((m, i) => (
-            <div key={i} className={classes("message " + m.role)}>
-              <small>{m.role === "user" ? "Anda" : "Asisten AI POLA"}</small>
-              <p>{m.text}</p>
+            <div key={i} className={classes("message-row " + m.role)}>
+              {m.role === "assistant" && (
+                <span className={classes("message-avatar")} aria-hidden="true">
+                  <PersonaIcon size={16} />
+                </span>
+              )}
+              <div className={classes("message " + m.role)}>
+                <div className={classes("message-meta")}>
+                  <small>{m.role === "user" ? "Anda" : "Asisten AI POLA"}</small>
+                  {times[i] && (
+                    <time className={classes("message-time")}>{times[i]}</time>
+                  )}
+                </div>
+                <p>{m.text}</p>
+              </div>
             </div>
           ))}
           {busy && (
@@ -219,6 +247,7 @@ export function Chat({
                   setFail(false);
                   const nextStep = step + 1;
                   setStep(nextStep);
+                  setTimes((t) => ({ ...t, [draft.messages.length]: clock() }));
                   setDraft({
                     ...draft,
                     messages: [

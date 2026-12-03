@@ -48,3 +48,55 @@ output {
   background: color-mix(in srgb, var(--plum) 28%, transparent);
   color: var(--ink);
 }
+
+/* ---------------------------------------------------------------
+   Skala halaman: satu ritme untuk portal dan workspace.
+   Ukuran halaman spesifik tetap menang lewat kelas modul.
+---------------------------------------------------------------- */
+h1 {
+  font-size: var(--type-h1);
+  line-height: 1.08;
+  margin: 10px 0 18px;
+}
+
+h2 {
+  font-size: var(--type-h2);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  margin: 0 0 14px;
+}
+
+h3 {
+  font-size: var(--type-h3);
+  line-height: 1.35;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+p {
+  line-height: 1.65;
+}
+
+/* Label kecil (kicker/eyebrow): kalimat biasa, bukan huruf kapital semua. */
+[class*="_eyebrow_"],
+[class*="_kicker_"],
+[class*="_home-top_"] {
+  letter-spacing: 0.01em;
+}
+
+/* Tautan teks punya garis bawah saat hover/fokus, konsisten di dua area. */
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Scrollbar tipis, tidak berteriak. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-faint) transparent;
+}
+
+/* Riwayat halaman panjang: beri napas antar-seksi. */
+main > section + section {
+  margin-top: var(--space-6);
+}

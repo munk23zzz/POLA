@@ -3,7 +3,7 @@ import ui from "@/features/administration/Workspace.module.css";
 import { type Complaint } from "@/entities/complaint/model/types";
 import { Badge } from "@/entities/complaint/ui/ComplaintStatusBadge";
 import { classes } from "@/shared/styles/classes";
-import { AlertCircle, ArrowLeft } from "lucide-react";
+import { AlertCircle, ArrowLeft, CheckCircle2, CircleDot, Clock3, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { AuditTimeline } from "../components/AuditTimeline";
@@ -32,13 +32,24 @@ export function CaseDetail({
           <h1>{c.reference}</h1>
           <span>Ditangani oleh {c.assignee ?? "Nadia"} · Petugas demo</span>
         </div>
-        <Badge status={c.status} />
+        <span className={classes("staff-status-line")}>
+          {c.status === "Perlu dilengkapi" ? (
+            <TriangleAlert size={15} />
+          ) : c.status === "Ditutup" ? (
+            <CheckCircle2 size={15} />
+          ) : c.status === "Diterima" ? (
+            <Clock3 size={15} />
+          ) : (
+            <CircleDot size={15} />
+          )}
+          <Badge status={c.status} />
+        </span>
       </header>
-      <nav className={ui.tabs} aria-label="Alur pemeriksaan">
+      <nav className={ui.caseTabs} aria-label="Alur pemeriksaan">
         <NavLink to={"/admin/aduan/" + c.reference} end>
           Ringkasan & review
         </NavLink>
-        <NavLink to={"/admin/aduan/" + c.reference + "/bukti"}>Bukti</NavLink>
+        <NavLink to={"/admin/aduan/" + c.reference + "/bukti"}>Ruang bukti</NavLink>
         <NavLink to={"/admin/aduan/" + c.reference + "/analisis"}>Analisis kasus</NavLink>
         {c.reference === "POLA-DEMO-2026" && (
           <NavLink to={"/admin/aduan/" + c.reference + "/temuan"}>Temuan SYN-001</NavLink>
@@ -57,7 +68,7 @@ export function CaseDetail({
               klasifikasi risiko otomatis pada demo ini.
             </p>
           </div>
-          <div className={classes("staff-tabs")} aria-label="Bagian detail aduan">
+          <div className={classes("staff-tabs")} role="group" aria-label="Bagian detail aduan">
             {["Ringkasan", "Bukti", "Pelengkapan", "Riwayat"].map((t) => (
               <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
                 {t}

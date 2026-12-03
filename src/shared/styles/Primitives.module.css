@@ -168,7 +168,6 @@ summary:focus-visible {
 h1,
 h2,
 h3 {
-  font-family: Inter, Inter, sans-serif;
   color: var(--ink);
 }
 
@@ -182,11 +181,8 @@ h3:focus-visible {
 }
 
 h1 {
-  font-size: 44px;
-  line-height: 1.2;
-  font-weight: 600;
-  letter-spacing: -1.8px;
-  margin: 16px 0 20px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
 }
 
 h2 {

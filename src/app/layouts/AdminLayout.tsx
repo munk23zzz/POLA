@@ -5,7 +5,7 @@ import { NavLink } from "react-router-dom";
 export function AdminHeader() {
   return (
     <header className={classes("admin-header")}>
-      <NavLink to="/admin" className={classes("admin-logo")} aria-label="POLA Admin">
+      <NavLink to="/admin" className={classes("admin-logo")} aria-label="pola. Admin — ruang kerja">
         <span className={classes("logo-symbol")}>
           <i />
           <i />

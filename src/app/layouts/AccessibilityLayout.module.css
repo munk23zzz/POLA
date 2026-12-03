@@ -128,14 +128,16 @@
     display: none;
   }
   .header .header-actions .quiet {
-    font-size: 10px;
-    padding: 6px;
-    gap: 3px;
+    font-size: 12px;
+    padding: 6px 8px;
+    gap: 4px;
+    white-space: nowrap;
   }
   .header .quick-exit {
-    font-size: 10px;
-    padding: 8px;
-    gap: 4px;
+    font-size: 12px;
+    padding: 8px 10px;
+    gap: 5px;
+    white-space: nowrap;
   }
   .mobile-chat-actions {
     display: flex;

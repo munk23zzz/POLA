@@ -167,9 +167,10 @@
     display: none;
   }
   .nav-history {
-    font-size: 0;
-    gap: 0;
-    padding: 10px;
+    font-size: 13px;
+    gap: 8px;
+    padding: 10px 8px;
+    min-height: 44px;
   }
   .quick-exit {
     font-size: 12px;

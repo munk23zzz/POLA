@@ -1,3 +1,7 @@
+/* Workspace petugas & admin — Quiet Confidence v3.
+   Satu kanvas kertas, kartu putih radius 16, garis --border-soft,
+   angka tabular, dan satu aksen tinta. Tidak ada gradasi. */
+
 body:has(.staff-shell),
 body:has(.staff-entry) {
   background: var(--paper);
@@ -7,134 +11,195 @@ body:has(.staff-shell) .footer {
   display: none;
 }
 
+/* ---------------------------------------------------------------- shell */
+
 .staff-shell {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  min-height: calc(100dvh - 72px);
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: calc(100dvh - 64px);
   color: var(--text);
 }
 
 .staff-sidebar {
   background: var(--ink);
   color: var(--surface);
-  padding: 30px 20px;
+  padding: 20px 14px 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 4px;
   overflow-y: auto;
   position: sticky;
-  top: 72px;
-  height: calc(100dvh - 72px);
+  top: 64px;
+  height: calc(100dvh - 64px);
 }
 
 .staff-workspace-name {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: center;
+  font-size: 14px;
   font-weight: 600;
-  padding: 6px 6px 22px;
-  border-bottom: 1px solid color-mix(in srgb, var(--surface) 15%, transparent);
+  padding: 4px 8px 16px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--surface) 14%, transparent);
+}
+
+.staff-workspace-name svg {
+  flex-shrink: 0;
+  color: var(--plum-soft);
 }
 
 .staff-workspace-name small {
   display: block;
-  color: color-mix(in srgb, var(--surface) 72%, var(--ink));
+  color: color-mix(in srgb, var(--surface) 64%, var(--ink));
   font-weight: 400;
-  font-size: 11px;
-  margin-top: 6px;
+  font-size: 11.5px;
+  margin-top: 5px;
+}
+
+/* Satu ukuran ikon di seluruh rel: 18px. */
+.staff-sidebar a svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  opacity: 0.92;
 }
 
 .staff-sidebar a {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: var(--surface);
+  color: color-mix(in srgb, var(--surface) 80%, var(--ink));
   text-decoration: none;
-  font-size: 14px;
-  padding: 12px;
-  border-radius: var(--r-field);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  padding: 9px 10px;
+  border-radius: var(--r-sm);
   background: transparent;
+  box-shadow: inset 2px 0 0 transparent;
+  transition:
+    background var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.staff-sidebar a:hover {
+  background: color-mix(in srgb, var(--surface) 8%, transparent);
+  color: var(--surface);
+}
+
+/* Item aktif: latar terang, tinta gelap, garis kiri 2px. */
+.staff-sidebar a[aria-current="page"] {
+  background: var(--plum-wash);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--ink);
 }
 
 .staff-sidebar a span {
   margin-left: auto;
   border-radius: 999px;
   background: color-mix(in srgb, var(--surface) 12%, transparent);
-  padding: 2px 8px;
-  font-size: 12px;
+  padding: 1px 7px;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.staff-sidebar a[aria-current="page"] span {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--ink);
 }
 
 .staff-sidebar-note {
   margin-top: auto;
-  padding: 18px 8px;
-  color: color-mix(in srgb, var(--surface) 84%, var(--ink));
-  font-size: 13px;
-  line-height: 1.8;
+  padding: 18px 10px 10px;
+  color: color-mix(in srgb, var(--surface) 82%, var(--ink));
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.staff-sidebar-note svg {
+  color: var(--plum-soft);
+  margin-bottom: 8px;
+}
+
+.staff-sidebar-note p {
+  margin: 0 0 8px;
+  /* Primitives memberi `p` warna --ink-soft; di atas tinta navy itu gagal
+     kontras, jadi warna mewarisi nada terang dari blok ini. */
+  color: inherit;
+  font-size: inherit;
 }
 
 .staff-sidebar-note small {
-  font-size: 11px;
+  font-size: 11.5px;
   line-height: 1.6;
   display: block;
+  color: color-mix(in srgb, var(--surface) 58%, var(--ink));
 }
 
 .staff-person {
   display: flex;
   align-items: center;
   gap: 10px;
-  border-top: 1px solid color-mix(in srgb, var(--surface) 15%, transparent);
-  padding-top: 22px;
+  border-top: 1px solid color-mix(in srgb, var(--surface) 14%, transparent);
+  padding-top: 14px;
 }
 
 .staff-person > span,
 .staff-entry-person > span {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   background: var(--plum-wash);
   color: var(--ink);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .staff-person strong {
-  font-size: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
 }
 
 .staff-person small {
   display: block;
-  font-size: 10px;
-  color: color-mix(in srgb, var(--surface) 72%, var(--ink));
-  margin-top: 4px;
+  font-size: 11px;
+  color: color-mix(in srgb, var(--surface) 62%, var(--ink));
+  margin-top: 3px;
 }
 
 /* Aksi sekunder di atas panel tinta memakai garis terang, bukan putih. */
 .staff-sidebar > button {
   background: transparent;
-  color: color-mix(in srgb, var(--surface) 92%, var(--ink));
-  border-color: color-mix(in srgb, var(--surface) 28%, transparent);
+  color: color-mix(in srgb, var(--surface) 88%, var(--ink));
+  border-color: color-mix(in srgb, var(--surface) 26%, transparent);
   border-radius: 999px;
   font-size: 12px;
+  width: 100%;
+  margin-top: 10px;
 }
 
 .staff-sidebar > button:hover {
   background: color-mix(in srgb, var(--surface) 10%, transparent);
-  border-color: color-mix(in srgb, var(--surface) 44%, transparent);
+  border-color: color-mix(in srgb, var(--surface) 42%, transparent);
+  color: var(--surface);
 }
 
 .staff-main {
   min-width: 0;
-  padding: 0 36px 40px;
+  padding: 0 32px 44px;
 }
 
 .staff-topbar {
-  height: 64px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--border-soft);
   font-size: 12px;
   color: var(--ink-soft);
 }
@@ -152,86 +217,107 @@ body:has(.staff-shell) .footer {
   border-radius: 50%;
 }
 
+/* ------------------------------------------------------- judul halaman */
+
 .staff-title {
   display: flex;
   justify-content: space-between;
   align-items: end;
   gap: 24px;
-  margin: 36px 0 28px;
+  margin: 30px 0 24px;
 }
 
 .staff-title p,
 .staff-case-heading p {
   color: var(--ink-soft);
-  font-size: 12px;
-  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0 0 8px;
 }
 
 .staff-title h1 {
-  font-size: 36px;
+  font-size: clamp(30px, 2.6vw, 38px);
+  line-height: 1.1;
   letter-spacing: -0.02em;
   margin: 0 0 10px;
 }
 
 .staff-title span {
-  font-size: 13px;
+  font-size: 14px;
+  line-height: 1.6;
   color: var(--ink-soft);
+  display: block;
+  max-width: 64ch;
 }
 
 .staff-date {
   white-space: nowrap;
   display: flex;
-  gap: 7px;
+  gap: 6px;
   align-items: center;
-  font-size: 11px;
+  font-size: 12.5px;
   color: var(--ink-soft);
 }
+
+/* ---------------------------------------------------------------- KPI */
 
 .staff-metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: var(--surface);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--r-card);
-  overflow: hidden;
-  margin-bottom: 26px;
+  gap: 14px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  margin-bottom: 24px;
 }
 
 .staff-metrics button {
-  border: 0;
-  border-right: 1px solid var(--border-soft);
-  background: transparent;
-  border-radius: 0;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  border-radius: var(--r-card);
   text-align: left;
-  padding: 22px;
+  padding: 16px 20px 15px;
   display: flex;
   flex-direction: column;
   align-items: start;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 116px;
   font-weight: 400;
-}
-
-.staff-metrics button:last-child {
-  border: 0;
+  transition:
+    border-color var(--dur-fast) var(--ease-standard),
+    background var(--dur-fast) var(--ease-standard),
+    box-shadow var(--dur-fast) var(--ease-standard),
+    transform var(--dur-fast) var(--ease-standard);
 }
 
 .staff-metrics button:hover {
-  background: var(--surface-2);
-  border-color: var(--border-soft);
+  background: var(--surface);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-1);
+  transform: translateY(-1px);
 }
 
 .staff-metrics button[aria-pressed="true"] {
   background: var(--plum-wash);
-  box-shadow: inset 0 -2px 0 var(--plum);
+  border-color: color-mix(in srgb, var(--plum) 45%, var(--border-soft));
+  box-shadow: inset 2px 0 0 var(--ink);
+}
+
+.staff-metrics button:active {
+  transform: none;
 }
 
 .staff-metrics span {
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--ink-soft);
 }
 
 .staff-metrics strong {
-  font-size: 34px;
+  font-size: 32px;
+  line-height: 1;
   font-weight: 600;
   color: var(--ink);
   letter-spacing: -0.02em;
@@ -239,9 +325,12 @@ body:has(.staff-shell) .footer {
 }
 
 .staff-metrics small {
-  font-size: 11px;
+  font-size: 12px;
+  line-height: 1.5;
   color: var(--ink-soft);
 }
+
+/* --------------------------------------------------------------- tabel */
 
 .staff-queue {
   border: 1px solid var(--border-soft);
@@ -254,18 +343,18 @@ body:has(.staff-shell) .footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 24px 26px 0;
+  padding: 20px 24px 0;
   gap: 18px;
 }
 
 .staff-queue-heading h2 {
-  font-size: 19px;
-  margin: 0 0 8px;
-  letter-spacing: -0.01em;
+  font-size: 18px;
+  margin: 0 0 6px;
+  letter-spacing: -0.012em;
 }
 
 .staff-queue-heading p {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ink-soft);
   margin: 0;
 }
@@ -275,12 +364,16 @@ body:has(.staff-shell) .footer {
   white-space: nowrap;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 4px 10px;
 }
 
 .staff-filters {
   display: flex;
-  gap: 12px;
-  padding: 20px 26px;
+  gap: 10px;
+  padding: 16px 24px 18px;
 }
 
 .staff-filters > label {
@@ -320,16 +413,40 @@ body:has(.staff-shell) .footer {
 .staff-label select {
   border: 1px solid var(--border-strong);
   border-radius: var(--r-field);
-  padding: 10px 12px;
+  padding: 9px 12px;
   min-height: 44px;
   background: var(--surface);
   color: var(--text);
   font: inherit;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 .staff-table-wrap {
   overflow: auto;
+  max-width: 100%;
+  min-width: 0;
+  overscroll-behavior-x: contain;
+}
+
+@media (max-width: 900px) {
+  .staff-table-wrap::before {
+    content: "Geser untuk melihat kolom lain";
+    position: sticky;
+    left: 0;
+    display: block;
+    padding: 2px 2px 8px;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+  }
+
+  .staff-table-wrap th:first-child,
+  .staff-table-wrap td:first-child {
+    position: sticky;
+    left: 0;
+    background: var(--surface);
+    z-index: 1;
+    box-shadow: 1px 0 0 var(--border-soft);
+  }
 }
 
 .staff-table-wrap table {
@@ -341,20 +458,43 @@ body:has(.staff-shell) .footer {
 }
 
 .staff-table-wrap th {
-  background: var(--surface-2);
+  background: transparent;
   color: var(--ink-soft);
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.01em;
-  padding: 13px 20px;
+  letter-spacing: 0;
+  padding: 11px 20px;
   white-space: nowrap;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--border-soft);
+  position: relative;
 }
 
 .staff-table-wrap td {
-  padding: 18px 20px;
-  border-top: 1px solid var(--hairline);
+  padding: 15px 20px;
+  border-top: 1px solid var(--border-soft);
   vertical-align: middle;
+}
+
+.staff-table-wrap tbody tr {
+  transition: background var(--dur-fast) var(--ease-standard);
+}
+
+.staff-table-wrap tbody tr:hover {
+  background: var(--surface-2);
+}
+
+/* Baris terpilih: latar plum-wash + garis kiri 2px.
+   Demo tidak menyimpan state pilihan per baris, jadi penanda ini mengikuti
+   baris yang sedang memegang fokus (keyboard) dan atribut aria-selected.
+   Spesifisitas dinaikkan agar hover tidak menghapus penanda pilihan. */
+.staff-table-wrap table tbody tr:focus-within,
+.staff-table-wrap table tbody tr[aria-selected="true"] {
+  background: var(--plum-wash);
+}
+
+.staff-table-wrap tbody tr:focus-within td:first-child,
+.staff-table-wrap tbody tr[aria-selected="true"] td:first-child {
+  box-shadow: inset 2px 0 0 var(--ink);
 }
 
 .staff-table-wrap tbody tr:first-child td {
@@ -368,7 +508,9 @@ body:has(.staff-shell) .footer {
 
 .staff-table-wrap td strong {
   font-size: 14px;
+  font-weight: 600;
   color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .staff-table-wrap td p {
@@ -377,16 +519,16 @@ body:has(.staff-shell) .footer {
   -webkit-box-orient: vertical;
   overflow: hidden;
   font-size: 13.5px;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--ink-soft);
-  margin: 7px 0 0;
+  margin: 6px 0 0;
 }
 
 .staff-table-wrap td small {
   display: block;
   color: var(--ink-soft);
   font-size: 12px;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 /* Pil status: teks selalu ada; titik warna hanya penguat, bukan satu-satunya
@@ -394,13 +536,14 @@ body:has(.staff-shell) .footer {
 .staff-badge {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   white-space: nowrap;
-  padding: 5px 11px;
+  padding: 4px 10px;
   background: var(--surface-3);
   border: 1px solid var(--border-soft);
   border-radius: 999px;
   font-size: 12px;
+  font-weight: 500;
   color: var(--ink-deep);
 }
 
@@ -411,6 +554,7 @@ body:has(.staff-shell) .footer {
   border-radius: 50%;
   background: currentColor;
   flex-shrink: 0;
+  opacity: 0.7;
 }
 
 .staff-badge.amber {
@@ -428,13 +572,13 @@ body:has(.staff-shell) .footer {
 .staff-owner {
   display: inline-grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   background: var(--plum-wash);
   border: 1px solid color-mix(in srgb, var(--plum) 22%, transparent);
   color: color-mix(in srgb, var(--plum) 62%, var(--ink));
   border-radius: 50%;
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 600;
   margin-right: 5px;
 }
@@ -443,60 +587,80 @@ body:has(.staff-shell) .footer {
   display: flex;
   align-items: center;
   gap: 5px;
+  font-size: 13px;
   font-weight: 600;
   text-decoration: none;
   color: var(--ink);
   white-space: nowrap;
 }
 
+.staff-open:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .staff-endnote {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   color: var(--ink-soft);
-  font-size: 11px;
-  padding-top: 20px;
+  font-size: 12px;
+  padding-top: 18px;
   line-height: 1.6;
 }
 
+.staff-endnote svg {
+  flex-shrink: 0;
+}
+
 .staff-empty {
-  padding: 42px 26px;
+  padding: 40px 24px;
   text-align: center;
   color: var(--ink-soft);
 }
 
-.staff-empty h3 {
+.staff-empty h3,
+.staff-empty h1 {
   font-size: 17px;
   color: var(--text);
 }
 
 .staff-empty p {
   font-size: 13px;
-  line-height: 1.8;
-  max-width: 450px;
-  margin: 12px auto 22px;
+  line-height: 1.7;
+  max-width: 46ch;
+  margin: 10px auto 18px;
 }
 
+/* ----------------------------------------------------------- masuk demo */
+
 .staff-entry {
-  max-width: 690px;
-  margin: 55px auto;
-  padding: 20px 28px;
+  max-width: 560px;
+  margin: 56px auto 64px;
+  padding: 36px 36px 28px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-panel);
+  box-shadow: var(--shadow-1);
   display: flex;
   flex-direction: column;
-  align-items: start;
-  gap: 18px;
+  align-items: stretch;
+  gap: 14px;
 }
 
 .staff-entry-icon {
-  padding: 18px;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  display: grid;
+  place-items: center;
   background: var(--plum-wash);
   border: 1px solid color-mix(in srgb, var(--plum) 22%, transparent);
   border-radius: 50%;
   color: color-mix(in srgb, var(--plum) 62%, var(--ink));
+  align-self: flex-start;
 }
 
-/* Select pada halaman masuk memakai gaya inline; samakan radius & tinggi
-   dengan sistem field tanpa menyentuh markup. */
 .staff-entry select {
   border-radius: var(--r-field) !important;
   background: var(--surface);
@@ -504,25 +668,36 @@ body:has(.staff-shell) .footer {
   border: 1px solid var(--border-strong);
   font-size: 14px;
   color: var(--text);
+  width: 100%;
 }
 
 .staff-entry h1 {
-  font-size: 38px;
-  line-height: 1.2;
+  font-size: clamp(26px, 2.4vw, 32px);
+  line-height: 1.16;
   letter-spacing: -0.02em;
-  margin: 0;
+  margin: 2px 0 0;
 }
 
 .staff-entry > p {
-  font-size: 14px;
+  font-size: 14.5px;
   color: var(--ink-soft);
-  line-height: 1.8;
+  line-height: 1.65;
   margin: 0;
-  max-width: 58ch;
+  max-width: 60ch;
+}
+
+/* Kicker kecil di atas judul: kalimat biasa, bukan huruf kapital. */
+.staff-entry > p:first-of-type {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: 0;
+  margin: 6px 0 0;
 }
 
 .staff-entry > small {
-  font-size: 11px;
+  font-size: 12px;
+  line-height: 1.6;
   color: var(--ink-soft);
 }
 
@@ -531,60 +706,109 @@ body:has(.staff-shell) .footer {
   color: var(--ink);
 }
 
+.staff-entry > button {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.staff-entry > label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-deep);
+}
+
 .staff-entry-person {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 18px 0;
+  padding: 16px 0 0;
+  margin-top: 4px;
+  border-top: 1px solid var(--border-soft);
 }
 
 .staff-entry-person small {
   display: block;
   font-size: 12px;
   color: var(--ink-soft);
-  margin-top: 5px;
+  margin-top: 4px;
 }
 
 .staff-entry-person strong {
   font-size: 14px;
 }
 
+/* -------------------------------------------------------- detail aduan */
+
 .staff-detail {
-  padding-top: 24px;
+  padding-top: 20px;
 }
 
 .staff-back {
   display: inline-flex;
-  gap: 8px;
+  gap: 6px;
+  align-items: center;
   color: var(--ink-soft);
-  font-size: 12px;
+  font-size: 12.5px;
   text-decoration: none;
+}
+
+.staff-back:hover {
+  color: var(--ink);
 }
 
 .staff-case-heading {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 20px;
-  margin: 25px 0;
+  margin: 18px 0;
 }
 
 .staff-case-heading h1 {
-  font-size: 27px;
+  font-size: clamp(24px, 2vw, 28px);
   letter-spacing: -0.015em;
-  margin: 0 0 9px;
+  margin: 0 0 8px;
   overflow-wrap: anywhere;
 }
 
 .staff-case-heading span {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--ink-soft);
+}
+
+/* Badge status di kepala detail: ikon + teks dalam satu pil. */
+.staff-status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding: 5px 12px 5px 9px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  color: var(--ink-deep);
+  font-size: 12.5px;
+}
+
+.staff-status-line > svg {
+  color: var(--ink-soft);
+}
+
+.staff-status-line .staff-badge {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 12.5px;
+}
+
+.staff-status-line .staff-badge::before {
+  display: none;
 }
 
 .staff-detail-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 310px;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) 332px;
+  gap: 20px;
   align-items: start;
 }
 
@@ -597,32 +821,38 @@ body:has(.staff-shell) .footer {
 }
 
 .staff-case-note {
-  padding: 18px 24px;
+  padding: 14px 22px;
   background: var(--plum-wash);
   border-bottom: 1px solid color-mix(in srgb, var(--plum) 16%, transparent);
   display: flex;
-  gap: 12px;
+  gap: 10px;
   color: color-mix(in srgb, var(--plum) 46%, var(--ink));
 }
 
 .staff-case-note svg {
   flex-shrink: 0;
-  margin-top: 3px;
+  margin-top: 2px;
   color: color-mix(in srgb, var(--plum) 66%, var(--ink));
 }
 
 .staff-case-note p {
   font-size: 12.5px;
-  line-height: 1.75;
+  line-height: 1.7;
   margin: 0;
 }
 
 .staff-tabs {
   display: flex;
-  gap: 18px;
-  border-bottom: 1px solid var(--hairline);
-  padding: 0 24px;
-  overflow: auto;
+  gap: 22px;
+  border-bottom: 1px solid var(--border-soft);
+  padding: 0 22px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.staff-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .staff-tabs button {
@@ -630,10 +860,17 @@ body:has(.staff-shell) .footer {
   border-radius: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
-  padding: 16px 0;
+  padding: 13px 0 11px;
   color: var(--ink-soft);
-  font-size: 12.5px;
+  font-size: 13px;
   white-space: nowrap;
+}
+
+.staff-tabs button:hover {
+  color: var(--ink);
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--border-strong);
 }
 
 .staff-tabs button[aria-pressed="true"] {
@@ -652,18 +889,24 @@ body:has(.staff-shell) .footer {
 }
 
 .staff-pane {
-  padding: 26px;
+  padding: 24px 26px;
 }
 
 .staff-pane h2 {
-  font-size: 19px;
-  margin: 0 0 15px;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  margin: 0 0 12px;
 }
 
 .staff-section-title {
   display: flex;
-  gap: 10px;
+  gap: 9px;
   align-items: center;
+}
+
+.staff-section-title svg {
+  color: var(--ink-soft);
+  flex-shrink: 0;
 }
 
 .staff-section-title h2 {
@@ -671,149 +914,160 @@ body:has(.staff-shell) .footer {
 }
 
 .staff-source {
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--ink-soft);
-  line-height: 1.8;
-  margin: 12px 0 22px;
+  line-height: 1.7;
+  margin: 10px 0 20px;
 }
 
 .staff-pane blockquote {
-  margin: 0 0 26px;
-  padding: 0 0 0 20px;
-  border-left: 3px solid color-mix(in srgb, var(--plum) 55%, var(--surface));
-  font-size: 16px;
-  line-height: 1.85;
+  margin: 0 0 24px;
+  padding: 0 0 0 18px;
+  border-left: 2px solid color-mix(in srgb, var(--plum) 55%, var(--surface));
+  font-size: 15.5px;
+  line-height: 1.8;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  max-width: 68ch;
+  max-width: 66ch;
 }
 
 .staff-facts {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  padding: 24px 0;
-  border-top: 1px solid var(--hairline);
-  border-bottom: 1px solid var(--hairline);
+  gap: 16px 24px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
 }
 
 .staff-facts small {
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--ink-soft);
 }
 
 .staff-facts p {
   font-size: 14px;
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   overflow-wrap: anywhere;
 }
 
 .staff-uncertainty {
   background: var(--surface-2);
   border: 1px solid var(--border-soft);
-  padding: 18px 20px;
+  padding: 16px 18px;
   border-radius: var(--r-md);
-  margin: 24px 0;
+  margin: 22px 0;
 }
 
 .staff-uncertainty h3 {
   font-size: 13px;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
 
 .staff-uncertainty p,
 .staff-uncertainty li {
   font-size: 12.5px;
-  line-height: 1.8;
+  line-height: 1.75;
   color: var(--ink-soft);
   margin: 0;
 }
 
 .staff-transcript {
   font-size: 12.5px;
-  line-height: 1.8;
+  line-height: 1.75;
 }
 
 .staff-transcript summary {
   cursor: pointer;
   color: var(--ink);
+  font-size: 13px;
+  padding: 6px 0;
 }
 
 .staff-transcript > div {
-  padding: 15px 0;
-  border-bottom: 1px solid var(--hairline);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-soft);
 }
+
+/* --------------------------------------------------------- panel aksi */
 
 .staff-action-panel {
   background: var(--surface);
   border: 1px solid var(--border-soft);
   border-radius: var(--r-card);
-  padding: 22px;
+  padding: 20px;
   position: sticky;
-  top: 90px;
+  top: 84px;
+  min-width: 0;
 }
 
 .staff-action-title {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin-bottom: 22px;
+  gap: 8px;
+  margin-bottom: 18px;
   color: var(--ink);
 }
 
+.staff-action-title svg {
+  color: var(--ink-soft);
+}
+
 .staff-action-title h2 {
-  font-size: 16px;
+  font-size: 15px;
   margin: 0;
+  letter-spacing: -0.005em;
 }
 
 .staff-label {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  font-size: 12px;
+  gap: 7px;
+  font-size: 12.5px;
   font-weight: 600;
-  margin: 18px 0;
+  margin: 16px 0;
   color: var(--ink-deep);
 }
 
 .staff-label textarea {
-  padding: 11px 12px;
+  padding: 10px 12px;
   border: 1px solid var(--border-strong);
   border-radius: var(--r-field);
   background: var(--surface);
   resize: vertical;
-  min-height: 110px;
+  min-height: 104px;
   width: 100%;
   font: inherit;
   font-weight: 400;
-  font-size: 14px;
-  line-height: 1.65;
+  font-size: 13.5px;
+  line-height: 1.6;
   color: var(--text);
 }
 
 .staff-action-hint {
-  font-size: 11px;
-  line-height: 1.7;
+  font-size: 11.5px;
+  line-height: 1.65;
   color: var(--ink-soft);
   display: flex;
   gap: 7px;
+  margin: 12px 0;
 }
 
 .staff-action-hint svg {
   flex-shrink: 0;
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 .staff-action-panel .primary {
-  font-size: 12px;
+  font-size: 13px;
   justify-content: space-between;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
 .staff-preview {
   border-top: 1px solid var(--border-soft);
-  margin-top: 24px;
-  padding-top: 22px;
+  margin-top: 22px;
+  padding-top: 18px;
 }
 
 .staff-preview h3 {
@@ -824,29 +1078,29 @@ body:has(.staff-shell) .footer {
 .staff-preview p {
   font-size: 12px;
   color: var(--ink-soft);
-  line-height: 1.8;
+  line-height: 1.7;
 }
 
 .staff-preview button {
-  font-size: 11px;
+  font-size: 11.5px;
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 10px;
+  padding: 9px;
 }
 
 .staff-preview small {
   display: block;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--ink-soft);
-  margin-top: 10px;
-  line-height: 1.7;
+  margin-top: 8px;
+  line-height: 1.6;
 }
 
 .staff-questions > p {
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--ink-soft);
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
 .staff-questions > div {
@@ -862,14 +1116,14 @@ body:has(.staff-shell) .footer {
 }
 
 .staff-questions > button {
-  font-size: 11px;
+  font-size: 11.5px;
   display: flex;
   align-items: center;
   gap: 5px;
 }
 
 .staff-questions textarea {
-  min-height: 75px;
+  min-height: 70px;
 }
 
 .staff-success {
@@ -879,9 +1133,10 @@ body:has(.staff-shell) .footer {
   background: var(--success-wash);
   border: 1px solid color-mix(in srgb, var(--success) 26%, transparent);
   border-radius: var(--r-md);
-  padding: 12px;
+  padding: 11px 12px;
   font-size: 12px;
-  line-height: 1.7;
+  line-height: 1.65;
+  margin: 12px 0 0;
 }
 
 .staff-success svg {
@@ -891,71 +1146,82 @@ body:has(.staff-shell) .footer {
 
 .staff-answer {
   border-bottom: 1px solid var(--border-soft);
-  padding: 20px 0;
+  padding: 18px 0;
 }
 
 .staff-answer small {
   color: var(--ink-soft);
-  font-size: 11px;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
 }
 
 .staff-answer h3 {
   font-size: 13px;
-  margin: 15px 0 7px;
+  margin: 12px 0 6px;
 }
 
 .staff-answer p {
   font-size: 14px;
-  line-height: 1.8;
+  line-height: 1.7;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
+/* ----------------------------------------------------------- kronologi */
+
 .staff-audit {
   display: flex;
-  gap: 15px;
-  border-left: 1px solid var(--hairline);
-  padding: 0 0 24px 17px;
+  gap: 14px;
+  border-left: 1px solid var(--border-soft);
+  padding: 0 0 22px 22px;
   margin-left: 5px;
   position: relative;
 }
 
+.staff-audit:last-child {
+  padding-bottom: 4px;
+}
+
 .staff-audit > span {
   position: absolute;
-  left: -4px;
-  top: 4px;
+  left: -5px;
+  top: 3px;
   border-radius: 50%;
-  width: 7px;
-  height: 7px;
-  background: var(--plum);
+  width: 9px;
+  height: 9px;
+  background: var(--surface);
+  border: 2px solid var(--plum);
 }
 
 .staff-audit small {
-  font-size: 10px;
+  font-size: 11.5px;
   color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 .staff-audit h3 {
-  font-size: 13px;
-  margin: 7px 0;
+  font-size: 13.5px;
+  margin: 6px 0;
 }
 
 .staff-audit p {
-  font-size: 12px;
-  line-height: 1.8;
+  font-size: 12.5px;
+  line-height: 1.7;
   margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
 .staff-pane .staff-public-heading {
-  margin-top: 24px;
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-soft);
 }
 
 .staff-evidence {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
+  gap: 14px;
 }
 
 .staff-evidence figure {
@@ -968,17 +1234,17 @@ body:has(.staff-shell) .footer {
 
 .staff-evidence img {
   width: 100%;
-  height: 180px;
+  height: 172px;
   object-fit: contain;
   background: var(--surface-2);
 }
 
 .staff-evidence figcaption {
-  padding: 14px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  font-size: 11px;
+  gap: 6px;
+  font-size: 11.5px;
   overflow-wrap: anywhere;
 }
 
@@ -987,9 +1253,13 @@ body:has(.staff-shell) .footer {
 }
 
 .staff-closed {
-  font-size: 12px;
-  line-height: 1.8;
+  font-size: 12.5px;
+  line-height: 1.75;
   color: var(--ink-soft);
+}
+
+.staff-closed svg {
+  color: var(--success);
 }
 
 .staff-closed h3 {
@@ -997,44 +1267,76 @@ body:has(.staff-shell) .footer {
   color: var(--text);
 }
 
+/* ------------------------------------------------------ ruang lebih lega */
+
 @media (min-width: 1700px) {
   .staff-main {
-    padding-left: 54px;
-    padding-right: 54px;
+    padding-left: 48px;
+    padding-right: 48px;
   }
   .staff-detail-grid {
-    grid-template-columns: minmax(0, 1fr) 350px;
+    grid-template-columns: minmax(0, 1fr) 352px;
   }
 }
 
 @media (max-width: 1200px) {
   .staff-shell {
-    grid-template-columns: 190px minmax(0, 1fr);
+    grid-template-columns: 232px minmax(0, 1fr);
   }
   .staff-sidebar {
-    padding: 22px 12px;
+    padding: 18px 10px 16px;
+  }
+  .staff-sidebar a {
+    font-size: 13px;
+  }
+  .staff-sidebar-note {
+    display: none;
+  }
+  .staff-person {
+    margin-top: auto;
   }
   .staff-main {
-    padding: 0 22px 28px;
+    padding: 0 22px 32px;
   }
   .staff-detail-grid {
-    grid-template-columns: minmax(0, 1fr) 280px;
-    gap: 15px;
+    grid-template-columns: minmax(0, 1fr) 316px;
+    gap: 16px;
   }
   .staff-date {
     display: none;
   }
+  .staff-metrics {
+    gap: 10px;
+  }
   .staff-metrics button {
-    padding: 18px;
+    padding: 14px 16px;
   }
   .staff-pane {
     padding: 20px;
   }
-  .staff-table-wrap td {
-    padding: 18px 14px;
+  .staff-table-wrap td,
+  .staff-table-wrap th {
+    padding-left: 14px;
+    padding-right: 14px;
   }
-  .staff-case-heading h1 {
-    font-size: 23px;
+}
+
+@media (max-width: 1040px) {
+  .staff-detail-grid {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+  .staff-metrics button {
+    padding: 14px 14px 13px;
+    min-height: 108px;
+  }
+  .staff-metrics small {
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 900px) {
+  .staff-metrics {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -1045,15 +1347,10 @@ body:has(.staff-shell) .footer {
   .staff-action-panel {
     position: static;
   }
-  .staff-metrics {
-    grid-template-columns: 1fr 1fr;
-  }
-  .staff-metrics button:nth-child(-n + 2) {
-    border-bottom: 1px solid var(--border-soft);
-  }
   .staff-case-heading {
-    align-items: start;
+    align-items: flex-start;
     flex-direction: column;
+    gap: 12px;
   }
   .staff-title h1 {
     font-size: 30px;
@@ -1067,10 +1364,12 @@ body:has(.staff-shell) .footer {
   .staff-sidebar {
     position: static;
     height: auto;
-    padding: 12px 16px;
+    padding: 12px 14px;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    overflow: visible;
   }
   .staff-workspace-name,
   .staff-sidebar-note,
@@ -1078,88 +1377,234 @@ body:has(.staff-shell) .footer {
     display: none;
   }
   .staff-sidebar a {
-    font-size: 12px;
-    padding: 10px;
+    font-size: 12.5px;
+    padding: 8px 10px;
+    background: color-mix(in srgb, var(--surface) 6%, transparent);
+  }
+  .staff-sidebar a[aria-current="page"] {
+    background: var(--plum-wash);
   }
   .staff-sidebar > button {
-    margin-left: auto;
-    font-size: 10px;
+    margin-left: 0;
+    font-size: 11.5px;
+    width: auto;
   }
   .staff-main {
-    padding: 0 16px 25px;
+    padding: 0 16px 28px;
   }
   .staff-topbar {
-    font-size: 10px;
-    height: 52px;
+    font-size: 10.5px;
+    height: 48px;
   }
   .staff-title {
-    margin: 24px 0;
-  }
-  .staff-title span {
-    line-height: 1.8;
+    margin: 22px 0 18px;
     display: block;
   }
+  .staff-title h1 {
+    font-size: 27px;
+  }
+  .staff-title span {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .staff-metrics {
+    gap: 8px;
+  }
+  .staff-metrics button {
+    padding: 13px 12px;
+    min-height: 100px;
+  }
+  .staff-metrics span {
+    font-size: 12px;
+  }
+  .staff-metrics strong {
+    font-size: 26px;
+  }
+  .staff-metrics small {
+    font-size: 11px;
+  }
   .staff-queue-heading {
-    padding: 20px 16px 0;
+    padding: 18px 16px 0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .staff-queue-heading > span {
+    margin-left: auto;
   }
   .staff-queue-heading h2 {
     font-size: 17px;
   }
   .staff-filters {
-    padding: 18px 16px;
+    padding: 14px 16px 16px;
     flex-direction: column;
   }
-  .staff-metrics button {
-    padding: 16px;
-  }
-  .staff-metrics span {
-    font-size: 11px;
-  }
-  .staff-metrics small {
-    font-size: 10px;
-  }
-  .staff-metrics strong {
-    font-size: 30px;
-  }
   .staff-entry {
-    margin: 25px auto;
+    margin: 22px 16px 32px;
+    padding: 26px 22px 24px;
+    min-height: 0;
   }
   .staff-entry h1 {
-    font-size: 30px;
+    font-size: 27px;
   }
   .staff-tabs {
-    gap: 15px;
+    gap: 18px;
     padding: 0 16px;
   }
   .staff-pane {
-    padding: 20px 16px;
+    padding: 18px 16px;
   }
   .staff-case-note {
-    padding: 16px;
+    padding: 13px 16px;
   }
   .staff-evidence {
     grid-template-columns: 1fr;
   }
   .staff-action-panel {
-    padding: 20px;
+    padding: 18px;
   }
   .staff-case-heading h1 {
     font-size: 21px;
   }
+  .staff-facts {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
 }
 
-.staff-sidebar .staff-sidebar-note p {
-  color: color-mix(in srgb, var(--surface) 84%, var(--ink));
-  font-size: 13px;
+/* Navigasi mobile: daftar tautan dilipat di balik satu tombol. */
+.staff-navigation {
+  display: contents;
 }
 
-.staff-shell .staff-table-wrap td p {
-  font-size: 13.5px;
+.staff-sidebar .staff-navigation-toggle {
+  display: none;
 }
 
+@media (max-width: 650px) {
+  .staff-sidebar > label {
+    flex: 1;
+    min-width: 140px;
+    margin: 0;
+  }
+  .staff-sidebar .staff-navigation-toggle {
+    display: block;
+    min-height: 44px;
+    margin-left: 0;
+    font-size: 12px;
+  }
+  .staff-navigation {
+    display: none;
+  }
+  .staff-navigation.expanded {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    flex-basis: 100%;
+    order: 4;
+  }
+
+  .staff-navigation.expanded a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .staff-sidebar a {
+    white-space: normal;
+    min-width: 0;
+  }
+  .staff-sidebar > button:last-child {
+    margin-left: 0;
+    min-height: 44px;
+  }
+}
+
+/* -------------------------------------------------------- header admin */
+
+.admin-header {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 24px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--hairline);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.admin-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--ink);
+  gap: 8px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.9px;
+}
+
+.admin-logo > span:not(.logo-symbol) {
+  color: var(--plum-soft);
+  margin-left: -7px;
+}
+
+.admin-logo small {
+  letter-spacing: 0;
+  font-size: 11px;
+  font-weight: 500;
+  margin-left: 5px;
+  background: var(--plum-wash);
+  padding: 4px 9px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+}
+
+.admin-header-caption {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  border-left: 1px solid var(--hairline);
+  padding-left: 22px;
+}
+
+.admin-environment {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.admin-logo .logo-symbol {
+  width: 26px;
+}
+
+@media (max-width: 650px) {
+  .admin-header {
+    padding: 0 16px;
+    gap: 10px;
+    height: 58px;
+  }
+  .admin-header-caption {
+    display: none;
+  }
+  .admin-logo {
+    font-size: 24px;
+  }
+  .admin-environment {
+    font-size: 10.5px;
+  }
+}
+
+/* Pengaman reflow: kolom grid tidak boleh melebar melewati layar. */
 .staff-main,
 .staff-queue,
-.staff-metrics {
+.staff-metrics,
+.staff-detail,
+.staff-document,
+.staff-action-panel {
   min-width: 0;
   max-width: 100%;
 }
@@ -1175,154 +1620,21 @@ body:has(.staff-shell) .footer {
   overflow-wrap: anywhere;
 }
 
-.staff-table-wrap {
-  max-width: 100%;
-}
-
-.staff-shell .staff-title p {
-  font-size: 12px;
-}
-
-.staff-table-wrap th {
-  position: relative;
-}
-
 .staff-table-wrap .sr-only {
   left: 0;
   top: 0;
 }
 
-/* Admin has a separate application shell from the reporter portal. */
-
-.admin-header {
-  height: 72px;
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  padding: 0 28px;
-  background: var(--paper);
-  border-bottom: 1px solid var(--hairline);
-  position: sticky;
-  top: 0;
-  z-index: 20;
+:global(html[data-input="keyboard"]) .staff-metrics button:hover {
+  transform: none;
 }
 
-.admin-logo {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  color: var(--ink);
-  gap: 9px;
-  font-size: 32px;
-  font-weight: 700;
-  letter-spacing: -1.2px;
-}
-
-.admin-logo > span:not(.logo-symbol) {
-  color: var(--plum-soft);
-  margin-left: -8px;
-}
-
-.admin-logo small {
-  letter-spacing: 0;
-  font-size: 11px;
-  font-weight: 500;
-  margin-left: 5px;
-  background: var(--plum-wash);
-  padding: 5px 9px;
-  border-radius: 999px;
-  color: var(--ink-soft);
-}
-
-.admin-header-caption {
-  font-size: 12px;
-  color: var(--ink-soft);
-  border-left: 1px solid var(--hairline);
-  padding-left: 25px;
-}
-
-.admin-environment {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 11px;
-  color: var(--ink-soft);
-}
-
-.admin-logo .logo-symbol {
-  width: 30px;
-}
-
-.staff-entry {
-  min-height: calc(100dvh - 180px);
-}
-
-@media (max-width: 650px) {
-  .admin-header {
-    padding: 0 16px;
-    gap: 10px;
+@media (prefers-reduced-motion: reduce) {
+  .staff-metrics button,
+  .staff-table-wrap tbody tr {
+    transition: none;
   }
-  .admin-header-caption {
-    display: none;
-  }
-  .admin-logo {
-    font-size: 28px;
-  }
-  .admin-environment {
-    font-size: 10px;
-  }
-}
-
-.staff-sidebar a[aria-current="page"] {
-  background: color-mix(in srgb, var(--surface) 13%, transparent);
-  box-shadow: inset 3px 0 var(--plum-soft);
-}
-.staff-sidebar a {
-  flex-shrink: 0;
-}
-.staff-main {
-  min-width: 0;
-}
-
-.staff-navigation {
-  display: contents;
-}
-.staff-sidebar .staff-navigation-toggle {
-  display: none;
-}
-@media (max-width: 650px) {
-  .staff-sidebar {
-    flex-wrap: wrap;
-    overflow: visible;
-  }
-  .staff-sidebar > label {
-    flex: 1;
-    min-width: 145px;
-    margin: 0;
-  }
-  .staff-sidebar .staff-navigation-toggle {
-    display: block;
-    min-height: 44px;
-    margin-left: 0;
-    font-size: 12px;
-  }
-  .staff-navigation {
-    display: none;
-  }
-  .staff-navigation.expanded {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    flex-basis: 100%;
-    order: 4;
-  }
-  .staff-sidebar a {
-    white-space: normal;
-    min-width: 0;
-  }
-  .staff-sidebar > button:last-child {
-    margin-left: 0;
-    min-height: 44px;
+  .staff-metrics button:hover {
+    transform: none;
   }
 }

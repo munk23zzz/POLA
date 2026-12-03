@@ -2,12 +2,17 @@ import { Bot, Flower2, HeartHandshake, Cat, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useSessionState } from "@/app/providers/SessionProvider";
 import s from "@/features/administration/Workspace.module.css";
+import r from "@/features/reporting/styles/Reporting.module.css";
+import { Eyebrow } from "@/shared/ui/Eyebrow";
 export function PersonalizationPage() {
   const { persona, setPersona, reduceMotion, setReduceMotion } = useSessionState();
   const nav = useNavigate();
   return (
-    <div className={s.page} style={{ maxWidth: 1100, paddingTop: 64 }}>
-      <span className={s.kicker}>Ruang cerita Anda</span>
+    <div
+      className={`${s.page} ${r["personal-page"]}`}
+      style={{ maxWidth: 1100, paddingTop: 64 }}
+    >
+      <Eyebrow>Ruang cerita Anda</Eyebrow>
       <h1>Pilih teman visual untuk bercerita.</h1>
       <p className={s.intro}>
         Pilih tampilan yang terasa nyaman. Semua pilihan menggunakan asisten demo yang
@@ -40,7 +45,7 @@ export function PersonalizationPage() {
         />
         Kurangi gerakan antarmuka
       </label>
-      <p className={s.note}>
+      <p className={`${s.note} ${r["personal-note"]}`}>
         Boleh melewati langkah ini. Cerita tetap milik Anda dan belum menjadi aduan
         sebelum Anda meninjau serta mengirimnya.
       </p>

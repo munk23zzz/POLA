@@ -53,3 +53,41 @@ html[data-reduce-motion="true"] *::after {
   transition: none !important;
   scroll-behavior: auto !important;
 }
+
+/* Skala jarak, tipe, dan gerak — dipakai semua halaman.
+   Nilai ini yang membuat ritme antar-halaman terasa satu sistem. */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --page-max: 1200px;
+  --prose-max: 68ch;
+  --section-gap: clamp(48px, 6vw, 88px);
+
+  --type-hero: clamp(44px, 5vw, 80px);
+  --type-h1: clamp(32px, 3.2vw, 42px);
+  --type-h2: clamp(22px, 2vw, 28px);
+  --type-h3: 18px;
+  --type-body: 16px;
+  --type-ui: 14.5px;
+  --type-label: 12.5px;
+
+  --shadow-1: 0 1px 2px rgb(23 59 101 / 6%);
+  --shadow-2: 0 1px 2px rgb(23 59 101 / 5%), 0 10px 24px rgb(23 59 101 / 6%);
+  --shadow-3: 0 2px 4px rgb(23 59 101 / 5%), 0 24px 56px rgb(23 59 101 / 10%);
+  --r-pill: 999px;
+
+  --dur-instant: 120ms;
+  --dur-fast: 160ms;
+  --dur-base: 220ms;
+  --dur-slow: 320ms;
+  --dur-reveal: 420ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
