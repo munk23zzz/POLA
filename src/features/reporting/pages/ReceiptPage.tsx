@@ -62,7 +62,8 @@ export function Receipt({
         <LockKeyhole size={18} />
         <span>
           Kode adalah rahasia akses, berbeda dari nomor referensi. Simpan di tempat yang
-          hanya dapat Anda akses. Reload menghapus aduan baru pada demo ini.
+          hanya dapat Anda akses. Aduan demo ini tersimpan di perangkat Anda; buka lagi
+dengan nomor referensi dan kode.
         </span>
       </div>
       <button
