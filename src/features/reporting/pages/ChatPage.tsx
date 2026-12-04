@@ -195,9 +195,22 @@ export function Chat({
   );
   if (!started)
     return (
-      <div className={classes("content-shell chat-layout chat-shell")}>
-      {rail}
-      <main className={classes("chat-main chat-main-gate")}>
+      <div className={classes("chat-gate-page")}>
+      <div className={classes("chat-gate-top")}>
+        <NavLink className={classes("chat-brand")} to="/user" aria-label="POLA — beranda">
+          <img src={logoMark} alt="" width={28} height={28} />
+          <span>POLA</span>
+        </NavLink>
+        <div className={classes("chat-gate-top-actions")}>
+          <button className={classes("chat-gate-top-link")} onClick={() => nav("/user/bantuan")}>
+            Bantuan
+          </button>
+          <button className={classes("chat-gate-exit")} onClick={end}>
+            <LogOut size={15} />
+            Keluar Cepat
+          </button>
+        </div>
+      </div>
       <section className={classes("chat-gate")} aria-labelledby="chat-gate-title">
         <div className={classes("chat-gate-grid")}>
           <div className={classes("chat-gate-copy")}>
@@ -267,7 +280,6 @@ export function Chat({
           </aside>
         </div>
       </section>
-      </main>
       </div>
     );
   const chips =

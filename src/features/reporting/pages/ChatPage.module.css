@@ -1191,3 +1191,95 @@ body:has(.chat-shell) {
     padding: 24px 20px 32px;
   }
 }
+
+/* Gerbang pembuka percakapan: tanpa sidebar, hanya bilah merek tipis. */
+.chat-gate-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 18px clamp(20px, 4vw, 48px) 40px;
+  background: var(--paper);
+}
+
+.chat-gate-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.chat-gate-top .chat-brand {
+  order: 0;
+  padding: 0;
+  font-size: 22px;
+}
+
+.chat-gate-top-actions {
+  order: 1;
+  margin-left: auto;
+}
+
+.chat-gate-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chat-gate-top-link {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chat-gate-top-link:hover {
+  background: var(--plum-wash);
+  color: var(--ink);
+}
+
+.chat-gate-exit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--danger-border);
+  border-radius: 999px;
+  background: var(--danger-wash);
+  color: var(--accent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chat-gate-exit:hover {
+  background: var(--attention-wash);
+}
+
+.chat-gate-page .chat-gate {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+@media (max-width: 1023px) {
+  .chat-gate-page {
+    padding: 14px 20px 32px;
+  }
+  .chat-gate-page .chat-gate {
+    align-items: flex-start;
+    padding: 20px 0 0;
+  }
+}
