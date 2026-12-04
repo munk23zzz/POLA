@@ -5,6 +5,7 @@ test("motion respects reduced motion and keyboard, dialog remains usable", async
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/user/chat");
+  await page.getByRole("button", { name: "Mulai bercerita" }).click();
   await page.getByRole("button", { name: "Akhiri sesi", exact: true }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
@@ -26,6 +27,7 @@ test("pointer dialog uses bounded feedback and can close immediately", async ({
   page,
 }) => {
   await page.goto("/user/chat");
+  await page.getByRole("button", { name: "Mulai bercerita" }).click();
   await page.getByRole("button", { name: "Akhiri sesi", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   // Inspect timing without relying on a particular animation frame or waiting for it.

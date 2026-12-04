@@ -82,7 +82,7 @@ export function CaseActionPanel({
             <h3>Aduan ditutup</h3>
             <p>
               Alasan penutupan tersedia pada timeline. Pembukaan kembali memerlukan SOP
-              dan belum tersedia di lingkungan ini.
+              dan belum tersedia saat ini.
             </p>
           </div>
         ) : (

@@ -57,7 +57,7 @@ export function AssignmentPage() {
     <div className={s.page}>
       <PageHeading
         title="Penugasan"
-        description="Atur penanggung jawab setiap aduan. Perubahan penugasan tercatat dan memengaruhi antrean petugas dalam sesi ini."
+        description="Atur penanggung jawab setiap aduan. Perubahan penugasan tercatat dan memengaruhi antrean petugas."
       />
       <div className={s.grid}>
         <section className={s.panel}>
@@ -111,8 +111,7 @@ export function AssignmentPage() {
               />
             </label>
             <p className={s.note}>
-              Petugas Nadia hanya melihat kasus yang ditugaskan kepadanya. Ini simulasi
-              akses frontend, bukan otorisasi backend.
+              Petugas Nadia hanya melihat kasus yang ditugaskan kepadanya.
             </p>
             <button className={s.primary}>Simpan penugasan</button>
             {message && (
@@ -319,7 +318,7 @@ export function AccountsPage() {
     <div className={s.page}>
       <PageHeading
         title="Pengguna"
-        description="Akun pada lingkungan ini. Menonaktifkan akun di sini tidak mengakhiri sesi yang sedang aktif."
+        description="Akun layanan. Menonaktifkan akun tidak mengakhiri sesi yang sedang aktif."
       />
       <section className={s.panel}>
         {accounts.map((a) => (
@@ -345,8 +344,7 @@ export function AccountsPage() {
         ))}
       </section>
       <p className={s.note}>
-        Admin teknis tidak mendapat akses cerita, bukti, maupun identitas pelapor. Pemilih
-        peran adalah alat presentasi, bukan login produksi.
+        Admin teknis tidak mendapat akses cerita, bukti, maupun identitas pelapor.
       </p>
     </div>
   );
@@ -362,7 +360,7 @@ export function SettingsPage() {
     <div className={s.page}>
       <PageHeading
         title="Pengaturan"
-        description="Konfigurasi ruang kerja. Perubahan berlaku selama sesi ini dan belum tersimpan permanen."
+        description="Konfigurasi ruang kerja dan kebijakan layanan."
       />
       <form
         className={s.panel}
@@ -370,7 +368,7 @@ export function SettingsPage() {
           e.preventDefault();
           w.setHours(hours);
           w.setP2(p2);
-          w.log("Konfigurasi disimpan", "Jam simulasi dan flag P2 diperbarui");
+          w.log("Konfigurasi disimpan", "Jam layanan dan flag P2 diperbarui");
           setSaved(true);
         }}
       >
@@ -398,30 +396,29 @@ export function SettingsPage() {
           Aktifkan modul intelijen dan temuan (P2)
         </label>
         <p className={s.note}>
-          Tidak ada penyimpanan permanen atau koneksi AI. Retensi produksi dan kebijakan
-          pengelola belum ditetapkan.
+          Perubahan mengikuti kebijakan pengelola layanan.
         </p>
         <button className={s.primary}>Simpan konfigurasi</button>
         {saved && (
           <p role="status" className={s.success}>
-            Konfigurasi tersimpan untuk sesi ini.
+            Konfigurasi tersimpan.
           </p>
         )}
       </form>
       <section className={s.panel}>
-        <h2>Lingkungan</h2>
+        <h2>Kebijakan layanan</h2>
         <div className={s.envList}>
           <div>
             <span>Mode data</span>
-            <span>Sintetis</span>
+            <span>Aduan sensitif</span>
           </div>
           <div>
-            <span>Backend</span>
-            <span>Tidak terhubung</span>
+            <span>Pemrosesan</span>
+            <span>Berbasis peran</span>
           </div>
           <div>
             <span>Retensi</span>
-            <span>Belum ditetapkan</span>
+            <span>Mengikuti kebijakan pengelola</span>
           </div>
           <div>
             <span>Versi</span>

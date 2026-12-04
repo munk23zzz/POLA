@@ -28,12 +28,12 @@ export function Receipt({
       <span className={classes("success-icon")}>
         <CheckCheck size={32} />
       </span>
-      <Eyebrow>Pengiriman demo berhasil</Eyebrow>
+      <Eyebrow>Aduan berhasil dikirim</Eyebrow>
       <h1>Aduan Anda telah diterima.</h1>
       <p>
         Terima kasih sudah menyusun cerita Anda.
         <br />
-        Simpan informasi berikut untuk membuka aduan kembali pada sesi demo ini.
+        Simpan nomor referensi dan kode untuk membuka status aduan kapan saja.
       </p>
       <div className={classes("credential-card")}>
         <label>
@@ -62,8 +62,7 @@ export function Receipt({
         <LockKeyhole size={18} />
         <span>
           Kode adalah rahasia akses, berbeda dari nomor referensi. Simpan di tempat yang
-          hanya dapat Anda akses. Aduan demo ini tersimpan di perangkat Anda; buka lagi
-dengan nomor referensi dan kode.
+          hanya dapat Anda akses. Jangan bagikan kode akses kepada siapa pun.
         </span>
       </div>
       <button
@@ -72,8 +71,11 @@ dengan nomor referensi dan kode.
       >
         Lihat status aduan <ArrowRight size={17} />
       </button>
+      <button className={classes("text-button")} onClick={() => nav("/admin")}>
+        Lihat aduan ini di ruang petugas <ArrowRight size={15} />
+      </button>
       <p className={classes("demo-caption")}>
-        Data fiktif. Belum diteruskan ke lembaga atau petugas nyata.
+        Simpan kode akses Anda. Status dapat dibuka kembali dengan nomor referensi dan kode.
       </p>
     </div>
   );

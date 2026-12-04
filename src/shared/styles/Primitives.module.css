@@ -59,11 +59,13 @@ button:disabled {
   color: var(--surface) !important;
   border-color: var(--brand) !important;
   border-radius: 999px;
+  box-shadow: 0 6px 16px rgb(91 46 145 / 16%);
 }
 
 .primary:hover {
   background: var(--brand-strong) !important;
   border-color: var(--brand-strong) !important;
+  box-shadow: 0 8px 20px rgb(91 46 145 / 22%);
 }
 
 /* Primer nonaktif tidak boleh terbaca sebagai tombol biru pucat: pakai
@@ -71,6 +73,8 @@ button:disabled {
    teks (lihat composer chat). */
 .primary:disabled {
   background: var(--surface-3) !important;
+  background-image: none !important;
+  box-shadow: none;
   color: var(--ink-mute) !important;
   border-color: var(--border-soft) !important;
   opacity: 1;
@@ -161,7 +165,7 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 summary:focus-visible {
-  outline: 3px solid var(--info);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 

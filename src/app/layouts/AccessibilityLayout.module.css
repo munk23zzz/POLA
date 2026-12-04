@@ -131,8 +131,12 @@
   .header .logo {
     font-size: 26px;
   }
-  .header .logo-symbol {
-    width: 24px;
+  .header .logo-mark {
+    width: 28px;
+    height: 28px;
+  }
+  .header .logo-word {
+    font-size: 24px;
   }
   .header .demo-brand {
     display: none;

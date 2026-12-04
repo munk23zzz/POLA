@@ -6,15 +6,13 @@ test("mobile: menu publik, keyboard, akhir sesi dan composer terjangkau", async 
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/user/chat");
-  await page.getByRole("button", { name: "Menu", exact: true }).click();
+  await page.getByRole("button", { name: "Mulai bercerita" }).click();
   await expect(page.getByRole("link", { name: "Bantuan", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Bantuan", exact: true }).focus();
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("button", { name: "Menu", exact: true })).toBeFocused();
-  await page.getByRole("button", { name: "Menu", exact: true }).click();
   await page.getByRole("link", { name: "Bantuan", exact: true }).click();
   await expect(page).toHaveURL(/\/user\/bantuan$/);
   await page.goto("/user/chat");
+  await page.getByRole("button", { name: "Mulai bercerita" }).click();
   await page.getByRole("button", { name: "Akhiri sesi", exact: true }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -25,7 +23,10 @@ test("mobile: menu publik, keyboard, akhir sesi dan composer terjangkau", async 
   await expect(
     page.getByRole("heading", { name: "Sampaikan dengan cara Anda." }),
   ).toBeVisible();
-  await page.screenshot({ path: "docs/audit-mobile-form.png", fullPage: true });
+  await page.screenshot({
+    path: "docs/qa-desain-awal/screens/audit-mobile-form.png",
+    fullPage: true,
+  });
 });
 test("cerita singkat tetap masuk review; pertanyaan dapat dilewati", async ({ page }) => {
   await page.goto("/user");
@@ -48,8 +49,8 @@ test("tabs pelacakan menggunakan keyboard dan error formulir mendapat fokus", as
   await page.getByRole("button", { name: "Lanjut", exact: true }).click();
   await expect(page.getByLabel("Cerita kejadian", { exact: true })).toBeFocused();
   await page.goto("/user/riwayat");
-  await page.locator(".demo-access summary").click();
-  await page.getByRole("button", { name: "Isi kredensial demo" }).click();
+    await page.getByLabel("Nomor referensi", { exact: true }).fill("POLA-2026");
+    await page.getByLabel("Kode pemulihan", { exact: true }).fill("CERITA-DEMO-2026");
   await page.getByRole("button", { name: "Buka aduan", exact: true }).click();
   const first = page.getByRole("tab", { name: "Ringkasan", exact: true });
   await first.focus();
@@ -61,8 +62,8 @@ test("tabs pelacakan menggunakan keyboard dan error formulir mendapat fokus", as
 });
 test("admin menunjukkan batas tindakan sesuai status", async ({ page }) => {
   await page.goto("/admin");
-  await page.getByRole("button", { name: "Masuk sebagai petugas demo" }).click();
-  await page.getByRole("link", { name: "Tinjau POLA-DEMO-2026", exact: true }).click();
+  await page.getByRole("button", { name: "Masuk sebagai petugas" }).click();
+  await page.getByRole("link", { name: "Tinjau POLA-2026", exact: true }).click();
   await expect(
     page.getByLabel("Tindakan", { exact: true }).locator('option[value="review"]'),
   ).toBeDisabled();
@@ -70,7 +71,7 @@ test("admin menunjukkan batas tindakan sesuai status", async ({ page }) => {
     page.getByText("Permintaan masih menunggu jawaban pelapor.", { exact: false }),
   ).toBeVisible();
   await page.getByRole("link", { name: "Kembali ke antrean" }).click();
-  await page.getByRole("link", { name: "Tinjau POLA-DEMO-2026-B", exact: true }).click();
+  await page.getByRole("link", { name: "Tinjau POLA-2026-B", exact: true }).click();
   await page.getByLabel("Tindakan", { exact: true }).selectOption("status");
   await expect(
     page.getByLabel("Status berikutnya").locator("option").filter({ hasText: "Ditutup" }),

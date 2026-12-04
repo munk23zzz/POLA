@@ -9,9 +9,9 @@ import {
   type ReactNode,
 } from "react";
 
-/* Data demo disimpan di localStorage agar aduan yang baru dikirim tidak
-   hilang saat halaman dimuat ulang. Hanya data sintetis yang boleh lewat
-   sini; foto (blob URL) tidak disimpan karena tidak valid antar-sesi. */
+/* Aduan yang sudah dikirim tetap tersedia setelah halaman dimuat ulang.
+   Hanya daftar aduan yang disimpan; draf percakapan tidak. Foto (blob URL)
+   tidak valid antar-sesi sehingga tidak ikut disimpan. */
 const STORE_KEY = "pola-demo-store-v1";
 type Persisted = ReturnType<typeof initialDemoState>;
 function loadState(): Persisted {
@@ -19,28 +19,36 @@ function loadState(): Persisted {
     const raw = localStorage.getItem(STORE_KEY);
     if (!raw) return initialDemoState();
     const parsed = JSON.parse(raw) as Pick<Persisted, "reports">;
+    const base = initialDemoState();
+    const saved = (parsed.reports ?? []).filter(
+      (r) => !base.reports.some((seed) => seed.reference === r.reference),
+    );
     return {
-      ...initialDemoState(),
-      reports: (parsed.reports ?? []).map((r) => ({ ...r, photos: [] })),
+      ...base,
+      reports: [...base.reports, ...saved.map((r) => ({ ...r, photos: [] }))],
     };
   } catch {
     return initialDemoState();
   }
 }
+const seedReferences = new Set(
+  initialDemoState().reports.map((r) => r.reference),
+);
 function useStore() {
   const [state, dispatch] = useReducer(demoReducer, undefined, loadState);
   useEffect(() => {
     try {
-      // Hanya daftar aduan yang disimpan. Draf percakapan sengaja tidak
-      // dipersistensi: memuat ulang berarti memulai cerita bersih.
       localStorage.setItem(
         STORE_KEY,
         JSON.stringify({
-          reports: state.reports.slice(-30).map((r) => ({ ...r, photos: [] })),
+          reports: state.reports
+            .filter((r) => !seedReferences.has(r.reference))
+            .slice(-30)
+            .map((r) => ({ ...r, photos: [] })),
         }),
       );
     } catch {
-      /* penyimpanan bisa diblokir; demo tetap berjalan di memori */
+      /* penyimpanan bisa diblokir; aplikasi tetap berjalan di memori */
     }
   }, [state]);
   const setDraft = useCallback(

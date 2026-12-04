@@ -8,14 +8,14 @@ async function route(page: any, path: string) {
 }
 async function reporter(page: any) {
   await route(page, "/user/riwayat");
-  await page.getByLabel("Nomor referensi", { exact: true }).fill("POLA-DEMO-2026-B");
+  await page.getByLabel("Nomor referensi", { exact: true }).fill("POLA-2026-B");
   await page.getByLabel("Kode pemulihan", { exact: true }).fill("DEMO-B-2026");
   await page.getByRole("button", { name: "Buka aduan", exact: true }).click();
 }
-const ref = "POLA-DEMO-2026-B";
+const ref = "POLA-2026-B";
 async function enter(page: any) {
   await page.goto("/admin");
-  await page.getByRole("button", { name: "Masuk sebagai petugas demo" }).click();
+  await page.getByRole("button", { name: "Masuk sebagai petugas" }).click();
 }
 test("petugas ke pelapor: review, permintaan spesifik, jawaban, tindak lanjut dan tutup", async ({
   page,
@@ -99,7 +99,7 @@ test("antrean: cari, filter kosong, validasi, logout dan aksesibilitas", async (
   expect(result.violations).toEqual([]);
   await page.getByRole("button", { name: "Akhiri sesi" }).click();
   await expect(
-    page.getByRole("button", { name: "Masuk sebagai petugas demo" }),
+    page.getByRole("button", { name: "Masuk sebagai petugas" }),
   ).toBeVisible();
 });
 test("layout dashboard dan detail responsif", async ({ page }) => {
@@ -118,7 +118,10 @@ test("layout dashboard dan detail responsif", async ({ page }) => {
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
     ).toBe(true);
     if (width === 1440)
-      await page.screenshot({ path: "docs/admin-dashboard.png", fullPage: true });
+      await page.screenshot({
+        path: "docs/qa-desain-awal/screens/admin-dashboard.png",
+        fullPage: true,
+      });
     await page.getByRole("link", { name: "Tinjau " + ref, exact: true }).click();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
@@ -130,7 +133,10 @@ test("layout dashboard dan detail responsif", async ({ page }) => {
       page.getByRole("button", { name: "Simpan review", exact: true }),
     ).toBeInViewport();
     if (width === 1440)
-      await page.screenshot({ path: "docs/admin-detail.png", fullPage: true });
+      await page.screenshot({
+        path: "docs/qa-desain-awal/screens/admin-detail.png",
+        fullPage: true,
+      });
   }
 });
 

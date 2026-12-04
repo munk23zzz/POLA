@@ -1,4 +1,3 @@
-import { PersonalizationPage } from "@/features/reporting/pages/PersonalizationPage";
 import { questions } from "@/demo/conversation-script";
 import { fresh } from "@/entities/complaint/model/draft";
 import { Staff } from "@/features/case-management/pages/CaseQueuePage";
@@ -14,7 +13,7 @@ import { Recovery } from "@/features/tracking/pages/RecoveryPage";
 import { Supplement } from "@/features/tracking/pages/SupplementPage";
 import { classes } from "@/shared/styles/classes";
 import { Simple } from "@/shared/ui/EmptyState";
-import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import { Link, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 
 import { useAppController } from "./providers/AppProviders";
 export function AppRouter() {
@@ -48,7 +47,7 @@ export function AppRouter() {
         element={
           <Simple
             title="Halaman admin tidak ditemukan"
-            text="Kembali ke antrean untuk melanjutkan penanganan aduan demo."
+            text="Kembali ke antrean untuk melanjutkan penanganan aduan."
             action="Ke dashboard admin"
             to="/admin"
           />
@@ -108,7 +107,6 @@ export function AppRouter() {
           />
         }
       />
-      <Route path="/user/personalisasi" element={<PersonalizationPage />} />
       <Route
         path="/user/chat"
         element={<Chat draft={draft} setDraft={setDraft} end={() => setConfirm(true)} />}
@@ -168,7 +166,7 @@ export function AppRouter() {
               save={(c) => {
                 setReports(reports.map((r) => (r.reference === c.reference ? c : r)));
                 nav("/user/aduan/" + c.reference);
-                notify("Kelengkapan demo berhasil dikirim.");
+                notify("Kelengkapan berhasil dikirim.");
               }}
             />
           ) : (
@@ -202,7 +200,7 @@ export function AppRouter() {
             <a href="https://www.wikipedia.org/" target="_blank" rel="noreferrer">
               Buka ensiklopedia
             </a>
-            <a href="/user">Kembali ke beranda</a>
+            <Link to="/user">Kembali ke beranda</Link>
           </div>
         }
       />

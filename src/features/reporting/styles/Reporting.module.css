@@ -806,9 +806,9 @@
   place-items: center;
   width: 68px;
   height: 68px;
-  background: var(--success-wash);
-  color: var(--success);
-  border: 1px solid color-mix(in srgb, var(--success) 20%, transparent);
+  background: var(--plum-wash);
+  color: var(--plum);
+  border: 1px solid var(--plum-soft);
   border-radius: 50%;
 }
 
@@ -888,15 +888,15 @@
   border-color: var(--ink);
 }
 
-/* Peringatan kode: satu-satunya blok bernada hangat di halaman ini.
+/* Peringatan kode memakai nada perhatian yang selaras dengan aksen ungu–magenta.
    Teks tetap tinta, warna hanya di latar dan garis tepi. */
 .receipt .soft-note {
   text-align: left;
   margin: 0 0 26px;
   padding: 15px 18px;
-  background: color-mix(in srgb, var(--gold) 10%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--gold) 34%, var(--surface));
-  border-left: 2px solid color-mix(in srgb, var(--gold) 55%, var(--ink));
+  background: var(--attention-wash);
+  border: 1px solid var(--attention-border);
+  border-left: 2px solid var(--accent);
   border-radius: var(--r-md);
   color: var(--ink-deep);
   font-size: 13px;
@@ -904,7 +904,7 @@
 }
 
 .receipt .soft-note svg {
-  color: color-mix(in srgb, var(--gold) 60%, var(--ink));
+  color: var(--accent);
 }
 
 .receipt > .primary {
@@ -1104,24 +1104,24 @@
 }
 
 .status-badge.warning {
-  background: color-mix(in srgb, var(--gold) 16%, var(--surface));
-  border-color: color-mix(in srgb, var(--gold) 40%, var(--surface));
-  color: var(--ink-deep);
+  background: var(--attention-wash);
+  border-color: var(--attention-border);
+  color: var(--accent);
 }
 
 .request-panel {
   display: flex;
   gap: 18px;
   padding: 26px;
-  border: 1px solid color-mix(in srgb, var(--gold) 34%, var(--surface));
-  background: color-mix(in srgb, var(--gold) 7%, var(--surface));
+  border: 1px solid var(--attention-border);
+  background: var(--attention-wash);
   border-radius: var(--r-card);
   margin-bottom: 30px;
 }
 
 .request-panel .round-icon {
-  background: color-mix(in srgb, var(--gold) 20%, var(--surface));
-  color: var(--ink-deep);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--accent);
   flex-shrink: 0;
 }
 
@@ -1959,5 +1959,500 @@
 @media (max-width: 720px) {
   .prep-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Formulir: progres, kepala kartu, dan panel panduan ---------- */
+.form-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.form-progress-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.form-progress-meta strong {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.form-progress-meta strong span {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.form-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.form-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--plum);
+  transition: width var(--dur-fast) var(--ease-standard);
+}
+
+.form-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 18px;
+}
+
+.form-card-head .form-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--plum-wash);
+  color: var(--plum);
+  flex: none;
+}
+
+.form-card-head small {
+  display: block;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.form-card-head h2 {
+  margin: 5px 0 3px;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+
+.form-card-head p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 52ch;
+}
+
+.form-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 252px;
+  gap: 34px;
+  align-items: start;
+}
+
+.form-fields textarea {
+  min-height: 132px;
+}
+
+.form-guide {
+  padding: 20px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+}
+
+.form-guide h3 {
+  margin: 0 0 14px;
+  font-family: Inter, sans-serif;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.form-guide ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-guide li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.form-guide li > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--plum);
+}
+
+.form-guide strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.form-guide span {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.form-guide-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.form-guide-note svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--plum);
+}
+
+/* Rail langkah: garis penghubung dan keadaan selesai. */
+.form-workspace .step-rail {
+  padding-top: 2px;
+}
+
+.form-workspace .step-rail > button {
+  border-radius: 12px;
+  z-index: 0;
+}
+
+.form-workspace .step-rail > button:not(:last-of-type)::after {
+  content: "";
+  position: absolute;
+  left: 26px;
+  top: 46px;
+  bottom: -8px;
+  width: 1px;
+  background: var(--border);
+  z-index: -1;
+}
+
+.form-workspace .step-rail > button > span {
+  position: relative;
+  z-index: 1;
+}
+
+.form-workspace .step-rail > button.active {
+  background: var(--plum-wash);
+}
+
+.form-workspace .step-rail > button.active::before {
+  background: var(--plum);
+}
+
+.form-workspace .step-rail > button.active > span {
+  background: var(--plum);
+  border-color: var(--plum);
+}
+
+.form-workspace .step-rail > button.is-done > span {
+  background: var(--plum-wash);
+  border-color: var(--plum-soft);
+  color: var(--plum);
+}
+
+.form-workspace .step-rail > button:not(:disabled):not(.active):hover {
+  background: var(--surface-2);
+}
+
+.form-workspace .form-help {
+  margin-top: 16px;
+  white-space: nowrap;
+  justify-content: flex-start;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--plum);
+  font-size: 12.5px;
+  font-weight: 600;
+  background: none;
+  border: 0;
+}
+
+.form-workspace .form-help:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form-navigation {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+}
+
+@media (max-width: 1023px) {
+  .form-workspace .form-layout {
+    gap: 18px;
+  }
+  .form-body {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .form-workspace .step-rail > button::after {
+    display: none;
+  }
+  .form-guide {
+    padding: 16px 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .form-progress-meta {
+    font-size: 11.5px;
+  }
+  .form-card-head {
+    gap: 12px;
+  }
+  .form-card-head .form-icon {
+    width: 42px;
+    height: 42px;
+  }
+  .form-card-head h2 {
+    font-size: 21px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Kartu formulir: isi bergulir sendiri, navigasi tetap di kaki kartu
+     sehingga field terakhir tidak pernah tertutup tombol. */
+  body .form-workspace .form-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+  body .form-workspace .form-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 6px;
+    scrollbar-gutter: stable;
+  }
+  body .form-workspace .form-navigation {
+    position: static;
+    flex: none;
+    margin-top: 0;
+    padding: 14px 0 20px;
+    background: var(--surface);
+  }
+}
+
+/* Panel pendamping di kanan formulir: mengisi ruang kosong dengan langkah
+   setelah pengiriman dan pengingat kendali, bukan ornamen. */
+.form-aside {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  body .form-workspace .form-card {
+    width: min(820px, 100%);
+    justify-self: center;
+  }
+  body .form-workspace .form-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body .form-workspace .form-guide {
+    display: none;
+  }
+}
+
+@media (min-width: 1366px) and (min-height: 780px) {
+  body .form-workspace.content-shell {
+    grid-template-columns: 240px minmax(0, 1fr) 268px;
+    max-width: none;
+    width: 100%;
+  }
+  body .form-workspace .page-title {
+    grid-column: 2 / 4;
+    padding-right: 40px;
+  }
+  .form-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    grid-column: 3;
+    grid-row: 2;
+    min-height: 0;
+    max-height: 100%;
+    padding: 24px 28px 40px 6px;
+    overflow: auto;
+  }
+}
+
+.aside-card {
+  padding: 18px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.aside-card h3 {
+  margin: 0 0 12px;
+  font-family: Inter, sans-serif;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.aside-card ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.aside-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.aside-card li > span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--plum-wash);
+  color: var(--plum);
+  font-size: 11.5px;
+  font-weight: 650;
+  flex: none;
+}
+
+.aside-card strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.aside-card p {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.aside-card.aside-quiet {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--plum-wash);
+  border-color: var(--plum-soft);
+}
+
+.aside-quiet svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--plum);
+}
+
+.form-aside-help {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  color: var(--plum);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-aside-help:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 1280px) {
+  /* Rapatkan ritme vertikal agar tahap pertama formulir tidak terpotong
+     pada layar 900 px, tanpa mengubah ukuran field di layar lain. */
+  body .form-workspace .page-title {
+    padding-top: 18px;
+    padding-bottom: 14px;
+  }
+  body .form-workspace .page-title h1 {
+    font-size: 27px;
+    margin: 6px 0;
+  }
+  body .form-workspace .form-card {
+    margin: 16px 0;
+    height: calc(100% - 32px);
+    max-height: calc(100% - 32px);
+  }
+  body .form-workspace .form-fields .field {
+    margin-top: 16px;
+  }
+  body .form-workspace .form-fields textarea {
+    min-height: 120px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Saat sidebar portal menggantikan header, rail langkah tidak perlu
+     dipertahankan: progres sudah ada di kepala kartu. */
+  body:has(.portal-shell) .form-workspace .step-rail {
+    display: none;
+  }
+  body:has(.portal-shell) .form-workspace.content-shell {
+    grid-template-columns: minmax(0, 1fr);
+    height: 100dvh;
+  }
+  body:has(.portal-shell) .form-workspace .page-title {
+    grid-column: 1;
+  }
+  body:has(.portal-shell) .form-workspace .form-card {
+    grid-column: 1;
+    width: min(920px, calc(100% - 56px));
+  }
+}
+
+@media (min-width: 1366px) and (min-height: 780px) {
+  body:has(.portal-shell) .form-workspace.content-shell {
+    grid-template-columns: minmax(0, 1fr) 268px;
+  }
+  body:has(.portal-shell) .form-workspace .page-title {
+    grid-column: 1 / 3;
+  }
+  body:has(.portal-shell) .form-workspace .form-card {
+    grid-column: 1;
+    width: 100%;
+  }
+  body:has(.portal-shell) .form-aside {
+    grid-column: 2;
   }
 }

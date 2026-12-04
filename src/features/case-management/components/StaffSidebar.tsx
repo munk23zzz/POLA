@@ -100,7 +100,7 @@ export function StaffSidebar({
         </div>
       </div>
       <button onClick={leave}>Akhiri sesi</button>
-      <small className={classes("staff-build-note")}>Data sintetis · bukan layanan produksi</small>
+      <small className={classes("staff-build-note")}>Akses terbatas · ruang petugas</small>
     </aside>
   );
 }

@@ -107,7 +107,7 @@ export function Staff(props: Props) {
           ) : reference ? (
             c ? (
               suffix === "temuan" ? (
-                c.reference === "POLA-DEMO-2026" ? (
+                c.reference === "POLA-2026" ? (
                   <FindingsPage />
                 ) : (
                   <div className={ui.page}>
@@ -129,7 +129,7 @@ export function Staff(props: Props) {
             ) : (
               <div className={classes("staff-empty")}>
                 <h1>Aduan tidak tersedia</h1>
-                <p>Data sementara hilang saat halaman dimuat ulang.</p>
+                <p>Perubahan langsung tampil pada antrean.</p>
                 <button onClick={() => nav("/admin")}>Kembali ke antrean</button>
               </div>
             )

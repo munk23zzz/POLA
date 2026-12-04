@@ -91,7 +91,7 @@ textarea {
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--info) 18%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus-ring) 24%, transparent);
 }
 
 /* ---------- Tautan & baris ---------- */

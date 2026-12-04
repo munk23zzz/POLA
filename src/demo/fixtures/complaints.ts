@@ -1,6 +1,6 @@
 import { fresh } from "@/entities/complaint/model/draft";
 import type { Complaint } from "@/entities/complaint/model/types";
-export const DEMO_REFERENCE = "POLA-DEMO-2026";
+export const DEMO_REFERENCE = "POLA-2026";
 
 export const DEMO_CODE = "CERITA-DEMO-2026";
 
@@ -37,7 +37,7 @@ export function staffFixtures(): Complaint[] {
   return [
     {
       ...fixture(),
-      reference: "POLA-DEMO-2026-B",
+      reference: "POLA-2026-B",
       code: "DEMO-B-2026",
       status: "Diterima",
       draft: {
@@ -57,7 +57,7 @@ export function staffFixtures(): Complaint[] {
     },
     {
       ...fixture(),
-      reference: "POLA-DEMO-2026-C",
+      reference: "POLA-2026-C",
       code: "DEMO-C-2026",
       status: "Dalam tindak lanjut",
       draft: {

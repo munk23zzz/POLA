@@ -49,7 +49,7 @@ export function Upload({
         <ImagePlus size={17} />
         Tambah foto opsional
       </button>
-      <small>JPEG, PNG, WebP · Maks. 5 foto, 10 MB/foto · Hanya preview lokal demo</small>
+      <small>JPEG, PNG, WebP · Maks. 5 foto, 10 MB/foto · Pratinjau lokal sebelum dikirim</small>
       {error && (
         <p className={classes("error")} role="alert">
           {error}

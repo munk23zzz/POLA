@@ -1,4 +1,5 @@
 import { classes } from "@/shared/styles/classes";
+import logoMark from "@/assets/logo-mark.png";
 import { Eyebrow } from "@/shared/ui/Eyebrow";
 import { ArrowUpRight, FileText, History, LockKeyhole, Sparkles } from "lucide-react";
 import { useState } from "react";
@@ -10,20 +11,6 @@ export function Home({ start }: { start: (t: string) => void }) {
   return (
     <div className={classes("home home-v3")}>
       <section className={classes("landing-hero")} aria-labelledby="hero-title">
-        <div className={classes("shell hero-meta")}>
-          <span className={classes("hero-brand")}>
-            <span className={classes("hero-brand-mark")} aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            Portal pelapor perempuan & anak
-          </span>
-          <span className={classes("hero-promise")}>
-            Anda yang menentukan langkah berikutnya.
-          </span>
-        </div>
-
         <div className={classes("shell hero-split")}>
           <div className={classes("hero-copy")}>
             <Eyebrow>Mulai dengan cerita Anda</Eyebrow>
@@ -44,12 +31,6 @@ export function Home({ start }: { start: (t: string) => void }) {
           </div>
 
           <div className={classes("hero-stage")}>
-            <span className={classes("rule-mark")} aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-
             <form
               className={classes("story-composer")}
               onSubmit={(e) => {
@@ -57,6 +38,7 @@ export function Home({ start }: { start: (t: string) => void }) {
                 start(text.trim());
               }}
             >
+              <p>Percakapan ini belum menjadi aduan. Anda dapat meninjau sebelum mengirim.</p>
               <label htmlFor="initial-story" className={classes("sr-only")}>
                 Cerita awal Anda
               </label>
@@ -70,7 +52,7 @@ export function Home({ start }: { start: (t: string) => void }) {
               <div className={classes("composer-foot")}>
                 <span>
                   <Sparkles size={15} />
-                  Asisten AI · Simulasi demo
+                  Asisten AI POLA
                 </span>
                 <button className={classes("primary")} type="submit">
                   Mulai bercerita <ArrowUpRight size={17} />
@@ -79,7 +61,7 @@ export function Home({ start }: { start: (t: string) => void }) {
             </form>
             <p className={classes("session-note")}>
               <LockKeyhole size={13} />
-              Percakapan sementara. Belum menjadi aduan terdaftar.
+              Percakapan belum menjadi aduan terdaftar.
             </p>
             <div className={classes("alternate")}>
               <span className={classes("alternate-label")}>Atau, pilih cara lain</span>
@@ -88,11 +70,11 @@ export function Home({ start }: { start: (t: string) => void }) {
                   className={classes("demo-story")}
                   onClick={() =>
                     start(
-                      "Contoh fiktif SYN-001. Mantan suami saya datang ke rumah, saya belum ingat waktunya. Ada pesan ancaman dan saya ingin menyampaikan aduan.",
+                      "Contoh cerita SYN-001. Mantan suami saya datang ke rumah, saya belum ingat waktunya. Ada pesan ancaman dan saya ingin menyampaikan aduan.",
                     )
                   }
                 >
-                  <Sparkles size={16} /> Coba cerita demo
+                  <Sparkles size={16} /> Coba cerita contoh
                 </button>
                 <button onClick={() => nav("/user/lapor/formulir")}>
                   <FileText size={16} />
@@ -111,11 +93,7 @@ export function Home({ start }: { start: (t: string) => void }) {
 
         <div className={classes("shell hero-foot")}>
           <p className={classes("hero-caption")}>
-            <span className={classes("caption-bars")} aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
+            <img className={classes("caption-bars")} src={logoMark} alt="" width={16} height={16} />
             Setiap cerita layak mendapat ruang.
           </p>
           <p className={classes("hero-tag")}>
@@ -168,46 +146,6 @@ export function Home({ start }: { start: (t: string) => void }) {
               </p>
             </li>
           </ol>
-        </div>
-      </section>
-
-      <section className={classes("trust-band")} aria-labelledby="trust-title">
-        <div className={classes("shell trust-head")}>
-          <div>
-            <span className={classes("section-kicker")}>Yang perlu Anda tahu</span>
-            <h2 id="trust-title">Batasnya kami sebut di depan.</h2>
-          </div>
-          <p className={classes("trust-aside")}>
-            Kami sengaja tidak menampilkan angka dampak. Prototipe ini berjalan dengan
-            data sintetis, bukan laporan nyata.
-          </p>
-        </div>
-        <div className={classes("shell")}>
-          <dl className={classes("trust-list")}>
-            <div>
-              <dt>Batas layanan</dt>
-              <dd>
-                POLA adalah prototipe demo. Cerita di sini tidak diteruskan ke petugas
-                sungguhan dan tidak menghubungi layanan darurat. Jika Anda dalam bahaya,
-                hubungi 112 atau layanan terdekat.
-              </dd>
-            </div>
-            <div>
-              <dt>Kendali ada di Anda</dt>
-              <dd>
-                Anda menentukan apa yang diceritakan, apa yang dikirim, dan kapan
-                berhenti. Keluar Cepat dan kunci riwayat selalu ada di kepala halaman.
-              </dd>
-            </div>
-            <div>
-              <dt>Manusia yang memutuskan</dt>
-              <dd>
-                Asisten AI hanya merapikan cerita menjadi ringkasan. Petugas manusia
-                yang membaca, memutuskan, dan menghubungi Anda; tidak ada keputusan
-                otomatis.
-              </dd>
-            </div>
-          </dl>
         </div>
       </section>
     </div>

@@ -48,12 +48,16 @@ for (const [width, height] of [
       expect(r!.x).toBeGreaterThanOrEqual(0);
       expect(r!.x + r!.width).toBeLessThanOrEqual(width + 1);
     }
-    await page.screenshot({ path: `docs/desktop-home-${width}.png` });
+    await page.screenshot({
+      path: `docs/qa-desain-awal/screens/desktop-home-${width}.png`,
+    });
     await page.goto("/user/lapor/formulir");
     await noOverflow();
     await inside(page.getByLabel("Cerita kejadian", { exact: true }));
     await inside(page.getByRole("button", { name: "Lanjut", exact: true }));
-    await page.screenshot({ path: `docs/desktop-form-${width}.png` });
+    await page.screenshot({
+      path: `docs/qa-desain-awal/screens/desktop-form-${width}.png`,
+    });
     await page
       .getByLabel("Cerita kejadian", { exact: true })
       .fill("Kejadian fiktif untuk pengujian layout.");
@@ -63,13 +67,15 @@ for (const [width, height] of [
     await page.goto("/user/riwayat");
     await noHorizontal();
     await inside(page.getByRole("button", { name: "Buka aduan", exact: true }));
-    await page.locator(".demo-access summary").click();
-    await page.getByRole("button", { name: "Isi kredensial demo" }).click();
+    await page.getByLabel("Nomor referensi", { exact: true }).fill("POLA-2026");
+    await page.getByLabel("Kode pemulihan", { exact: true }).fill("CERITA-DEMO-2026");
     await page.getByRole("button", { name: "Buka aduan", exact: true }).click();
     await expect(page.getByText("Perlu dilengkapi", { exact: true })).toBeVisible();
     await noHorizontal();
     await inside(page.getByRole("button", { name: "Lengkapi aduan", exact: true }));
-    await page.screenshot({ path: `docs/desktop-tracking-${width}.png` });
+    await page.screenshot({
+      path: `docs/qa-desain-awal/screens/desktop-tracking-${width}.png`,
+    });
     await inside(page.getByRole("tab", { name: "Percakapan", exact: true }));
     await page.getByRole("tab", { name: "Percakapan", exact: true }).click();
     await expect(

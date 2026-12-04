@@ -50,7 +50,7 @@ export function Detail({ report }: { report: Complaint }) {
               </span>
               <div>
                 <h2>Ada informasi yang perlu dilengkapi.</h2>
-                <p>Tambahan ini membantu memperjelas aduan demo Anda.</p>
+                <p>Tambahan ini membantu memperjelas aduan Anda.</p>
                 <ul>
                   {(
                     report.request?.questions || [
@@ -75,16 +75,16 @@ export function Detail({ report }: { report: Complaint }) {
               <div>
                 <strong>
                   {report.status === "Diterima"
-                    ? "Informasi diterima. Menunggu review demo."
+                    ? "Informasi diterima. Menunggu review."
                     : report.status === "Ditutup"
-                      ? "Aduan demo telah ditutup. Lihat alasan pada timeline."
+                      ? "Aduan telah ditutup. Lihat alasan pada timeline."
                       : report.status === "Dalam tindak lanjut"
-                        ? "Aduan dalam tindak lanjut demo."
-                        : "Aduan sedang diperiksa dalam simulasi."}
+                        ? "Aduan dalam tindak lanjut."
+                        : "Aduan sedang diperiksa."}
                 </strong>
                 <p>
                   Belum ada tindakan yang perlu Anda lakukan. Tidak ada petugas nyata yang
-                  menerima data demo ini.
+                  menerima data ini.
                 </p>
               </div>
             </div>
@@ -166,7 +166,7 @@ export function Detail({ report }: { report: Complaint }) {
                     <div className={classes("photos")}>
                       {report.draft.photos.map((p) => (
                         <div key={p.id}>
-                          <img src={p.url} alt={"Foto demo " + p.name} />
+                          <img src={p.url} alt={"Lampiran " + p.name} />
                           <span>{p.name}</span>
                         </div>
                       ))}
@@ -201,7 +201,7 @@ export function Detail({ report }: { report: Complaint }) {
             <span />
           </div>
           <p className={classes("workspace-caption")}>
-            Akses terverifikasi pada sesi ini.
+            Akses terverifikasi.
           </p>
           <div className={classes("rail-note")}>
             <LockKeyhole size={23} />

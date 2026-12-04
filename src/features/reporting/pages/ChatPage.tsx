@@ -1,4 +1,5 @@
 import { useSessionState } from "@/app/providers/SessionProvider";
+import logoMark from "@/assets/logo-mark.png";
 import { Bot, Cat, Flower2, HeartHandshake } from "lucide-react";
 import { questions } from "@/demo/conversation-script";
 import { type Draft } from "@/entities/complaint/model/types";
@@ -9,11 +10,13 @@ import {
   ArrowUp,
   ArrowUpRight,
   ImagePlus,
+  LogOut,
   MessageCircle,
+  ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 export function Chat({
   draft,
   setDraft,
@@ -33,10 +36,12 @@ export function Chat({
         : persona === "Ilustrasi"
           ? Flower2
           : HeartHandshake;
+  const [started, setStarted] = useState(draft.messages.length > 0);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [fail, setFail] = useState(false);
   const [simulate, setSimulate] = useState(false);
+  const [tone, setTone] = useState("netral");
   /* Waktu kirim disimpan per indeks pesan; hanya pesan sesi ini yang punya
      cap waktu, pesan yang diwarisi dari beranda tidak dikarang. */
   const [times, setTimes] = useState<Record<number, string>>({});
@@ -102,11 +107,21 @@ export function Chat({
       const nextStep = step + 1;
       let reply =
         questions[nextStep] ||
-        "Terima kasih. Anda dapat memeriksa cerita pada tinjauan. Identitas bersifat opsional dalam demo. Ringkasan ini dapat Anda perbaiki sebelum mengirim.";
-      if ((step === 0 && v !== "Ya, aman") || /ancam|tidak aman|takut/i.test(v))
+        "Terima kasih. Anda dapat memeriksa cerita pada tinjauan. Identitas bersifat opsional. Ringkasan ini dapat Anda perbaiki sebelum mengirim.";
+      if (step === 0 && v === "Tidak yakin")
         reply =
-          "Anda boleh berhenti kapan saja atau menggunakan Keluar Cepat. POLA demo bukan layanan darurat. " +
+          "Anda boleh berhenti kapan saja atau menggunakan Keluar Cepat. POLA bukan layanan darurat. " +
           (questions[nextStep] || "Anda dapat meninjau cerita jika ingin melanjutkan.");
+      const tones: Record<string, string> = {
+        takut: "Saya ikut menenangkan. Tidak perlu buru-buru; Anda bisa berhenti kapan saja. ",
+        cemas: "Kita ambil satu langkah kecil: cukup bagian yang paling Anda ingat. ",
+        marah: "Terima kasih sudah menyampaikan. Saya tidak akan menyalahkan Anda; mari catat apa yang terjadi. ",
+        sedih: "Saya turut prihatin. Saya tidak akan menjanjikan hasil, tetapi cerita Anda dapat dicatat dengan hati-hati. ",
+        tertekan:
+          "Jika Anda membutuhkan bantuan segera, hubungi layanan darurat setempat atau orang tepercaya. Percakapan ini tidak menghubungi petugas secara otomatis. ",
+        bingung: "Kita uraikan perlahan. Mulai dari satu hal yang paling jelas; sisanya boleh belum diketahui. ",
+      };
+      if (tones[tone]) reply = tones[tone] + reply;
       setTimes((t) => ({ ...t, [next.messages.length]: clock() }));
       setDraft({
         ...next,
@@ -115,6 +130,146 @@ export function Chat({
       setStep(nextStep);
     }, 450);
   }
+  const rail = (
+    <aside className={classes("chat-rail")}>
+      <NavLink className={classes("chat-brand")} to="/user" aria-label="POLA — beranda">
+        <img src={logoMark} alt="" width={30} height={30} />
+        <span>POLA</span>
+      </NavLink>
+      <nav className={classes("chat-nav")} aria-label="Navigasi utama">
+        <NavLink to="/user/cara-melapor">Cara melapor</NavLink>
+        <NavLink to="/user/bantuan">Bantuan</NavLink>
+        <button onClick={() => nav("/user/riwayat")}>Riwayat</button>
+      </nav>
+      <div className={classes("chat-rail-divider")} />
+      <div className={classes("chat-sidebar-title")}>Percakapan</div>
+      <div className={classes("current-chat")}>
+        <MessageCircle size={17} />
+        Cerita Anda
+        <span />
+      </div>
+      <p className={classes("chat-sidebar-note")}>
+        Percakapan ini belum menjadi aduan terdaftar.
+      </p>
+      <div className={classes("chat-sidebar-spacer")} />
+      <button className={classes("text-button")} onClick={() => nav("/user/bantuan")}>
+        Tentang percakapan ini <ArrowUpRight size={15} />
+      </button>
+      <button className={classes("text-button end-session")} onClick={end}>
+        Akhiri sesi
+      </button>
+      <button className={classes("chat-exit")} onClick={end}>
+        <LogOut size={15} />
+        Keluar Cepat
+      </button>
+      {import.meta.env.DEV && (
+        <details className={classes("demo-controls")}>
+          <summary>Alat uji</summary>
+          <label>
+            <input
+              type="checkbox"
+              checked={simulate}
+              onChange={(e) => setSimulate(e.target.checked)}
+            />
+            Uji respons gagal
+          </label>
+          <label>
+            Contoh nada respons (bukan deteksi)
+            <select
+              aria-label="Contoh nada respons"
+              value={tone}
+              onChange={(e) => setTone(e.target.value)}
+            >
+              <option value="netral">Netral</option>
+              <option value="takut">Takut</option>
+              <option value="cemas">Cemas</option>
+              <option value="marah">Marah</option>
+              <option value="sedih">Sedih</option>
+              <option value="tertekan">Tertekan</option>
+              <option value="bingung">Bingung</option>
+            </select>
+          </label>
+        </details>
+      )}
+    </aside>
+  );
+  if (!started)
+    return (
+      <div className={classes("content-shell chat-layout chat-shell")}>
+      {rail}
+      <main className={classes("chat-main chat-main-gate")}>
+      <section className={classes("chat-gate")} aria-labelledby="chat-gate-title">
+        <div className={classes("chat-gate-grid")}>
+          <div className={classes("chat-gate-copy")}>
+            <p className={classes("chat-gate-eyebrow")}>Percakapan dengan asisten</p>
+            <h1 id="chat-gate-title">Sebelum bercerita</h1>
+            <p className={classes("chat-gate-lede")}>
+              Anda bisa mulai dari bagian yang paling mudah. Cerita boleh belum lengkap,
+              dan setiap pertanyaan dapat dilewati.
+            </p>
+            <p className={classes("chat-gate-demo")}>
+              <span aria-hidden="true" />
+              Percakapan ini belum menjadi aduan. Hindari menulis data pribadi yang tidak
+              diperlukan.
+            </p>
+            <div className={classes("chat-gate-actions")}>
+              <button className={classes("primary")} onClick={() => setStarted(true)}>
+                Mulai bercerita
+              </button>
+              <button onClick={() => nav("/user/lapor/formulir")}>
+                Gunakan formulir tanpa asisten
+              </button>
+            </div>
+            <p className={classes("chat-gate-help")}>
+              Jika perangkat ini tidak aman, berhenti atau buka halaman netral lewat Keluar
+              Cepat. Anda juga dapat menulis lewat formulir tanpa asisten.
+            </p>
+          </div>
+          <aside className={classes("chat-gate-aside")} aria-label="Apa yang akan terjadi">
+            <h2>Yang akan terjadi</h2>
+            <ol className={classes("gate-steps")}>
+              <li>
+                <span>1</span>
+                <div>
+                  <strong>Cerita dengan tempo Anda</strong>
+                  <p>Tulis atau pilih jawaban yang paling mendekati.</p>
+                </div>
+              </li>
+              <li>
+                <span>2</span>
+                <div>
+                  <strong>Tinjau sebelum mengirim</strong>
+                  <p>Perbaiki ringkasan; transkrip tidak wajib disertakan.</p>
+                </div>
+              </li>
+              <li>
+                <span>3</span>
+                <div>
+                  <strong>Simpan nomor dan kode</strong>
+                  <p>Keduanya membuka status aduan.</p>
+                </div>
+              </li>
+            </ol>
+            <div className={classes("gate-privacy")}>
+              <ShieldCheck size={18} aria-hidden="true" />
+              <div>
+                <strong>Tidak ada aduan sampai Anda mengirim</strong>
+                <p>
+                  Percakapan boleh dihentikan kapan saja. Keluar Cepat selalu tersedia di
+                  kepala halaman.
+                </p>
+              </div>
+            </div>
+            <p className={classes("gate-emergency")}>
+              POLA bukan layanan darurat. Jika Anda dalam bahaya, hubungi layanan darurat
+              setempat.
+            </p>
+          </aside>
+        </div>
+      </section>
+      </main>
+      </div>
+    );
   const chips =
     step <= 0
       ? ["Ya, aman", "Tidak yakin"]
@@ -126,42 +281,9 @@ export function Chat({
             ? ["Belum ingin menjelaskan"]
             : [];
   return (
-    <div className={classes("content-shell chat-layout")}>
-      <aside className={classes("chat-rail")}>
-        <div className={classes("chat-sidebar-title")}>Percakapan</div>
-        <div className={classes("current-chat")}>
-          <MessageCircle size={17} />
-          Cerita sementara
-          <span />
-        </div>
-        <p className={classes("chat-sidebar-note")}>
-          Percakapan ini belum menjadi aduan terdaftar.
-        </p>
-        <button
-          className={classes("text-button")}
-          onClick={() => nav("/user/personalisasi")}
-        >
-          Ubah teman visual
-        </button>
-        <div className={classes("chat-sidebar-spacer")} />
-        <button className={classes("text-button")} onClick={() => nav("/user/bantuan")}>
-          Tentang percakapan ini <ArrowUpRight size={15} />
-        </button>
-        <button className={classes("text-button end-session")} onClick={end}>
-          Akhiri sesi
-        </button>
-        <details className={classes("demo-controls")}>
-          <summary>Kontrol demo</summary>
-          <label>
-            <input
-              type="checkbox"
-              checked={simulate}
-              onChange={(e) => setSimulate(e.target.checked)}
-            />
-            Simulasikan respons gagal
-          </label>
-        </details>
-      </aside>
+    <div className={classes("content-shell chat-layout chat-shell")}>
+      {rail}
+      <main className={classes("chat-main")}>
       <section className={classes("chat-panel")}>
         <h1 className={classes("sr-only")}>Percakapan dengan asisten POLA</h1>
         <div className={classes("chat-heading")}>
@@ -170,10 +292,10 @@ export function Chat({
           </span>
           <div>
             <strong>Asisten AI POLA · {persona}</strong>
-            <small>Simulasi percakapan · Bukan petugas manusia</small>
+            <small>Asisten virtual · Bukan petugas manusia</small>
           </div>
           <div className={classes("chat-header-controls")}>
-            <span className={classes("pill")}>Sementara</span>
+            <span className={classes("pill")}>Belum terkirim</span>
             <button
               disabled={!draft.story.trim() || busy}
               onClick={() => nav("/user/lapor/tinjau")}
@@ -197,7 +319,7 @@ export function Chat({
           }}
           className={classes("messages")}
           role="log"
-          aria-label="Percakapan sementara"
+          aria-label="Percakapan"
           aria-live="polite"
           aria-relevant="additions"
         >
@@ -208,7 +330,7 @@ export function Chat({
               </span>
               <div className={classes("message assistant")}>
                 <div className={classes("message-meta")}>
-                  <small>Asisten AI POLA · simulasi</small>
+                  <small>Asisten AI POLA</small>
                 </div>
                 <p>
                   Anda dapat mulai dengan hal yang ingin Anda sampaikan. Saya membantu
@@ -237,12 +359,12 @@ export function Chat({
           ))}
           {busy && (
             <div className={classes("processing")} role="status">
-              Menyiapkan respons demo…
+              Menyiapkan respons…
             </div>
           )}
           {fail && (
             <div className={classes("notice error")} role="alert">
-              Respons belum tersedia. Cerita Anda tetap ada pada sesi ini.
+              Respons belum tersedia. Cerita Anda tetap tersimpan di sini.
               <button
                 onClick={() => {
                   setFail(false);
@@ -338,7 +460,7 @@ export function Chat({
             </div>
           </form>
           <p className={classes("composer-note")}>
-            Simulasi percakapan. Periksa isi sebelum mengirim.
+            Periksa isi sebelum mengirim.
           </p>
           <div className={classes("mobile-chat-actions")}>
             <button onClick={() => nav("/user/lapor/formulir")}>
@@ -348,6 +470,7 @@ export function Chat({
           </div>
         </div>
       </section>
+      </main>
     </div>
   );
 }

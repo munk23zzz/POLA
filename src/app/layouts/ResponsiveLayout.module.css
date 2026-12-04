@@ -165,11 +165,14 @@
     gap: 12px;
   }
   .logo {
-    font-size: 31px;
+    font-size: 28px;
   }
-  .logo-symbol {
-    transform: scale(0.8) rotate(-15deg);
-    margin-right: 0;
+  .logo-mark {
+    width: 28px;
+    height: 28px;
+  }
+  .logo-word {
+    font-size: 26px;
   }
   .header nav {
     margin-left: auto;

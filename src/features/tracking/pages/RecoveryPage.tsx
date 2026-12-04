@@ -1,4 +1,3 @@
-import { DEMO_CODE, DEMO_REFERENCE } from "@/demo/fixtures/complaints";
 import { type Complaint } from "@/entities/complaint/model/types";
 import { classes } from "@/shared/styles/classes";
 import { Eyebrow } from "@/shared/ui/Eyebrow";
@@ -102,7 +101,7 @@ export function Recovery({
               {error}
             </p>
           )}
-          {wait > 0 && <p role="status">Jeda demo: coba kembali dalam {wait} detik.</p>}
+          {wait > 0 && <p role="status">Coba kembali dalam {wait} detik.</p>}
           <button
             className={classes("primary full")}
             disabled={!reference.trim() || !code.trim() || wait > 0}
@@ -113,23 +112,6 @@ export function Recovery({
         <NavLink className={classes("text-link")} to="/user/bantuan">
           Kode pemulihan hilang?
         </NavLink>
-        <details className={classes("demo-access")}>
-          <summary>Coba dengan aduan fiktif</summary>
-          <p>
-            Nomor: <code>{DEMO_REFERENCE}</code>
-            <br />
-            Kode: <code>{DEMO_CODE}</code>
-          </p>
-          <button
-            onClick={() => {
-              setReference(DEMO_REFERENCE);
-              setCode(DEMO_CODE);
-            }}
-          >
-            Isi kredensial demo
-          </button>
-          <small>Verifikasi frontend ini hanya simulasi, bukan keamanan produksi.</small>
-        </details>
       </section>
     </div>
   );

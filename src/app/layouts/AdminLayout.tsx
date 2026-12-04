@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { classes } from "@/shared/styles/classes";
+import logoMark from "@/assets/logo-mark.png";
 import { NavLink } from "react-router-dom";
 
 export function AdminHeader() {
@@ -12,13 +13,9 @@ export function AdminHeader() {
   }, []);
   return (
     <header className={classes(scrolled ? "admin-header is-scrolled" : "admin-header")}>
-      <NavLink to="/admin" className={classes("admin-logo")} aria-label="pola. Admin — ruang kerja">
-        <span className={classes("logo-symbol")}>
-          <i />
-          <i />
-          <i />
-        </span>
-        pola<span>.</span>
+      <NavLink to="/admin" className={classes("admin-logo")} aria-label="POLA Admin — ruang kerja">
+        <img className={classes("logo-mark")} src={logoMark} alt="" width={28} height={28} />
+        <span className={classes("logo-word")}>POLA</span>
         <small>Admin</small>
       </NavLink>
       <span className={classes("admin-header-caption")}>Workspace penanganan aduan</span>

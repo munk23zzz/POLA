@@ -12,7 +12,7 @@ export function createComplaint(
     .join("")
     .toUpperCase();
   return {
-    reference: "POLA-DEMO-" + crypto.randomUUID().slice(0, 8).toUpperCase(),
+    reference: "POLA-" + crypto.randomUUID().slice(0, 8).toUpperCase(),
     code,
     draft: structuredClone({ ...d, messages: transcript ? d.messages : [] }),
     status: "Diterima",

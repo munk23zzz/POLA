@@ -27,7 +27,7 @@ export function Help() {
       <section className={classes("support-card")}>
         <h2>Masih ada yang ingin ditanyakan?</h2>
         <p>
-          Tanyakan langsung lewat percakapan — asisten demo akan membantu menyusun cerita,
+          Tanyakan langsung lewat percakapan — asisten POLA akan membantu menyusun cerita,
           dan Anda tetap yang memutuskan untuk mengirim.
         </p>
         <div className={classes("actions")}>

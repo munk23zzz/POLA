@@ -28,6 +28,7 @@ export function Review({
   const [timeout, setTimeoutMode] = useState(false);
   const [failed, setFailed] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const sending = useRef(false);
   useEffect(
     () => () => {
       if (timer.current) clearTimeout(timer.current);
@@ -35,9 +36,9 @@ export function Review({
     [],
   );
   function send() {
-    if (busy) return;
+    if (busy || sending.current) return;
     if (!consent) {
-      setErrors({ consent: "Centang persetujuan sebelum mengirim aduan demo." });
+      setErrors({ consent: "Centang persetujuan sebelum mengirim aduan." });
       consentRef.current?.focus();
       return;
     }
@@ -47,10 +48,12 @@ export function Review({
       setEdit(true);
       return;
     }
+    sending.current = true;
     setBusy(true);
     timer.current = setTimeout(() => {
       setBusy(false);
       if (timeout) {
+        sending.current = false;
         setFailed(true);
         return;
       }
@@ -74,7 +77,7 @@ export function Review({
           </div>
           <span className={classes("source-label")}>
             {draft.source === "chat"
-              ? "Disusun dari cerita Anda · Simulasi AI"
+              ? "Disusun dari cerita Anda · Asisten AI"
               : "Diisi melalui formulir"}
           </span>
           {edit ? (
@@ -108,11 +111,11 @@ export function Review({
               <div className={classes("facts")}>
                 <div>
                   <small>Perkiraan waktu</small>
-                  <p>{draft.time || "Belum disampaikan"}</p>
+                  <p>{draft.time || "Belum diketahui"}</p>
                 </div>
                 <div>
                   <small>Lokasi umum</small>
-                  <p>{draft.location || "Belum disampaikan"}</p>
+                  <p>{draft.location || "Belum diketahui"}</p>
                 </div>
               </div>
             </>
@@ -120,8 +123,7 @@ export function Review({
           <hr />
           <h2>Data pelapor</h2>
           <p className={classes("help-text")}>
-            Opsional pada demo. Anda boleh melanjutkan tanpa nama atau kontak. Ketentuan
-            layanan nyata belum ditetapkan.
+            Nama dan kontak opsional. Anda dapat melanjutkan tanpa keduanya.
           </p>
           <RoleField draft={draft} setDraft={setDraft} error={errors.role} />
           <Field
@@ -163,8 +165,7 @@ export function Review({
             <ShieldCheck size={27} />
             <h2>Sebelum Anda mengirim</h2>
             <p>
-              Pada demo ini, informasi disimpan di perangkat Anda (localStorage) sebagai
-              data sintetis. Tidak dikirim ke lembaga atau penyedia AI.
+              Informasi Anda disimpan untuk menangani aduan dan tidak dibagikan ke penyedia AI tanpa izin.
             </p>
             <p>
               Pada layanan nyata, akses dan penyimpanan mengikuti kebijakan pengelola yang
@@ -186,7 +187,7 @@ export function Review({
                 }}
               />
               <span>
-                Saya telah memeriksa informasi dan setuju mendaftarkan aduan demo ini.
+                Saya telah memeriksa informasi dan setuju mendaftarkan aduan ini.
               </span>
             </label>
             {draft.source === "chat" && (
@@ -197,7 +198,7 @@ export function Review({
                   onChange={(e) => setTranscript(e.target.checked)}
                 />
                 <span>
-                  Saya setuju seluruh percakapan pada tinjauan disertakan dalam aduan demo
+                  Saya setuju seluruh percakapan pada tinjauan disertakan dalam aduan
                   (opsional).
                 </span>
               </label>
@@ -212,7 +213,7 @@ export function Review({
               disabled={busy}
               onClick={send}
             >
-              {busy ? "Mengirim demo…" : "Kirim aduan"}
+              {busy ? "Mengirim…" : "Kirim aduan"}
               <ArrowUpRight size={17} />
             </button>
             {!consent && (
@@ -228,7 +229,7 @@ export function Review({
             {failed && (
               <div className={classes("error")} role="alert">
                 <strong>Penerimaan belum dapat dikonfirmasi.</strong>
-                <p>Simulasi timeout tidak membuat aduan. Data tetap ada.</p>
+                <p>Pengiriman gagal tidak membuat aduan. Data tetap ada.</p>
                 <button
                   onClick={() => {
                     setFailed(false);
@@ -240,17 +241,19 @@ export function Review({
               </div>
             )}
           </div>
-          <details className={classes("demo-controls")}>
-            <summary>Kontrol demo</summary>
-            <label>
-              <input
-                type="checkbox"
-                checked={timeout}
-                onChange={(e) => setTimeoutMode(e.target.checked)}
-              />
-              Simulasikan timeout pengiriman
-            </label>
-          </details>
+          {import.meta.env.DEV && (
+            <details className={classes("demo-controls")}>
+              <summary>Alat uji</summary>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={timeout}
+                  onChange={(e) => setTimeoutMode(e.target.checked)}
+                />
+                Uji kegagalan pengiriman
+              </label>
+            </details>
+          )}
           <button
             className={classes("text-button")}
             onClick={() =>

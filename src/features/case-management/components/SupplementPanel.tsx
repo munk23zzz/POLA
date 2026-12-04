@@ -4,6 +4,17 @@ export function SupplementPanel({ c }: { c: Complaint }) {
   return (
     <section className={classes("staff-pane")}>
       <h2>Informasi tambahan</h2>
+      {c.request && (
+        <p className={classes("staff-source")}>
+          Permintaan kelengkapan:{" "}
+          {c.request.cancelled
+            ? "dibatalkan karena status aduan berubah; jawaban tidak diminta"
+            : c.request.answered
+              ? "sudah dijawab pelapor"
+              : "menunggu jawaban pelapor"}{" "}
+          · {c.request.questions.length} pertanyaan.
+        </p>
+      )}
       {c.request && !c.request.answered && !c.request.cancelled && (
         <div className={classes("staff-uncertainty")}>
           <h3>Menunggu jawaban pelapor</h3>

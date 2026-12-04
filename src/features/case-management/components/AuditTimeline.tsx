@@ -21,7 +21,7 @@ export function AuditTimeline({ c }: { c: Complaint }) {
           </article>
         ))
       ) : (
-        <p>Belum ada tindakan petugas pada sesi ini.</p>
+        <p>Belum ada tindakan petugas.</p>
       )}
       <h2 className={classes("staff-public-heading")}>Timeline yang dilihat pelapor</h2>
       {c.events.map((e, i) => (

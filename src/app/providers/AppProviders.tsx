@@ -58,7 +58,6 @@ function useController() {
       [/^\/user\/riwayat/, "Riwayat aduan · POLA"],
       [/^\/user\/bantuan/, "Bantuan · POLA"],
       [/^\/user\/cara-melapor/, "Cara melapor · POLA"],
-      [/^\/user\/personalisasi/, "Personalisasi · POLA"],
       [/^\/user\/sesi-berakhir/, "Sesi berakhir · POLA"],
       [/^\/user\/informasi-umum/, "Informasi umum · POLA"],
       [/^\/admin\/audit/, "Audit · POLA Admin"],
@@ -87,6 +86,7 @@ function useController() {
     }
     draft.photos.forEach((p) => URL.revokeObjectURL(p.url));
     setDraft(fresh());
+    setReports([]);
     setAccess(null);
     setReceived(null);
     setConfirm(false);
@@ -94,7 +94,7 @@ function useController() {
     if (location.protocol === "file:") {
       location.hash = "/user/informasi-umum";
       location.reload();
-    } else window.location.replace("/user/informasi-umum");
+    } else window.location.replace(import.meta.env.BASE_URL + "user/informasi-umum");
   }
   function lock() {
     setAccess(null);

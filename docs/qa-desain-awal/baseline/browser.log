@@ -1,0 +1,45 @@
+
+> pola@1.0.0 test:e2e
+> playwright test
+
+
+Running 36 tests using 1 worker
+
+  ✓   1 tests/chat-width.spec.ts:12:3 › chat column stays readable at 1920 (607ms)
+  ✓   2 tests/chat-width.spec.ts:12:3 › chat column stays readable at 1600 (296ms)
+  ✓   3 tests/chat-width.spec.ts:12:3 › chat column stays readable at 1440 (324ms)
+  ✓   4 tests/chat-width.spec.ts:12:3 › chat column stays readable at 1280 (289ms)
+  ✓   5 tests/desktop-layout.spec.ts:8:3 › desktop 1280x720: beranda, formulir dan pelacakan utuh (2.0s)
+  ✓   6 tests/desktop-layout.spec.ts:8:3 › desktop 1440x900: beranda, formulir dan pelacakan utuh (2.3s)
+  ✓   7 tests/desktop-layout.spec.ts:8:3 › desktop 1920x1080: beranda, formulir dan pelacakan utuh (1.8s)
+  ✓   8 tests/motion.spec.ts:3:1 › motion respects reduced motion and keyboard, dialog remains usable (394ms)
+  ✓   9 tests/motion.spec.ts:25:1 › pointer dialog uses bounded feedback and can close immediately (666ms)
+  ✓  10 tests/pola.spec.ts:3:1 › chat sampai kirim, kunci, verifikasi dan kelengkapan (9.0s)
+  ✓  11 tests/pola.spec.ts:71:1 › form langsung, validasi, consent dan timeout (3.2s)
+  ✓  12 tests/pola.spec.ts:98:1 › riwayat terlindungi, keluar cepat dan back (924ms)
+  ✓  13 tests/pola.spec.ts:115:1 › desktop responsive, aksesibilitas, screenshot (4.1s)
+  ✓  14 tests/pola.spec.ts:146:1 › foto opsional, hapus preview, respons gagal dan keluar saat dialog (3.4s)
+  ✓  15 tests/pola.spec.ts:185:1 › tinjauan dapat diperbaiki dan kelengkapan diperiksa aksesibilitas (5.3s)
+  ✓  16 tests/pola.spec.ts:213:1 › chat fullscreen menjaga composer di viewport pada layar desktop (5.8s)
+  ✓  17 tests/proposal.spec.ts:2:1 › proposal: cerita parsial tanpa identitas dan transkrip, status sesuai tindakan (3.2s)
+  ✓  18 tests/proposal.spec.ts:19:1 › layar sempit dan desktop pendek tidak overflow (1.6s)
+  ✓  19 tests/staff.spec.ts:20:1 › petugas ke pelapor: review, permintaan spesifik, jawaban, tindak lanjut dan tutup (4.1s)
+  ✓  20 tests/staff.spec.ts:84:1 › antrean: cari, filter kosong, validasi, logout dan aksesibilitas (1.5s)
+  ✓  21 tests/staff.spec.ts:105:1 › layout dashboard dan detail responsif (3.2s)
+  ✓  22 tests/staff.spec.ts:137:1 › URL dan shell admin terpisah dari portal user (517ms)
+  ✓  23 tests/ux-audit.spec.ts:4:1 › mobile: menu publik, keyboard, akhir sesi dan composer terjangkau (985ms)
+  ✓  24 tests/ux-audit.spec.ts:30:1 › cerita singkat tetap masuk review; pertanyaan dapat dilewati (2.4s)
+  ✓  25 tests/ux-audit.spec.ts:44:1 › tabs pelacakan menggunakan keyboard dan error formulir mendapat fokus (900ms)
+  ✓  26 tests/ux-audit.spec.ts:62:1 › admin menunjukkan batas tindakan sesuai status (1.9s)
+  ✓  27 tests/ux-audit.spec.ts:79:1 › smoke, aksesibilitas dan reflow lintas halaman (6.0s)
+  ✓  28 tests/v4-workspace.spec.ts:7:1 › supervisor assignment changes queue and technical role cannot view reports (1.3s)
+  ✓  29 tests/v4-workspace.spec.ts:29:1 › unsupported finding remains blocked and source change invalidates acceptance (1.0s)
+  ✓  30 tests/v4-workspace.spec.ts:53:1 › persona applies to chat without losing narrative (1.2s)
+  ✓  31 tests/v4-workspace.spec.ts:63:3 › workspace does not overflow at 320 (417ms)
+  ✓  32 tests/v4-workspace.spec.ts:63:3 › workspace does not overflow at 390 (455ms)
+  ✓  33 tests/v4-workspace.spec.ts:63:3 › workspace does not overflow at 768 (365ms)
+  ✓  34 tests/v4-workspace.spec.ts:63:3 › workspace does not overflow at 1280 (365ms)
+  ✓  35 tests/v4-workspace.spec.ts:63:3 › workspace does not overflow at 1440 (365ms)
+  ✓  36 tests/v4-workspace.spec.ts:63:3 › workspace does not overflow at 1920 (373ms)
+
+  36 passed (1.2m)

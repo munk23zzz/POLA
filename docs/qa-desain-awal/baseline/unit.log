@@ -1,0 +1,13 @@
+
+> pola@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/munk/Downloads/POLA-FRONTEND-V4/pola-desain-awal
+
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  10:19:46
+   Duration  313ms (tests 41%, import 29%, transform 20%, worker 9%)
+

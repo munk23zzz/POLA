@@ -42,7 +42,7 @@ test("chat sampai kirim, kunci, verifikasi dan kelengkapan", async ({ page }) =>
     history.pushState({}, "", "/admin");
     window.dispatchEvent(new PopStateEvent("popstate"));
   });
-  await page.getByRole("button", { name: "Masuk sebagai petugas demo" }).click();
+  await page.getByRole("button", { name: "Masuk sebagai petugas" }).click();
   await page.getByRole("link", { name: "Tinjau " + ref, exact: true }).click();
   await page.getByLabel("Tindakan", { exact: true }).selectOption("request");
   await page.getByLabel("Pertanyaan 1", { exact: true }).fill("Perkiraan waktu kejadian");
@@ -84,7 +84,7 @@ test("form langsung, validasi, consent dan timeout", async ({ page }) => {
   await page.getByRole("button", { name: "Tinjau aduan", exact: true }).click();
   await page.getByLabel("Saya telah memeriksa informasi", { exact: false }).check();
   await page.locator(".demo-controls summary").click();
-  await page.getByLabel("Simulasikan timeout pengiriman").check();
+  await page.getByLabel("Uji kegagalan pengiriman").check();
   await page.getByRole("button", { name: "Kirim aduan", exact: true }).click();
   await expect(
     page.getByText("Penerimaan belum dapat dikonfirmasi.", { exact: true }),
@@ -96,14 +96,14 @@ test("form langsung, validasi, consent dan timeout", async ({ page }) => {
   ).toBeVisible();
 });
 test("riwayat terlindungi, keluar cepat dan back", async ({ page }) => {
-  await page.goto("/user/aduan/POLA-DEMO-2026");
+  await page.goto("/user/aduan/POLA-2026");
   await expect(page).toHaveURL(/riwayat/);
   await page.getByLabel("Nomor referensi", { exact: true }).fill("SALAH");
   await page.getByLabel("Kode pemulihan", { exact: true }).fill("SALAH");
   await page.getByRole("button", { name: "Buka aduan", exact: true }).click();
   await expect(page.getByRole("alert")).toContainText("Riwayat belum bisa dibuka");
-  await page.locator(".demo-access summary").click();
-  await page.getByRole("button", { name: "Isi kredensial demo" }).click();
+    await page.getByLabel("Nomor referensi", { exact: true }).fill("POLA-2026");
+    await page.getByLabel("Kode pemulihan", { exact: true }).fill("CERITA-DEMO-2026");
   await page.getByRole("button", { name: "Buka aduan", exact: true }).click();
   await expect(page.getByText("Perlu dilengkapi", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Keluar Cepat", exact: true }).click();
@@ -138,9 +138,15 @@ test("desktop responsive, aksesibilitas, screenshot", async ({ page }) => {
     expect(a.violations).toEqual([]);
   }
   await page.goto("/");
-  await page.screenshot({ path: "docs/portal-beranda.png", fullPage: true });
+  await page.screenshot({
+    path: "docs/qa-desain-awal/screens/portal-beranda.png",
+    fullPage: true,
+  });
   await page.goto("/user/riwayat");
-  await page.screenshot({ path: "docs/portal-riwayat.png", fullPage: true });
+  await page.screenshot({
+    path: "docs/qa-desain-awal/screens/portal-riwayat.png",
+    fullPage: true,
+  });
 });
 
 test("foto opsional, hapus preview, respons gagal dan keluar saat dialog", async ({
@@ -150,7 +156,7 @@ test("foto opsional, hapus preview, respons gagal dan keluar saat dialog", async
   await page.getByLabel("Cerita awal Anda").fill("Cerita demo untuk pengujian foto.");
   await page.getByRole("button", { name: "Mulai bercerita" }).click();
   await page.locator(".demo-controls summary").click();
-  await page.getByLabel("Simulasikan respons gagal").check();
+  await page.getByLabel("Uji respons gagal").check();
   await page.getByRole("button", { name: "Ya, aman", exact: true }).click();
   await expect(page.getByRole("alert")).toContainText("Respons belum tersedia");
   await page.getByRole("button", { name: "Coba lagi", exact: true }).click();
@@ -200,8 +206,8 @@ test("tinjauan dapat diperbaiki dan kelengkapan diperiksa aksesibilitas", async 
   let a = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
   expect(a.violations).toEqual([]);
   await page.goto("/user/riwayat");
-  await page.locator(".demo-access summary").click();
-  await page.getByRole("button", { name: "Isi kredensial demo" }).click();
+    await page.getByLabel("Nomor referensi", { exact: true }).fill("POLA-2026");
+    await page.getByLabel("Kode pemulihan", { exact: true }).fill("CERITA-DEMO-2026");
   await page.getByRole("button", { name: "Buka aduan", exact: true }).click();
   await page.getByRole("button", { name: "Lengkapi aduan", exact: true }).click();
   a = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
@@ -220,6 +226,7 @@ test("chat fullscreen menjaga composer di viewport pada layar desktop", async ({
   ]) {
     await page.setViewportSize({ width, height });
     await page.goto("/user/chat");
+    await page.getByRole("button", { name: "Mulai bercerita" }).click();
     expect(
       await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight),
     ).toBe(true);
@@ -238,6 +245,8 @@ test("chat fullscreen menjaga composer di viewport pada layar desktop", async ({
     const after = await page.getByLabel("Pesan Anda", { exact: true }).boundingBox();
     expect(after!.y + after!.height).toBeLessThanOrEqual(height);
     if (width === 1440)
-      await page.screenshot({ path: "docs/portal-chat-fullscreen.png" });
+      await page.screenshot({
+        path: "docs/qa-desain-awal/screens/portal-chat-fullscreen.png",
+      });
   }
 });

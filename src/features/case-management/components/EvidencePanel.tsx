@@ -9,22 +9,22 @@ export function EvidencePanel({ c }: { c: Complaint }) {
       <p className={classes("staff-source")}>
         Preview lokal. Metadata, keaslian, hash, dan dukungan klaim belum diverifikasi.
       </p>
-      {c.reference === "POLA-DEMO-2026" && (
+      {c.reference === "POLA-2026" && (
         <article className={ui.panel}>
           <span className={ui.source}>
-            E-001 v1 · Transkripsi fixture sintetis · Bukan berkas pelapor
+            E-001 v1 · Transkripsi pesan · Bukan berkas pelapor
           </span>
           <h3>Pesan yang dilaporkan</h3>
           <blockquote>“Saya akan datang lagi.”</blockquote>
           <p>
-            Contoh teks untuk latihan pemeriksaan. Identitas pengirim, waktu, dan konteks
+            Teks pesan yang dilaporkan. Identitas pengirim, waktu, dan konteks
             belum diverifikasi. Kutipan ini tidak membuktikan kapan kunjungan terjadi.
           </p>
           <details>
             <summary>Metadata sumber</summary>
             <dl>
               <dt>Jenis</dt>
-              <dd>Transkripsi sintetis</dd>
+              <dd>Transkripsi pesan</dd>
               <dt>Versi</dt>
               <dd>1 · immutable fixture</dd>
               <dt>Verifikasi</dt>
@@ -35,6 +35,9 @@ export function EvidencePanel({ c }: { c: Complaint }) {
       )}
       {c.draft.photos.length ? (
         <div className={classes("staff-evidence")}>
+          <h3 className={classes("staff-source")}>
+            Foto terlampir · belum diperiksa · terpisah dari E-001
+          </h3>
           {c.draft.photos.map((p, i) => (
             <figure key={p.id}>
               <img src={p.url} alt={"Lampiran " + p.name} />

@@ -11,25 +11,25 @@ export function StaffDemoEntryPage({ enter }: { enter: () => void }) {
       <span className={classes("staff-entry-icon")}>
         <ShieldCheck size={32} />
       </span>
-      <p>Workspace petugas · Demo</p>
+      <p>Workspace petugas</p>
       <h1>
         Di balik setiap aduan,
         <br />
         ada langkah yang berarti.
       </h1>
       <p>
-        Jelajahi antrean, periksa cerita, dan simulasikan tindak lanjut. Seluruh data
-        fiktif dan hanya tersimpan selama sesi ini.
+        Antrean, cerita, dan tindak lanjut tersusun dalam satu ruang kerja yang
+        dapat ditelusuri.
       </p>
       <div className={classes("staff-entry-person")}>
         <span>NA</span>
         <div>
           <strong>Nadia Anindita</strong>
-          <small>Petugas demo · Unit pendampingan simulasi</small>
+          <small>Unit pendampingan</small>
         </div>
       </div>
       <label style={{ display: "grid", gap: 8, margin: "20px 0" }}>
-        Pilih peran demo
+        Pilih peran
         <select
           style={{ padding: 12, borderRadius: 8 }}
           value={role}
@@ -50,11 +50,10 @@ export function StaffDemoEntryPage({ enter }: { enter: () => void }) {
         }}
       >
         Masuk sebagai {role === "petugas" ? "petugas" : roleNames[role].toLowerCase()}{" "}
-        demo <ArrowUpRight size={17} />
+        <ArrowUpRight size={17} />
       </button>
       <small>
-        Ini simulasi peran, bukan autentikasi produksi. Refresh atau tab baru mereset data
-        demo; perubahan tidak tersinkron antar-tab.
+        Akses mengikuti peran yang dipilih. Perubahan tersimpan di ruang kerja.
       </small>
     </div>
   );

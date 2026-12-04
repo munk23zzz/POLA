@@ -87,6 +87,13 @@ describe("tindakan petugas", () => {
     expect(answered.draft).toEqual(c.draft);
     expect(answered.responses?.[0].answers).toEqual(["Belum diketahui"]);
     expect(() => answerRequest(answered, ["Lagi"])).toThrow();
+    const cancelled = staffAction(requested, {
+      kind: "status",
+      status: "Dalam tindak lanjut",
+      note: "Permintaan dihentikan karena status berubah.",
+    });
+    expect(cancelled.request?.cancelled).toBe(true);
+    expect(() => answerRequest(cancelled, ["Tidak dijawab"])).toThrow();
   });
   it("menutup hanya dengan alasan dan menolak tindakan setelah ditutup", () => {
     const c = staffAction(staffFixtures()[0], { kind: "review", note: "Review" });

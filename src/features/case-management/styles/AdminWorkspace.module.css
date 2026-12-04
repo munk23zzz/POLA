@@ -84,8 +84,9 @@ body:has(.staff-shell) .footer {
 }
 
 .staff-sidebar a:hover {
-  background: color-mix(in srgb, var(--surface) 8%, transparent);
+  background: color-mix(in srgb, var(--plum) 46%, transparent);
   color: var(--surface);
+  box-shadow: inset 2px 0 0 var(--plum-soft);
 }
 
 /* Item aktif: latar terang, tinta gelap, garis kiri 2px. */
@@ -390,7 +391,7 @@ body:has(.staff-shell) .footer {
 }
 
 .staff-filters > label:focus-within {
-  outline: 3px solid var(--info);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -1568,9 +1569,18 @@ body:has(.staff-shell) .footer {
   letter-spacing: -0.9px;
 }
 
-.admin-logo > span:not(.logo-symbol) {
-  color: var(--plum-soft);
-  margin-left: -7px;
+.admin-logo > .logo-word {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+}
+
+.admin-logo .logo-mark {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 
 .admin-logo small {
@@ -1600,8 +1610,9 @@ body:has(.staff-shell) .footer {
   color: var(--ink-soft);
 }
 
-.admin-logo .logo-symbol {
-  width: 26px;
+.admin-logo .logo-mark {
+  width: 28px;
+  height: 28px;
 }
 
 @media (max-width: 650px) {

@@ -12,6 +12,7 @@ for (const [width, height] of [
   test(`chat column stays readable at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/user/chat");
+    await page.getByRole("button", { name: "Mulai bercerita" }).click();
     const box = await page.evaluate(() => {
       const m = document.querySelector('[class*="_messages_"]') as HTMLElement;
       const cs = getComputedStyle(m);

@@ -263,8 +263,9 @@ body:has(.chat-layout) :global(#main) {
 .chat-panel .message.user {
   max-width: min(82%, 58ch);
   padding: 11px 16px 10px;
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--plum);
+  background-image: none;
+  border-color: var(--plum);
   border-radius: var(--r-card) var(--r-card) 4px var(--r-card);
   box-shadow: none;
 }
@@ -647,4 +648,546 @@ body:has(.chat-layout) :global(#main) {
   margin-left: 0;
   padding-top: 8px;
   border-top: 1px solid var(--hairline);
+}
+
+/* Pintu masuk percakapan: menjelaskan batas demo sebelum orang mengetik. */
+.chat-gate.content-shell {
+  max-width: 760px;
+  padding-top: clamp(40px, 7vh, 84px);
+  padding-bottom: 64px;
+}
+
+.chat-gate .chat-gate-eyebrow {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 650;
+  color: var(--plum);
+}
+
+.chat-gate h1 {
+  margin: 0 0 14px;
+  font-size: clamp(30px, 4.4vw, 44px);
+  line-height: 1.08;
+}
+
+.chat-gate .chat-gate-lede {
+  margin: 0 0 12px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 54ch;
+}
+
+.chat-gate .chat-gate-help {
+  margin: 0 0 26px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 60ch;
+}
+
+.chat-gate .chat-gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 26px;
+}
+
+.chat-gate .chat-gate-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  flex: 1 0 100%;
+  margin-top: 2px;
+}
+
+.chat-gate .chat-gate-actions .primary {
+  min-height: 46px;
+}
+
+.chat-gate .chat-gate-actions > button:not(.primary) {
+  min-height: 44px;
+}
+
+.chat-gate .chat-gate-actions .text-button,
+.chat-gate .chat-gate-actions .end-session {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 6px;
+  background: none;
+  border: 0;
+  color: var(--plum);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chat-gate .chat-gate-actions .text-button:hover,
+.chat-gate .chat-gate-actions .end-session:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.chat-gate .chat-gate-note {
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+@media (max-width: 560px) {
+  .chat-gate.content-shell {
+    padding-top: 28px;
+    padding-bottom: 48px;
+  }
+  .chat-gate .chat-gate-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .chat-gate .chat-gate-actions > button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Gerbang chat: dua kolom agar ruang kanan bekerja, bukan kosong. */
+.chat-gate.content-shell {
+  max-width: 1120px;
+  padding-top: clamp(28px, 4vh, 56px);
+  padding-bottom: clamp(28px, 4vh, 56px);
+  display: flex;
+  align-items: center;
+  min-height: 100%;
+}
+
+.chat-gate-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+  width: 100%;
+}
+
+.chat-gate .chat-gate-lede {
+  max-width: 48ch;
+  color: var(--ink-soft);
+}
+
+.chat-gate-demo {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 26px;
+  padding: 12px 14px;
+  max-width: 52ch;
+  background: var(--plum-wash);
+  border: 1px solid var(--plum-soft);
+  border-radius: var(--r-md);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.chat-gate-demo > span {
+  width: 7px;
+  height: 7px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: var(--plum);
+  flex: none;
+}
+
+.chat-gate .chat-gate-help {
+  margin: 20px 0 0;
+  max-width: 54ch;
+  font-size: 13px;
+}
+
+.chat-gate-aside {
+  padding: 26px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-panel);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.chat-gate-aside h2 {
+  margin: 0 0 18px;
+  font-family: Inter, sans-serif;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.gate-steps {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gate-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.gate-steps li > span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--plum-wash);
+  color: var(--plum);
+  font-size: 12px;
+  font-weight: 650;
+  flex: none;
+}
+
+.gate-steps strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gate-steps p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.gate-privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+}
+
+.gate-privacy svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--plum);
+}
+
+.gate-privacy strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.gate-privacy p {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.gate-emergency {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1023px) {
+  .chat-gate.content-shell {
+    display: block;
+    min-height: 0;
+  }
+  .chat-gate-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .chat-gate-aside {
+    padding: 20px;
+  }
+}
+
+/* Baris tautan sekunder di bawah pilihan utama. */
+.chat-gate .chat-gate-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1 0 100%;
+  margin-top: 6px;
+}
+
+.chat-gate-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--plum);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.chat-gate-link:hover {
+  background: var(--plum-wash);
+}
+
+.chat-gate-link svg {
+  flex: none;
+  opacity: 0.85;
+}
+
+.chat-gate-divider {
+  width: 1px;
+  height: 14px;
+  margin: 0 2px;
+  background: var(--border);
+  flex: none;
+}
+
+/* /user/chat memakai sidebar sebagai jalan masuk: logo, navigasi, kendali.
+   Header global disembunyikan hanya pada rute percakapan ini. */
+body:has(.chat-shell) .header {
+  display: none;
+}
+
+body:has(.chat-shell) :global(#main) {
+  height: 100dvh;
+}
+
+body:has(.chat-shell) {
+  overflow: hidden;
+}
+
+.chat-shell.content-shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.chat-shell .chat-rail {
+  background: var(--surface);
+  border-right: 1px solid var(--hairline);
+  padding: 22px 16px 18px;
+  overflow-y: auto;
+}
+
+.chat-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 8px 14px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.chat-brand img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex: none;
+}
+
+.chat-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chat-nav a,
+.chat-nav button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  justify-content: flex-start;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.chat-nav a:hover,
+.chat-nav button:hover {
+  background: var(--plum-wash);
+  color: var(--ink);
+}
+
+.chat-nav a.active {
+  background: var(--plum-wash);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.chat-rail-divider {
+  height: 1px;
+  margin: 10px 4px 14px;
+  background: var(--hairline);
+}
+
+.chat-exit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--danger-border);
+  border-radius: 999px;
+  background: var(--danger-wash);
+  color: var(--accent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  flex: none;
+}
+
+.chat-exit:hover {
+  background: var(--attention-wash);
+}
+
+.chat-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.chat-main .chat-panel {
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.chat-main-gate {
+  overflow: auto;
+}
+
+.chat-main .chat-gate {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  margin: 0 auto;
+  padding: 40px clamp(24px, 4vw, 56px);
+  max-width: 1120px;
+}
+
+@media (max-width: 1023px) {
+  .chat-shell.content-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .chat-shell .chat-rail {
+    display: flex !important;
+    flex-wrap: wrap;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px 10px;
+    padding: 8px 12px 10px;
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline);
+    overflow: visible;
+  }
+  .chat-shell .chat-rail > .text-button {
+    display: none;
+  }
+  .chat-brand {
+    padding: 0;
+    font-size: 20px;
+    flex: none;
+  }
+  .chat-brand img {
+    width: 26px;
+    height: 26px;
+  }
+  .chat-nav {
+    flex-direction: row;
+    gap: 2px;
+    flex: 1 0 100%;
+    order: 3;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .chat-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .chat-brand {
+    order: 1;
+  }
+  .chat-exit {
+    order: 2;
+    margin-left: auto;
+  }
+  .chat-nav a,
+  .chat-nav button {
+    width: auto;
+    white-space: nowrap;
+    font-size: 12.5px;
+    padding: 7px 8px;
+  }
+  .chat-rail-divider,
+  .chat-sidebar-title,
+  .current-chat,
+  .chat-sidebar-note,
+  .chat-sidebar-spacer,
+  .chat-shell .end-session,
+  .chat-shell .demo-controls {
+    display: none;
+  }
+  .chat-exit {
+    margin: 0;
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 12px;
+    flex: none;
+  }
+  .chat-main .chat-gate {
+    align-items: flex-start;
+    padding: 24px 20px 32px;
+  }
 }

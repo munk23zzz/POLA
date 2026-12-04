@@ -4,14 +4,16 @@ import type { Complaint } from "@/entities/complaint/model/types";
 import { useWorkspace } from "@/app/providers/WorkspaceProvider";
 import { PageHeading } from "@/features/administration/OperationsPages";
 import s from "@/features/administration/Workspace.module.css";
+import { CaseHeader } from "../components/CaseHeader";
 export function CaseAnalysis({ c }: { c: Complaint }) {
   const [job, setJob] = useState("Belum dijalankan");
   const [fail, setFail] = useState(false);
   return (
     <div className={s.page}>
+      <CaseHeader c={c} />
       <PageHeading
         title="Pahami konteks sebelum menyimpulkan."
-        description={`${c.reference} · Ekstraksi sederhana dari data lingkungan ini, selalu membutuhkan pemeriksaan manusia.`}
+        description={`${c.reference} · Ekstraksi sederhana dari data layanan ini, selalu membutuhkan pemeriksaan manusia.`}
       />
       <div className={s.grid}>
         <section className={s.panel}>
@@ -34,14 +36,16 @@ export function CaseAnalysis({ c }: { c: Complaint }) {
               {job.startsWith("Gagal") ? "Coba lagi" : "Susun analisis"}
             </button>
           </div>
-          <label style={{ display: "flex", alignItems: "center" }}>
-            <input
-              type="checkbox"
-              checked={fail}
-              onChange={(e) => setFail(e.target.checked)}
-            />
-            Simulasikan penyedia gagal
-          </label>
+          {import.meta.env.DEV && (
+            <label style={{ display: "flex", alignItems: "center" }}>
+              <input
+                type="checkbox"
+                checked={fail}
+                onChange={(e) => setFail(e.target.checked)}
+              />
+              Uji kegagalan penyedia
+            </label>
+          )}
           <p role="status">{job}</p>
           {job === "Perlu review manusia" && (
             <>
@@ -97,6 +101,7 @@ export function FollowUpPage({ c }: { c: Complaint }) {
   const rows = w.followUps.filter((f) => f.reference === c.reference);
   return (
     <div className={s.page}>
+      <CaseHeader c={c} />
       <PageHeading
         title="Ubah keputusan menjadi langkah."
         description={`${c.reference} · Catatan tindak lanjut internal. Tidak mengirim pesan atau rujukan ke pihak luar.`}
@@ -129,7 +134,7 @@ export function FollowUpPage({ c }: { c: Complaint }) {
               <select value={owner} onChange={(e) => setOwner(e.target.value)}>
                 <option>Nadia</option>
                 <option>Raka</option>
-                <option>Unit rujukan fiktif</option>
+                <option>Unit rujukan</option>
               </select>
             </label>
             <label>

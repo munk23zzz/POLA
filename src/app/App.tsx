@@ -6,7 +6,7 @@ import { Check } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { AdminHeader } from "./layouts/AdminLayout";
-import { UserFooter, UserHeader } from "./layouts/UserLayout";
+import { PortalSidebar, UserFooter, UserHeader } from "./layouts/UserLayout";
 import { useAppController } from "./providers/AppProviders";
 import { AppRouter } from "./router";
 export function App() {
@@ -35,12 +35,25 @@ export function App() {
       setAnimateRoute(true);
     }
   }, [location.pathname]);
+  const isChat = location.pathname.startsWith("/user/chat");
+  const isHome = location.pathname === "/user" || location.pathname === "/user/";
+  const showSidebar = !isStaff && !neutral && !isChat && !isHome;
+  const content = (
+    <main
+      id="main"
+      tabIndex={-1}
+      key={location.pathname}
+      className={animateRoute ? classes("route-transition") : undefined}
+    >
+      <AppRouter />
+    </main>
+  );
   return (
     <>
       <a className={classes("skip")} href="#main">
         Lewati ke konten
       </a>
-      {!neutral && !isStaff && (
+      {isHome && !neutral && (
         <UserHeader
           access={access}
           lock={lock}
@@ -50,20 +63,25 @@ export function App() {
         />
       )}
       {isStaff && <AdminHeader />}
-      <main
-        id="main"
-        tabIndex={-1}
-        key={location.pathname}
-        className={animateRoute ? classes("route-transition") : undefined}
-      >
-        <AppRouter />
-      </main>
-      {!neutral && !isStaff && <UserFooter />}
+      {showSidebar ? (
+        <div className={classes("portal-shell")}>
+          <PortalSidebar access={access} lock={lock} exit={exit} />
+          <div className={classes("portal-content")}>
+            {content}
+            <UserFooter />
+          </div>
+        </div>
+      ) : (
+        <>
+          {content}
+          {isHome && !neutral && <UserFooter />}
+        </>
+      )}
       {confirm && (
-        <Modal title="Akhiri percakapan sementara?" close={() => setConfirm(false)}>
+        <Modal title="Akhiri percakapan?" close={() => setConfirm(false)}>
           <p>
-            Cerita dan lampiran pada sesi ini akan dilepas. Percakapan belum menjadi aduan
-            terdaftar.
+            Cerita dan lampiran dalam percakapan ini akan dilepas. Percakapan belum menjadi
+            aduan terdaftar.
           </p>
           <div className={classes("actions")}>
             <button

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { classes } from "@/shared/styles/classes";
+import logoMark from "@/assets/logo-mark.png";
 import { History, LockKeyhole, LogOut } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 
@@ -35,14 +36,9 @@ export function UserHeader({
         }
       }}
     >
-      <NavLink className={classes("logo")} to="/user" aria-label="pola. Demo — beranda">
-        <span className={classes("logo-symbol")}>
-          <i />
-          <i />
-          <i />
-        </span>
-        pola<span className={classes("logo-point")}>.</span>
-        <span className={classes("demo-brand")}>Demo</span>
+      <NavLink className={classes("logo")} to="/user" aria-label="POLA — beranda">
+        <img className={classes("logo-mark")} src={logoMark} alt="" width={36} height={36} />
+        <span className={classes("logo-word")}>POLA</span>
       </NavLink>
       <button
         className={classes("mobile-menu-toggle")}
@@ -65,7 +61,6 @@ export function UserHeader({
       >
         <NavLink to="/user/cara-melapor">Cara melapor</NavLink>
         <NavLink to="/user/bantuan">Bantuan</NavLink>
-        <NavLink to="/user/personalisasi">Personalisasi</NavLink>
         <button
           className={classes("nav-history")}
           onClick={() => nav(access ? "/user/aduan/" + access : "/user/riwayat")}
@@ -89,23 +84,65 @@ export function UserHeader({
     </header>
   );
 }
+export function PortalSidebar({
+  access,
+  lock,
+  exit,
+}: {
+  access: string | null;
+  lock: () => void;
+  exit: () => void;
+}) {
+  const nav = useNavigate();
+  return (
+    <aside className={classes("portal-sidebar")} aria-label="Navigasi portal">
+      <NavLink className={classes("portal-brand")} to="/user" aria-label="POLA — beranda">
+        <img src={logoMark} alt="" width={30} height={30} />
+        <span>POLA</span>
+      </NavLink>
+      <nav className={classes("portal-nav")} aria-label="Navigasi utama">
+        <NavLink to="/user/cara-melapor">Cara melapor</NavLink>
+        <NavLink to="/user/bantuan">Bantuan</NavLink>
+        <button onClick={() => nav(access ? "/user/aduan/" + access : "/user/riwayat")}>
+          <History size={15} />
+          Riwayat
+        </button>
+      </nav>
+      <div className={classes("portal-sidebar-foot")}>
+        {access && (
+          <button onClick={lock}>
+            <LockKeyhole size={15} />
+            Kunci riwayat
+          </button>
+        )}
+        <button className={classes("portal-exit")} onClick={exit}>
+          <LogOut size={15} />
+          Keluar Cepat
+        </button>
+        <small>Bukan layanan darurat.</small>
+      </div>
+    </aside>
+  );
+}
 export function UserFooter() {
   return (
     <footer className={classes("footer v3-footer")}>
       <div className={classes("footer-inner")}>
         <div className={classes("footer-brand")}>
           <span className={classes("footer-wordmark")}>
-            <span className={classes("footer-mark")} aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            pola<span className={classes("footer-dot")}>.</span>
+            <img
+              className={classes("footer-mark")}
+              src={logoMark}
+              alt=""
+              width={24}
+              height={24}
+            />
+            POLA
           </span>
           <p className={classes("footer-tagline")}>Ruang cerita, langkah berarti.</p>
           <p className={classes("footer-note")}>
-            Halaman ini adalah prototipe untuk demo. Tidak ada aduan yang benar-benar
-            diteruskan.
+            POLA membantu pelapor menyampaikan cerita dan mengikuti tindak lanjut
+dengan kendali atas data mereka.
           </p>
         </div>
         <nav className={classes("footer-col")} aria-label="Mulai">
@@ -118,17 +155,11 @@ export function UserFooter() {
           <h2>Pelajari</h2>
           <NavLink to="/user/cara-melapor">Cara melapor</NavLink>
           <NavLink to="/user/bantuan">Bantuan &amp; privasi</NavLink>
-          <NavLink to="/user/personalisasi">Personalisasi</NavLink>
-        </nav>
-        <nav className={classes("footer-col")} aria-label="Peninjau">
-          <h2>Peninjau</h2>
-          <NavLink to="/admin">Coba ruang petugas</NavLink>
-          <NavLink to="/user/informasi-umum">Halaman netral</NavLink>
-        </nav>
+          </nav>
       </div>
       <div className={classes("footer-meta")}>
-        <p>Prototipe. Data sintetis. Bukan layanan darurat.</p>
-        <p>Demo kompetisi, 2026.</p>
+        <p>Bukan layanan darurat.</p>
+        <p>© 2026 POLA.</p>
       </div>
     </footer>
   );

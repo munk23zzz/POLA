@@ -76,6 +76,14 @@ export function FindingsPage() {
                 ? "Kutipan mendukung bahwa pelapor menyampaikan kunjungan. Kejadian dan identitas pihak belum diverifikasi."
                 : "Tidak ada keterangan pukul 20.00 di narasi. Klaim ini harus direvisi atau ditolak."}
             </p>
+            <div className={s.controls}>
+              <Link className={s.action} to="/admin/aduan/POLA-2026">
+                Buka narasi N-001
+              </Link>
+              <Link className={s.action} to="/admin/aduan/POLA-2026/bukti">
+                Buka E-001 v1
+              </Link>
+            </div>
             {f.version !== w.sourceVersion && (
               <p className={s.error}>
                 Versi sumber berubah. Klaim perlu diperiksa ulang.
@@ -101,15 +109,15 @@ export function FindingsPage() {
               onClick={() => {
                 w.setSourceVersion((v) => v + 1);
                 w.log(
-                  "Versi sumber sintetis ditambahkan",
+                  "Versi sumber baru ditambahkan",
                   "N-001: klaim versi sebelumnya perlu review ulang",
                 );
               }}
             >
-              Simulasikan versi sumber baru
+              Tambahkan versi sumber baru
             </button>
             <p className={s.source}>
-              Demo perubahan versi; tidak menimpa kutipan atau menerima ulang klaim secara
+              Perubahan versi tidak menimpa kutipan atau menerima ulang klaim secara
               otomatis.
             </p>
             <button
@@ -185,7 +193,7 @@ export function FindingsPage() {
               Penerimaan dinonaktifkan: dukungan tidak memadai atau versi sumber berubah.
             </p>
           )}
-          <Link className={s.action} to="/admin/aduan/POLA-DEMO-2026">
+          <Link className={s.action} to="/admin/aduan/POLA-2026">
             Buka konteks SYN-001
           </Link>
         </aside>
@@ -213,7 +221,7 @@ export function IntelligencePage() {
     <div className={s.page}>
       <PageHeading
         title="Intelijen agregat"
-        description="Pembacaan agregat pada data lingkungan ini. Indikasi berulang membantu menyusun pertanyaan; tidak menetapkan penyebab atau menilai individu."
+        description="Pembacaan agregat pada data layanan ini. Indikasi berulang membantu menyusun pertanyaan; tidak menetapkan penyebab atau menilai individu."
       />
       <label>
         Batch analisis
@@ -223,12 +231,12 @@ export function IntelligencePage() {
           <option>Kelompok kecil</option>
         </select>
       </label>
-      {!rows ? (
+      {!rows || rows.every((row) => row.count === null) ? (
         <div className={s.empty}>
           <ShieldCheck size={34} />
           <h2>Rincian kelompok ditahan</h2>
           <p>
-            Batch berada di bawah ambang minimum 5 aduan. Tidak ada grafik atau rincian
+            Batch atau salah satu kelompok berada di bawah ambang minimum 5 aduan. Total dan kelompok lain juga ditahan agar jumlah kecil tidak dapat dihitung balik. Tidak ada grafik atau rincian
             kelompok yang ditampilkan.
           </p>
         </div>

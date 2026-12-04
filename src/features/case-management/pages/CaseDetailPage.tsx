@@ -1,12 +1,9 @@
 import { useParams } from "react-router-dom";
-import ui from "@/features/administration/Workspace.module.css";
 import { type Complaint } from "@/entities/complaint/model/types";
-import { Badge } from "@/entities/complaint/ui/ComplaintStatusBadge";
 import { classes } from "@/shared/styles/classes";
-import { AlertCircle, ArrowLeft, CheckCircle2, CircleDot, Clock3, TriangleAlert } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
-import { useSessionState } from "@/app/providers/SessionProvider";
+import { CaseHeader } from "../components/CaseHeader";
 import { AuditTimeline } from "../components/AuditTimeline";
 import { CaseActionPanel } from "../components/CaseActionPanel";
 import { CaseNarrative } from "../components/CaseNarrative";
@@ -19,56 +16,19 @@ export function CaseDetail({
   c: Complaint;
   update: (c: Complaint) => void;
 }) {
-  const { role } = useSessionState();
   const { section } = useParams();
   const [tab, setTab] = useState(section === "bukti" ? "Bukti" : "Ringkasan");
   return (
     <div className={classes("staff-detail")}>
-      <NavLink className={classes("staff-back")} to="/admin">
-        <ArrowLeft size={16} />
-        Kembali ke antrean
-      </NavLink>
-      <header className={classes("staff-case-heading")}>
-        <div>
-          <p>Detail aduan</p>
-          <h1>{c.reference}</h1>
-          <span className={classes("staff-case-excerpt")}>{c.draft.story}</span>
-          <span>Ditangani oleh {c.assignee ?? "Nadia"} · Petugas</span>
-        </div>
-        <span className={classes("staff-status-line")}>
-          {c.status === "Perlu dilengkapi" ? (
-            <TriangleAlert size={15} />
-          ) : c.status === "Ditutup" ? (
-            <CheckCircle2 size={15} />
-          ) : c.status === "Diterima" ? (
-            <Clock3 size={15} />
-          ) : (
-            <CircleDot size={15} />
-          )}
-          <Badge status={c.status} />
-        </span>
-      </header>
-      <nav className={ui.caseTabs} aria-label="Alur pemeriksaan">
-        <NavLink to={"/admin/aduan/" + c.reference} end>
-          Review aduan
-        </NavLink>
-        <NavLink to={"/admin/aduan/" + c.reference + "/bukti"}>Verifikasi bukti</NavLink>
-        <NavLink to={"/admin/aduan/" + c.reference + "/analisis"}>Analisis kasus</NavLink>
-        {(c.reference === "POLA-DEMO-2026" && role === "supervisor") && (
-          <NavLink to={"/admin/aduan/" + c.reference + "/temuan"}>Temuan SYN-001</NavLink>
-        )}
-        <NavLink to={"/admin/aduan/" + c.reference + "/tindak-lanjut"}>
-          Tindak lanjut
-        </NavLink>
-      </nav>
+      <CaseHeader c={c} />
       <div className={classes("staff-detail-grid")}>
         <div className={classes("staff-document")}>
           <div className={classes("staff-case-note")}>
             <AlertCircle size={19} />
             <p>
-              <strong>Periksa konteks sebelum mengambil langkah.</strong> Informasi yang
+              <strong>Perlu ditinjau petugas.</strong> {c.reference === "POLA-2026" && "Sumber: narasi N-001 menyebut pesan ancaman; waktu belum diketahui."} Tidak ada petugas nyata yang diberi tahu. Informasi yang
               belum diketahui bukan penilaian atas kebenaran laporan. Tidak ada
-              klasifikasi risiko otomatis di lingkungan ini.
+              klasifikasi risiko otomatis pada layanan ini.
             </p>
           </div>
           <div className={classes("staff-tabs")} role="group" aria-label="Bagian detail aduan">

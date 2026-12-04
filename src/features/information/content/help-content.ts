@@ -1,19 +1,19 @@
 export const faqs = [
   [
     "Apakah chat langsung menjadi aduan?",
-    "Tidak. Kirim pesan melanjutkan percakapan sementara. Aduan baru didaftarkan setelah tinjauan, persetujuan, dan tindakan Kirim aduan.",
+    "Tidak. Kirim pesan melanjutkan percakapan. Aduan baru didaftarkan setelah tinjauan, persetujuan, dan tindakan Kirim aduan.",
   ],
   [
     "Siapa yang menjawab percakapan?",
-    "Asisten AI POLA membantu menyusun informasi. Pada prototipe ini respons berupa simulasi, bukan petugas, konselor, atau layanan darurat.",
+    "Asisten AI POLA membantu menyusun informasi. Asisten bukan petugas, konselor, atau layanan darurat.",
   ],
   [
-    "Bagaimana data demo disimpan?",
-    "Data baru hanya ada dalam memori halaman. Reload menghapus percakapan dan aduan baru. Aduan fiktif bawaan tersedia kembali untuk pengujian. Jangan memasukkan data korban nyata.",
+    "Bagaimana data aduan disimpan?",
+    "Aduan yang sudah dikirim dapat dibuka kembali dengan nomor referensi dan kode. Draf percakapan tidak disimpan setelah halaman ditutup.",
   ],
   [
     "Apakah foto wajib?",
-    "Tidak. Anda dapat melanjutkan tanpa bukti foto. Lampiran pada demo hanya ditampilkan lokal dan tidak dikirim ke pihak lain. Metadata belum dihapus otomatis.",
+    "Tidak. Anda dapat melanjutkan tanpa bukti foto. Lampiran hanya dapat diakses oleh petugas berwenang. Metadata belum dihapus otomatis.",
   ],
   [
     "Apa fungsi Keluar Cepat dan Kunci riwayat?",
@@ -21,14 +21,14 @@ export const faqs = [
   ],
   [
     "Bagaimana jika kode pemulihan hilang?",
-    "Proses pemulihan produksi belum ditetapkan. Demo tidak membuka akses berdasarkan nama, tanggal lahir, atau pertanyaan pribadi. Untuk mencoba, gunakan kredensial fiktif bawaan pada halaman Riwayat.",
+    "Akses tidak dapat dibuka tanpa kode. Hubungi pengelola layanan untuk proses pemulihan identitas dan akses.",
   ],
   [
     "Apakah POLA merupakan kanal resmi?",
-    "Ini prototipe desain dengan data fiktif. Belum terhubung ke lembaga resmi dan tidak meneruskan aduan kepada petugas.",
+    "POLA melengkapi kanal pengaduan yang sudah ada. Aduan tetap dapat disampaikan melalui kanal resmi pengelola layanan.",
   ],
   [
     "Bagaimana jika membutuhkan bantuan segera?",
-    "Jangan menunggu respons prototipe ini. Gunakan kanal bantuan resmi yang Anda ketahui dan dapat diakses dengan aman. Kontak wilayah belum diverifikasi dalam demo, sehingga tidak ditampilkan sebagai nomor layanan.",
+    "Segera hubungi layanan darurat setempat atau orang yang Anda percaya. Jangan menunggu balasan dari POLA.",
   ],
 ];

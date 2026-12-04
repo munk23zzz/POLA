@@ -1,0 +1,73 @@
+
+> pola@1.0.0 test:e2e
+> playwright test
+
+
+Running 36 tests using 1 worker
+
+  ✓   1 tests/chat-width.spec.ts:12:3 › chat column stays readable at 1920 (432ms)
+  ✓   2 tests/chat-width.spec.ts:12:3 › chat column stays readable at 1600 (282ms)
+  ✓   3 tests/chat-width.spec.ts:12:3 › chat column stays readable at 1440 (285ms)
+  ✓   4 tests/chat-width.spec.ts:12:3 › chat column stays readable at 1280 (285ms)
+  ✓   5 tests/desktop-layout.spec.ts:8:3 › desktop 1280x720: beranda, formulir dan pelacakan utuh (2.0s)
+  ✓   6 tests/desktop-layout.spec.ts:8:3 › desktop 1440x900: beranda, formulir dan pelacakan utuh (2.3s)
+  ✓   7 tests/desktop-layout.spec.ts:8:3 › desktop 1920x1080: beranda, formulir dan pelacakan utuh (1.8s)
+  ✓   8 tests/motion.spec.ts:3:1 › motion respects reduced motion and keyboard, dialog remains usable (435ms)
+  ✓   9 tests/motion.spec.ts:26:1 › pointer dialog uses bounded feedback and can close immediately (729ms)
+  ✓  10 tests/pola.spec.ts:3:1 › chat sampai kirim, kunci, verifikasi dan kelengkapan (8.8s)
+  ✓  11 tests/pola.spec.ts:71:1 › form langsung, validasi, consent dan timeout (3.1s)
+  ✓  12 tests/pola.spec.ts:98:1 › riwayat terlindungi, keluar cepat dan back (919ms)
+  ✓  13 tests/pola.spec.ts:115:1 › desktop responsive, aksesibilitas, screenshot (4.0s)
+  ✓  14 tests/pola.spec.ts:146:1 › foto opsional, hapus preview, respons gagal dan keluar saat dialog (3.3s)
+  ✓  15 tests/pola.spec.ts:185:1 › tinjauan dapat diperbaiki dan kelengkapan diperiksa aksesibilitas (5.4s)
+  ✓  16 tests/pola.spec.ts:213:1 › chat fullscreen menjaga composer di viewport pada layar desktop (5.8s)
+  ✓  17 tests/proposal.spec.ts:2:1 › proposal: cerita parsial tanpa identitas dan transkrip, status sesuai tindakan (3.4s)
+  ✓  18 tests/proposal.spec.ts:19:1 › layar sempit dan desktop pendek tidak overflow (1.5s)
+  ✓  19 tests/staff.spec.ts:20:1 › petugas ke pelapor: review, permintaan spesifik, jawaban, tindak lanjut dan tutup (3.8s)
+  ✓  20 tests/staff.spec.ts:84:1 › antrean: cari, filter kosong, validasi, logout dan aksesibilitas (1.4s)
+  ✓  21 tests/staff.spec.ts:105:1 › layout dashboard dan detail responsif (3.4s)
+  ✓  22 tests/staff.spec.ts:137:1 › URL dan shell admin terpisah dari portal user (458ms)
+  ✓  23 tests/ux-audit.spec.ts:4:1 › mobile: menu publik, keyboard, akhir sesi dan composer terjangkau (1.1s)
+  ✓  24 tests/ux-audit.spec.ts:32:1 › cerita singkat tetap masuk review; pertanyaan dapat dilewati (2.5s)
+  ✓  25 tests/ux-audit.spec.ts:46:1 › tabs pelacakan menggunakan keyboard dan error formulir mendapat fokus (789ms)
+  ✓  26 tests/ux-audit.spec.ts:64:1 › admin menunjukkan batas tindakan sesuai status (1.3s)
+  ✓  27 tests/ux-audit.spec.ts:81:1 › smoke, aksesibilitas dan reflow lintas halaman (5.3s)
+  ✘  28 tests/v4-workspace.spec.ts:7:1 › supervisor assignment changes queue and technical role cannot view reports (6.0s)
+  ✓  29 tests/v4-workspace.spec.ts:29:1 › unsupported finding remains blocked and source change invalidates acceptance (1.1s)
+  ✓  30 tests/v4-workspace.spec.ts:53:1 › persona applies to chat without losing narrative (1.3s)
+  ✓  31 tests/v4-workspace.spec.ts:63:3 › workspace does not overflow at 320 (402ms)
+  ✓  32 tests/v4-workspace.spec.ts:63:3 › workspace does not overflow at 390 (391ms)
+  ✓  33 tests/v4-workspace.spec.ts:63:3 › workspace does not overflow at 768 (363ms)
+  ✓  34 tests/v4-workspace.spec.ts:63:3 › workspace does not overflow at 1280 (360ms)
+  ✓  35 tests/v4-workspace.spec.ts:63:3 › workspace does not overflow at 1440 (349ms)
+  ✓  36 tests/v4-workspace.spec.ts:63:3 › workspace does not overflow at 1920 (359ms)
+
+
+  1) tests/v4-workspace.spec.ts:7:1 › supervisor assignment changes queue and technical role cannot view reports 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Tidak ada aduan yang cocok')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Tidak ada aduan yang cocok') with timeout 5000ms
+      - waiting for getByText('Tidak ada aduan yang cocok')
+
+
+      19 |   await page.getByRole("link", { name: /Antrean aduan/ }).click();
+      20 |   await page.getByLabel("Cari aduan").fill("POLA-DEMO-2026-B");
+    > 21 |   await expect(page.getByText("Tidak ada aduan yang cocok")).toBeVisible();
+         |                                                              ^
+      22 |   await page.getByRole("button", { name: "Akhiri sesi" }).click();
+      23 |   await enter(page, "teknis");
+      24 |   await expect(
+        at /home/munk/Downloads/POLA-FRONTEND-V4/pola-desain-awal/tests/v4-workspace.spec.ts:21:62
+
+    Error Context: test-results/v4-workspace-supervisor-as-7e26e-al-role-cannot-view-reports/error-context.md
+
+  1 failed
+    tests/v4-workspace.spec.ts:7:1 › supervisor assignment changes queue and technical role cannot view reports 
+  35 passed (1.3m)

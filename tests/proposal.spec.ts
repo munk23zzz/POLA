@@ -3,7 +3,7 @@ test("proposal: cerita parsial tanpa identitas dan transkrip, status sesuai tind
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Coba cerita demo" }).click();
+  await page.getByRole("button", { name: "Coba cerita contoh" }).click();
   await page.getByRole("button", { name: "Tinjau aduan", exact: true }).click();
   await page.getByLabel("Saya telah memeriksa informasi", { exact: false }).check();
   await page.getByRole("button", { name: "Kirim aduan", exact: true }).click();
