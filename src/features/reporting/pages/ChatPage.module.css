@@ -357,37 +357,78 @@ body:has(.chat-layout) :global(#main) {
   line-height: 1.6;
 }
 
-.chat-input-area .composer-bottom {
+.chat-input-area .composer-bar {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
+  gap: 12px;
+  margin-top: 8px;
   flex-wrap: wrap;
 }
 
-.chat-input-area .composer-bottom > span {
+.chat-attachments {
+  max-width: 100%;
+}
+
+.chat-attachments summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-pill);
+  background: var(--surface-2);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.chat-attachments summary::-webkit-details-marker {
+  display: none;
+}
+
+.chat-attachments summary:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.chat-attachments[open] {
+  flex: 1 0 100%;
+}
+
+.chat-attachments[open] summary {
+  color: var(--brand);
+  border-color: color-mix(in srgb, var(--brand) 32%, var(--border-soft));
+}
+
+.chat-attachments .upload {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+}
+
+.composer-submit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.composer-hint {
   font-size: 12px;
+  line-height: 1.4;
   color: var(--ink-soft);
 }
 
-/* Hint nonaktif mendapat barisnya sendiri agar tidak menabrak tombol. */
-.chat-input-area .composer-bottom::before {
-  flex: 1 0 100%;
-  order: -1;
-  margin: 0 2px 2px;
-  white-space: normal;
-}
-
-.chat-input-area .composer-bottom > button {
-  min-height: 44px;
-  font-size: 13.5px;
+.composer-bar button[type="submit"] {
+  min-height: 40px;
   padding: 0 16px;
+  font-size: 13.5px;
   border-radius: var(--r-pill);
 }
 
-/* Tombol kirim nonaktif dijelaskan, bukan sekadar diredupkan: hint diganti
-   kalimat sebab, tombol tetap di kanan. */
-.chat-input-area .composer-bottom > button:disabled {
+.composer-bar button[type="submit"]:disabled {
   background: var(--surface-3) !important;
   color: var(--ink-soft) !important;
   border-color: var(--border-soft) !important;
@@ -395,33 +436,10 @@ body:has(.chat-layout) :global(#main) {
   cursor: not-allowed;
 }
 
-.chat-input-area .composer-bottom:has(> button:disabled) > span {
-  display: none;
-}
-
-.chat-input-area .composer-bottom:has(> button:disabled)::before {
-  content: "Tulis pesan dulu untuk mengirim";
-  flex: 1 0 100%;
-  order: -1;
-  margin: 0 2px 4px;
-  font-size: 12px;
-  color: var(--ink-soft);
-}
-
-.chat-composer-tools {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-  margin-top: 10px;
-  color: var(--ink-soft);
-  font-size: 11.5px;
-  line-height: 1.6;
-}
-
-.chat-composer-tools > span {
-  text-align: right;
-  padding-top: 3px;
+@media (max-width: 720px) {
+  .composer-hint {
+    display: none;
+  }
 }
 
 /* Keadaan memuat: satu baris tenang, bukan animasi berulang. */
@@ -619,4 +637,14 @@ body:has(.chat-layout) :global(#main) {
   max-width: 120px;
   text-align: right;
   line-height: 1.35;
+}
+
+/* Saat panel lampiran terbuka, baris kirim turun ke bawah panel agar
+   tidak berdesakan dengan tombol tambah foto. */
+.chat-input-area .composer-bar:has(.chat-attachments[open]) .composer-submit {
+  flex: 1 0 100%;
+  justify-content: flex-end;
+  margin-left: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
 }

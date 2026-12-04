@@ -315,20 +315,26 @@ export function Chat({
                 }
               }}
             />
-            <div className={classes("composer-tools")}>
+            <div className={classes("composer-bar")}>
               <details className={classes("chat-attachments")}>
                 <summary>
-                  <ImagePlus size={16} />
+                  <ImagePlus size={15} />
                   Lampiran foto {draft.photos.length > 0 && `(${draft.photos.length})`}
                 </summary>
                 <Upload draft={draft} setDraft={setDraft} />
               </details>
-            </div>
-            <div className={classes("composer-bottom")}>
-              <span>Enter kirim · Shift + Enter baris baru</span>
-              <button className={classes("primary")} disabled={!text.trim() || busy}>
-                Kirim pesan <ArrowUp size={17} />
-              </button>
+              <div className={classes("composer-submit")}>
+                <span className={classes("composer-hint")}>
+                  {busy
+                    ? "Tunggu balasan sebelum mengirim lagi."
+                    : text.trim()
+                      ? "Enter kirim · Shift + Enter baris baru"
+                      : "Tulis pesan dulu untuk mengirim."}
+                </span>
+                <button className={classes("primary")} disabled={!text.trim() || busy}>
+                  Kirim pesan <ArrowUp size={17} />
+                </button>
+              </div>
             </div>
           </form>
           <p className={classes("composer-note")}>
