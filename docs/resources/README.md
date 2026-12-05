@@ -1,5 +1,7 @@
 # Resource utama POLA
 
+> **Pembaruan 4 Desember 2026.** Rujukan peran, rute staf dan hasil uji di bawah mencatat versi sebelum migrasi. Untuk keputusan akses aktif dan bukti yang masih perlu dikumpulkan, gunakan [panduan Pelapor + Petugas](../DUA-PERAN.md).
+
 Ditetapkan pada 3 Desember 2026 atas permintaan pengguna. Penyimpanan ini berlaku untuk folder proyek ini; bukan klaim ingatan permanen di luar workspace.
 
 ## Sumber utama

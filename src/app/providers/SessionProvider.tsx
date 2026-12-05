@@ -1,4 +1,5 @@
 import type { DemoRole } from "@/entities/complaint/model/workspace";
+import { readStaffSession, writeStaffSession } from "./staff-session";
 import {
   createContext,
   useContext,
@@ -15,29 +16,11 @@ function useSession() {
     document.documentElement.dataset.reduceMotion = String(reduceMotion);
   }, [reduceMotion]);
   const [persona, setPersona] = useState("Standar");
-  // Sesi demo staf bertahan saat halaman dimuat ulang (demo, bukan auth nyata).
-  const [staffEnabled, setStaffEnabled] = useState(
-    () => sessionStorage.getItem("pola-staff") === "1",
-  );
+  const [staffEnabled, setStaffEnabled] = useState(() => readStaffSession());
   useEffect(() => {
-    try {
-      if (staffEnabled) sessionStorage.setItem("pola-staff", "1");
-      else sessionStorage.removeItem("pola-staff");
-    } catch {
-      /* diabaikan */
-    }
+    writeStaffSession(staffEnabled);
   }, [staffEnabled]);
-
-  const [role, setRole] = useState<DemoRole>(
-    () => (sessionStorage.getItem("pola-staff-role") as DemoRole) || "petugas",
-  );
-  useEffect(() => {
-    try {
-      if (staffEnabled) sessionStorage.setItem("pola-staff-role", role);
-    } catch {
-      /* diabaikan */
-    }
-  }, [role, staffEnabled]);
+  const role: DemoRole = staffEnabled ? "petugas" : "user";
   const [access, setAccess] = useState<string | null>(null);
   const { setReceived } = useDemoStore();
   const nav = useNavigate();
@@ -71,7 +54,6 @@ function useSession() {
   }, [access, nav, setReceived]);
   return {
     role,
-    setRole,
     reduceMotion,
     setReduceMotion,
     persona,

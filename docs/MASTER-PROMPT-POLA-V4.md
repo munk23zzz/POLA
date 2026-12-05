@@ -1,5 +1,7 @@
 # Master prompt POLA V4 — frontend user dan admin
 
+> **Pembaruan 4 Desember 2026.** Rujukan peran, rute staf dan hasil uji di bawah mencatat versi sebelum migrasi. Untuk keputusan akses aktif dan bukti yang masih perlu dikumpulkan, gunakan [panduan Pelapor + Petugas](DUA-PERAN.md).
+
 Versi 1 · 3 Desember 2026. Dokumen ini adalah instruksi pembangunan frontend mendatang, bukan klaim bahwa seluruh fitur telah dibuat. Salin mulai bagian “Instruksi untuk agen” sampai akhir, sertakan proposal V4 dan repository jika tersedia.
 
 ## Instruksi untuk agen

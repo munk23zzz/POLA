@@ -1,3 +1,4 @@
+import { staffAliasTarget } from "./staff-routes";
 import { questions } from "@/demo/conversation-script";
 import { fresh } from "@/entities/complaint/model/draft";
 import { Staff } from "@/features/case-management/pages/CaseQueuePage";
@@ -13,7 +14,14 @@ import { Recovery } from "@/features/tracking/pages/RecoveryPage";
 import { Supplement } from "@/features/tracking/pages/SupplementPage";
 import { classes } from "@/shared/styles/classes";
 import { Simple } from "@/shared/ui/EmptyState";
-import { Link, Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
+import {
+  Link,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
 
 import { useAppController } from "./providers/AppProviders";
 export function AppRouter() {
@@ -38,35 +46,32 @@ export function AppRouter() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/user" replace />} />
+      <Route path="/admin/*" element={<Navigate to={staffAliasTarget(loc)} replace />} />
       <Route
         path="/petugas/*"
-        element={<Navigate to={loc.pathname.replace(/^\/petugas/, "/admin")} replace />}
-      />
-      <Route
-        path="/admin/*"
         element={
           <Simple
-            title="Halaman admin tidak ditemukan"
+            title="Halaman petugas tidak ditemukan"
             text="Kembali ke antrean untuk melanjutkan penanganan aduan."
-            action="Ke dashboard admin"
-            to="/admin"
+            action="Ke antrean petugas"
+            to="/petugas"
           />
         }
       />
 
       {[
-        "/admin",
-        "/admin/masuk",
-        "/admin/aduan/:reference",
-        "/admin/aduan/:reference/:section",
-        "/admin/penugasan",
-        "/admin/eskalasi",
-        "/admin/audit",
-        "/admin/sop",
-        "/admin/pengguna",
-        "/admin/pengaturan",
-        "/admin/intelijen",
-        "/admin/temuan",
+        "/petugas",
+        "/petugas/masuk",
+        "/petugas/aduan/:reference",
+        "/petugas/aduan/:reference/:section",
+        "/petugas/penugasan",
+        "/petugas/eskalasi",
+        "/petugas/audit",
+        "/petugas/sop",
+        "/petugas/pengguna",
+        "/petugas/pengaturan",
+        "/petugas/intelijen",
+        "/petugas/temuan",
       ].map((path) => (
         <Route
           key={path}
@@ -78,7 +83,7 @@ export function AppRouter() {
               enter={() => setStaffEnabled(true)}
               leave={() => {
                 setStaffEnabled(false);
-                nav("/admin");
+                nav("/petugas");
               }}
               update={(c) =>
                 setReports((rs) => rs.map((r) => (r.reference === c.reference ? c : r)))
@@ -126,7 +131,11 @@ export function AppRouter() {
             <Receipt report={received} notify={notify} />
           ) : (
             <Navigate
-              to={sessionStorage.getItem("pola-expired") ? "/user/sesi-berakhir" : "/user/riwayat"}
+              to={
+                sessionStorage.getItem("pola-expired")
+                  ? "/user/sesi-berakhir"
+                  : "/user/riwayat"
+              }
               replace
             />
           )
@@ -151,7 +160,11 @@ export function AppRouter() {
             <Detail report={current} />
           ) : (
             <Navigate
-              to={sessionStorage.getItem("pola-expired") ? "/user/sesi-berakhir" : "/user/riwayat"}
+              to={
+                sessionStorage.getItem("pola-expired")
+                  ? "/user/sesi-berakhir"
+                  : "/user/riwayat"
+              }
               replace
             />
           )
@@ -171,7 +184,11 @@ export function AppRouter() {
             />
           ) : (
             <Navigate
-              to={sessionStorage.getItem("pola-expired") ? "/user/sesi-berakhir" : "/user/riwayat"}
+              to={
+                sessionStorage.getItem("pola-expired")
+                  ? "/user/sesi-berakhir"
+                  : "/user/riwayat"
+              }
               replace
             />
           )

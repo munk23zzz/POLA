@@ -71,11 +71,8 @@ export function Receipt({
       >
         Lihat status aduan <ArrowRight size={17} />
       </button>
-      <button className={classes("text-button")} onClick={() => nav("/admin")}>
-        Lihat aduan ini di ruang petugas <ArrowRight size={15} />
-      </button>
       <p className={classes("demo-caption")}>
-        Simpan kode akses Anda. Status dapat dibuka kembali dengan nomor referensi dan kode.
+        Gunakan nomor referensi dan kode untuk membuka status kembali pada browser yang sama.
       </p>
     </div>
   );

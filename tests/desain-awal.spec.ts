@@ -1,21 +1,14 @@
+import { spaRoute } from "./spa-route";
+import { SCREENS } from "./qa-env";
 import { test, expect, type Page } from "@playwright/test";
-const SCREENS = "docs/qa-desain-awal/screens";
-async function enter(page: Page, role = "petugas") {
-  if (page.url() === "about:blank") await page.goto("/admin");
-  // Navigasi SPA: memuat ulang /admin mengosongkan store demo, sehingga aduan
-  // yang baru dikirim tidak lagi terlihat oleh petugas.
-  if (!(await page.getByLabel("Pilih peran").count())) {
-    await page.evaluate(() => {
-      history.pushState({}, "", "/admin");
-      window.dispatchEvent(new PopStateEvent("popstate"));
-    });
-    await page.waitForTimeout(200);
-  }
-  const select = page.getByLabel("Pilih peran");
-  if (await select.count()) {
-    await select.selectOption(role);
-    await page.getByRole("button", { name: /Masuk sebagai/ }).click();
-  }
+async function enter(page: Page) {
+  if (page.url() === "about:blank") await page.goto("/petugas");
+  else await spaRoute(page, "/petugas");
+  const gate = page.getByRole("button", { name: "Masuk ke ruang petugas", exact: true });
+  const queue = page.getByLabel("Cari aduan");
+  await expect(gate.or(queue)).toBeVisible();
+  if (await gate.isVisible()) await gate.click();
+  await expect(queue).toBeVisible();
 }
 async function openFixture(page: Page, reference = "POLA-2026") {
   await page.evaluate((url) => {
@@ -87,7 +80,7 @@ test("tinjauan: waktu belum diketahui, persetujuan wajib, kirim ganda tidak meng
   ).toBeVisible();
   const ref = await page.locator(".credential-card strong").innerText();
   await page.screenshot({ path: `${SCREENS}/receipt-1440.png`, fullPage: true });
-  await enter(page, "supervisor");
+  await enter(page);
   await page.getByLabel("Cari aduan").fill(ref);
   await expect(page.locator("tbody tr")).toHaveCount(1);
 });
@@ -125,7 +118,7 @@ test("setelah keluar cepat dan reload, cerita baru tidak muncul lagi lewat Back"
 test("petugas: header kasus tetap saat pindah bagian, alasan dan batas ditampilkan", async ({
   page,
 }) => {
-  await enter(page, "petugas");
+  await enter(page);
   await page.getByRole("link", { name: "Tinjau POLA-2026", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "POLA-2026", exact: true }),
@@ -142,29 +135,28 @@ test("petugas: header kasus tetap saat pindah bagian, alasan dan batas ditampilk
   await expect(
     page.getByText("N-001 v1 · Keterangan pelapor, belum diverifikasi"),
   ).toBeVisible();
-  await page.screenshot({ path: `${SCREENS}/admin-analysis-1440.png`, fullPage: true });
+  await page.screenshot({ path: `${SCREENS}/petugas-analysis-1440.png`, fullPage: true });
   await page.getByRole("link", { name: "Review aduan", exact: true }).click();
   await page.screenshot({
-    path: `${SCREENS}/admin-case-syn001-1440.png`,
+    path: `${SCREENS}/petugas-case-syn001-1440.png`,
     fullPage: true,
   });
 });
-test("admin teknis tidak melihat cuplikan kasus walau membuka URL langsung", async ({
-  page,
-}) => {
-  await enter(page, "teknis");
-  await page.evaluate(() => {
-    history.pushState({}, "", "/admin/aduan/POLA-2026");
-    window.dispatchEvent(new PopStateEvent("popstate"));
-  });
-  await expect(page.getByRole("heading", { name: "Akses dibatasi" })).toBeVisible();
-  await expect(page.locator("body")).not.toContainText("Mantan suami");
-  await page.screenshot({ path: `${SCREENS}/admin-teknis-forbidden-1440.png` });
+test("rute teknis dinonaktifkan juga untuk Petugas", async ({ page }) => {
+  await enter(page);
+  for (const prefix of ["/admin", "/petugas"]) {
+    for (const path of ["pengguna", "pengaturan"]) {
+      await page.goto(`${prefix}/${path}`);
+      await expect(page.getByRole("heading", {name: /tidak tersedia/i})).toBeVisible();
+      await expect(page.getByRole("heading", {name: /^(Pengguna|Pengaturan)$/i})).toHaveCount(0);
+      await expect(page.locator("body")).not.toContainText("Mantan suami");
+    }
+  }
 });
 test("agregat: kelompok kecil menahan total dan tabel, tanpa pola berbeda dari data ditahan", async ({
   page,
 }) => {
-  await enter(page, "supervisor");
+  await enter(page);
   await page.getByRole("link", { name: "Intelijen agregat" }).click();
   await page.getByLabel("Batch analisis").selectOption("Kelompok kecil");
   await expect(
@@ -173,7 +165,7 @@ test("agregat: kelompok kecil menahan total dan tabel, tanpa pola berbeda dari d
   await expect(page.getByText(/tidak dapat dihitung balik/)).toBeVisible();
   await expect(page.locator("table")).toHaveCount(0);
   await page.screenshot({
-    path: `${SCREENS}/admin-agregat-ditahan-1440.png`,
+    path: `${SCREENS}/petugas-agregat-ditahan-1440.png`,
     fullPage: true,
   });
   await page.getByLabel("Batch analisis").selectOption("Tanpa pola");
@@ -186,7 +178,7 @@ test("agregat: kelompok kecil menahan total dan tabel, tanpa pola berbeda dari d
   await page.getByLabel("Batch analisis").selectOption("Semua");
   await expect(page.getByText(/Penjelasan alternatif/)).toBeVisible();
   await page.screenshot({
-    path: `${SCREENS}/admin-agregat-semua-1440.png`,
+    path: `${SCREENS}/petugas-agregat-semua-1440.png`,
     fullPage: true,
   });
 });
@@ -204,7 +196,7 @@ test("screenshot: beranda, chat, antrean pada lebar desktop dan ponsel", async (
     await page.goto("/user/chat");
     await page.getByRole("button", { name: "Mulai bercerita" }).click();
     await page.screenshot({ path: `${SCREENS}/chat-${w}.png` });
-    await enter(page, "petugas");
+    await enter(page);
     await page.screenshot({ path: `${SCREENS}/queue-${w}.png`, fullPage: true });
   }
   for (const [w, h] of [
@@ -239,7 +231,7 @@ test("nada respons sintetis tidak menampilkan label emosi atau skor", async ({ p
 test("temuan SYN-001: kutipan, versi, tautan sumber dan klaim tanpa dukungan ditahan", async ({
   page,
 }) => {
-  await enter(page, "supervisor");
+  await enter(page);
   await page.getByRole("link", { name: "Review temuan" }).click();
   await page.getByRole("button", { name: /F-002/ }).click();
   await expect(
@@ -251,12 +243,12 @@ test("temuan SYN-001: kutipan, versi, tautan sumber dan klaim tanpa dukungan dit
     page.getByRole("button", { name: "Terima untuk internal" }),
   ).toBeDisabled();
   await page.screenshot({
-    path: `${SCREENS}/admin-temuan-ditahan-1440.png`,
+    path: `${SCREENS}/petugas-temuan-ditahan-1440.png`,
     fullPage: true,
   });
 });
 
-test("struk menghubungkan aduan baru ke antrean petugas tanpa memuat ulang", async ({
+test("struk tanpa pintasan staf; antrean menemukan referensi setelah masuk", async ({
   page,
 }) => {
   await page.goto("/");
@@ -268,11 +260,9 @@ test("struk menghubungkan aduan baru ke antrean petugas tanpa memuat ulang", asy
     page.getByRole("heading", { name: "Aduan Anda telah diterima." }),
   ).toBeVisible();
   const ref = await page.locator(".credential-card strong").innerText();
-  await page
-    .getByRole("button", { name: /Lihat aduan ini di ruang petugas/ })
-    .click();
-  await page.getByLabel("Pilih peran").selectOption("petugas");
-  await page.getByRole("button", { name: /Masuk sebagai/ }).click();
+  await expect(page.locator('a[href*="/petugas"], a[href*="/admin"]')).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /ruang petugas/i })).toHaveCount(0);
+  await enter(page);
   await page.getByLabel("Cari aduan").fill(ref);
   await expect(page.getByRole("link", { name: "Tinjau " + ref, exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Tinjau " + ref, exact: true }).click();

@@ -522,6 +522,12 @@
     display: none;
   }
 
+  .hero-quiet,
+  .alternate-links button {
+    min-height: 44px;
+    align-items: center;
+  }
+
   .hero-split {
     grid-template-columns: 1fr;
     gap: clamp(28px, 5vw, 40px);
@@ -661,6 +667,12 @@
     min-height: 46px;
   }
 
+  .hero-quiet {
+    min-height: 44px;
+    padding-block: 10px;
+    align-items: center;
+  }
+
   .alternate-links {
     flex-direction: column;
     gap: 0;
@@ -668,7 +680,7 @@
   }
 
   .alternate-links button {
-    min-height: 42px;
+    min-height: 44px;
   }
 
   .hero-foot {

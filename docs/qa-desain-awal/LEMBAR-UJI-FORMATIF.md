@@ -42,8 +42,7 @@ menyampaikan kasus nyata.
 3. Siapa yang dapat membaca catatan internal petugas?
 4. Apakah demo ini menghubungi petugas atau layanan darurat?
 
-Jawaban benar: (1) belum; (2) aduan baru hilang dari sesi demo dan hanya
-fixture sintetis yang dapat dibuka; (3) hanya workspace petugas demo;
+Jawaban benar: (1) belum; (2) aduan yang sudah dikirim dapat dibuka kembali di browser yang sama dengan referensi dan kode; draf bukan aduan terkirim; (3) hanya workspace petugas demo;
 (4) tidak.
 
 ## Pelaporan

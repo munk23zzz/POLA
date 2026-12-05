@@ -279,26 +279,45 @@ body:has(.portal-shell) :global(#main) {
 }
 
 @media (max-width: 1023px) {
+  /* Ponsel: dokumen mengalir normal. Shell desktop yang mengunci #main
+     setinggi viewport membuat isi panjang (formulir, tinjauan, status)
+     melukis di bawah footer dan menutupi field terakhir. */
   .portal-shell {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     min-height: 100dvh;
   }
+  .portal-content {
+    min-height: auto;
+    flex: 1;
+  }
   .portal-sidebar {
-    position: static;
+    position: sticky;
+    top: 0;
+    z-index: 50;
     height: auto;
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px 10px;
-    padding: 8px 12px 10px;
+    gap: 2px 10px;
+    padding: calc(6px + env(safe-area-inset-top)) 14px 6px;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(14px) saturate(1.05);
     border-right: 0;
     border-bottom: 1px solid var(--hairline);
+    box-shadow: 0 8px 24px rgb(36 18 71 / 5%);
     overflow: visible;
+  }
+  @supports not (backdrop-filter: blur(2px)) {
+    .portal-sidebar {
+      background: var(--surface);
+    }
   }
   .portal-brand {
     order: 1;
     padding: 0;
+    min-height: 44px;
     font-size: 20px;
   }
   .portal-brand img {
@@ -311,6 +330,7 @@ body:has(.portal-shell) :global(#main) {
     flex-direction: row;
     gap: 2px;
     overflow-x: auto;
+    scroll-snap-type: x proximity;
     scrollbar-width: none;
   }
   .portal-nav::-webkit-scrollbar {
@@ -319,9 +339,11 @@ body:has(.portal-shell) :global(#main) {
   .portal-nav a,
   .portal-nav button {
     width: auto;
+    min-height: 44px;
+    padding: 10px 12px;
     white-space: nowrap;
-    font-size: 12.5px;
-    padding: 7px 8px;
+    font-size: 13.5px;
+    scroll-snap-align: start;
   }
   .portal-sidebar-foot {
     order: 2;
@@ -337,12 +359,13 @@ body:has(.portal-shell) :global(#main) {
     display: none;
   }
   .portal-sidebar-foot .portal-exit {
-    min-height: 36px;
-    padding: 6px 10px;
-    font-size: 12px;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 12.5px;
     width: auto;
   }
   body:has(.portal-shell) :global(#main) {
-    height: calc(100dvh - 105px);
+    height: auto;
+    min-height: 0;
   }
 }

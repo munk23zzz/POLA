@@ -62,6 +62,13 @@ export function ReportForm({
   useEffect(() => {
     setStep(urlStep);
   }, [urlStep]);
+  useEffect(() => {
+    /* Langkah baru dimulai dari atas dan fokus pindah ke judul langkah;
+       tanpa ini pengguna mendarat di panduan/kaki kartu setelah menekan
+       Lanjut dari bagian bawah formulir. */
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    document.getElementById("form-step-title")?.focus({ preventScroll: true });
+  }, [step]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   /* Ringkasan memakai nama field, bukan pesan galat, agar pesan yang sama
      tidak muncul dua kali di halaman. Pesan lengkap tetap di bawah field. */
@@ -106,6 +113,8 @@ export function ReportForm({
           {labels.map((s, i) => (
             <button
               key={s}
+              aria-label={`Langkah ${i + 1}: ${s}`}
+              aria-current={step === i ? "step" : undefined}
               className={classes(
                 [step === i ? "active" : "", i < step ? "is-done" : ""]
                   .filter(Boolean)
@@ -116,8 +125,10 @@ export function ReportForm({
               }}
               disabled={i > step}
             >
-              <span>{i < step ? <Check size={16} /> : i + 1}</span>
-              {s}
+              <span className={classes("step-number")} aria-hidden="true">
+                {i < step ? <Check size={16} /> : i + 1}
+              </span>
+              <span className={classes("step-name")}>{s}</span>
             </button>
           ))}
           <p>
@@ -154,7 +165,9 @@ export function ReportForm({
               <StepIcon size={22} />
             </span>
             <div>
-              <h2>{labels[step]}</h2>
+              <h2 id="form-step-title" tabIndex={-1}>
+                {labels[step]}
+              </h2>
               <p>{descriptions[step]}</p>
             </div>
           </header>

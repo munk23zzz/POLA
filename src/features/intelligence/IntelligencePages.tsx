@@ -1,3 +1,4 @@
+import { canUseStaffWorkspace } from "@/entities/complaint/model/workspace";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { GitBranch, ShieldCheck, FileSearch, AlertCircle, LockKeyhole } from "lucide-react";
@@ -19,12 +20,12 @@ export function FindingsPage() {
   const [reason, setReason] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-  if (role !== "supervisor") return <Forbidden />;
+  if (!canUseStaffWorkspace(role)) return <Forbidden />;
   if (!w.p2)
     return (
       <div className={s.page}>
         <h1>Modul P2 dinonaktifkan</h1>
-        <p>Admin teknis dapat mengaktifkannya melalui Pengaturan.</p>
+        <p>Modul ini belum tersedia dalam konfigurasi demo.</p>
       </div>
     );
   const f = w.findings.find((f) => f.id === selected)!;
@@ -77,10 +78,10 @@ export function FindingsPage() {
                 : "Tidak ada keterangan pukul 20.00 di narasi. Klaim ini harus direvisi atau ditolak."}
             </p>
             <div className={s.controls}>
-              <Link className={s.action} to="/admin/aduan/POLA-2026">
+              <Link className={s.action} to="/petugas/aduan/POLA-2026">
                 Buka narasi N-001
               </Link>
-              <Link className={s.action} to="/admin/aduan/POLA-2026/bukti">
+              <Link className={s.action} to="/petugas/aduan/POLA-2026/bukti">
                 Buka E-001 v1
               </Link>
             </div>
@@ -193,7 +194,7 @@ export function FindingsPage() {
               Penerimaan dinonaktifkan: dukungan tidak memadai atau versi sumber berubah.
             </p>
           )}
-          <Link className={s.action} to="/admin/aduan/POLA-2026">
+          <Link className={s.action} to="/petugas/aduan/POLA-2026">
             Buka konteks SYN-001
           </Link>
         </aside>
@@ -206,7 +207,7 @@ export function IntelligencePage() {
   const { role } = useSessionState();
   const { p2 } = useWorkspace();
   const [batch, setBatch] = useState("Semua");
-  if (role !== "supervisor") return <Forbidden />;
+  if (!canUseStaffWorkspace(role)) return <Forbidden />;
   if (!p2)
     return (
       <div className={s.page}>
@@ -328,7 +329,7 @@ export function IntelligencePage() {
                   Perbedaan kelengkapan awal, kapasitas petugas, dan waktu masuk aduan
                   dapat menghasilkan distribusi yang serupa.
                 </p>
-                <Link className={s.action} to="/admin/temuan">
+                <Link className={s.action} to="/petugas/temuan">
                   Buka meja review temuan
                 </Link>
               </section>

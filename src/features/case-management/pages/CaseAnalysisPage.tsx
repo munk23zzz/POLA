@@ -87,7 +87,7 @@ export function CaseAnalysis({ c }: { c: Complaint }) {
           </p>
         </aside>
       </div>
-      <Link className={s.action} to={"/admin/aduan/" + c.reference}>
+      <Link className={s.action} to={"/petugas/aduan/" + c.reference}>
         Kembali ke aduan
       </Link>
     </div>
@@ -178,7 +178,7 @@ export function FollowUpPage({ c }: { c: Complaint }) {
           )}
         </section>
       </div>
-      <Link className={s.action} to={"/admin/aduan/" + c.reference}>
+      <Link className={s.action} to={"/petugas/aduan/" + c.reference}>
         Kembali ke detail dan status
       </Link>
     </div>

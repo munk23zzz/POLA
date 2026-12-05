@@ -6,38 +6,26 @@ const axePath = require.resolve("axe-core/axe.min.js");
 
 const BASE = "http://127.0.0.1:5190";
 const routes = [
-  { path: "/admin", role: "petugas" },
-  { path: "/admin/aduan/POLA-DEMO-2026", role: "petugas" },
-  { path: "/admin/audit", role: "petugas" },
-  { path: "/admin/sop", role: "petugas" },
-  { path: "/admin/penugasan", role: "supervisor" },
-  { path: "/admin/eskalasi", role: "supervisor" },
-  { path: "/admin/intelijen", role: "supervisor" },
-  { path: "/admin/temuan", role: "supervisor" },
-  { path: "/admin/pengguna", role: "teknis" },
-  { path: "/admin/pengaturan", role: "teknis" },
+  "/petugas",
+  "/petugas/aduan/POLA-2026",
+  "/petugas/audit",
+  "/petugas/sop",
+  "/petugas/penugasan",
+  "/petugas/eskalasi",
+  "/petugas/intelijen",
+  "/petugas/temuan",
+  "/petugas/pengguna",
+  "/petugas/pengaturan",
 ];
 
 const browser = await chromium.launch({ args: ["--no-sandbox"] });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-await page.goto(BASE + "/admin/masuk", { waitUntil: "networkidle" });
-await page.evaluate(() => sessionStorage.setItem("pola-staff", "1"));
-await page.goto(BASE + "/admin", { waitUntil: "networkidle" });
-
-async function setRole(role) {
-  // Peran kini dipilih di gerbang masuk, bukan lewat pemilih di sidebar.
-  const leave = page.getByRole("button", { name: "Akhiri sesi" });
-  if (await leave.count()) await leave.click();
-  await page.getByLabel("Pilih peran demo").selectOption(role);
-  await page.getByRole("button", { name: /Masuk sebagai/ }).click();
-  await page.waitForTimeout(250);
-}
+await page.goto(BASE + "/petugas");
+await page.getByRole("button", {name:"Masuk ke ruang petugas"}).click();
 
 const out = [];
 for (const route of routes) {
-  await page.goto(BASE + "/admin", { waitUntil: "networkidle" });
-  await setRole(route.role);
-  await page.goto(BASE + route.path, { waitUntil: "networkidle" });
+  await page.goto(BASE + route, { waitUntil: "networkidle" });
   await page.waitForTimeout(400);
   await page.addScriptTag({ path: axePath });
   const result = await page.evaluate(async () => {
@@ -66,7 +54,7 @@ for (const route of routes) {
     }));
     overflows.push({ w, over: Math.max(0, m.scroll - m.client) });
   }
-  out.push({ path: route.path, ...result, overflows });
+  out.push({ path: route, ...result, overflows });
 }
 console.log(JSON.stringify(out, null, 1));
 await browser.close();

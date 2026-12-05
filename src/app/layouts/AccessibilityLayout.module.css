@@ -90,21 +90,30 @@
     padding: 8px 10px;
     min-height: 44px;
   }
+  .header .logo,
+  .header .quick-exit {
+    min-height: 44px;
+  }
 }
 
 @media (max-width: 767px) {
   .header {
-    position: relative;
+    position: sticky;
+    top: 0;
     gap: 8px;
-    padding: 0 14px;
-    height: 72px;
+    padding: calc(6px + env(safe-area-inset-top)) 14px 6px;
+    height: auto;
+    min-height: 60px;
   }
   .header .mobile-menu-toggle {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
     margin-left: auto;
-    font-size: 12px;
-    padding: 8px;
-    min-height: 40px;
+    font-size: 12.5px;
+    padding: 8px 12px;
+    min-height: 44px;
+    flex: none;
   }
   .header .public-nav {
     display: none;
@@ -112,17 +121,25 @@
   .header .public-nav.is-open {
     display: flex;
     position: absolute;
-    top: 71px;
+    top: 100%;
     left: 0;
     right: 0;
     z-index: 40;
-    padding: 16px;
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
     background: var(--surface);
     border-bottom: 1px solid var(--hairline);
     border-radius: 0 0 var(--r-card) var(--r-card);
     box-shadow: var(--shadow-card);
     flex-wrap: wrap;
-    gap: 18px;
+    gap: 4px 18px;
+  }
+  .header .public-nav.is-open > a,
+  .header .public-nav.is-open > button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 4px;
+    font-size: 14px;
   }
   .header .header-actions {
     margin-left: 0;
@@ -130,6 +147,7 @@
   }
   .header .logo {
     font-size: 26px;
+    min-height: 44px;
   }
   .header .logo-mark {
     width: 28px;
@@ -151,6 +169,8 @@
     font-size: 12px;
     padding: 8px 10px;
     gap: 5px;
+    min-height: 44px;
+    flex: none;
     white-space: nowrap;
   }
 
@@ -172,20 +192,37 @@
 }
 
 @media (max-width: 380px) {
-  /* Di bawah 380 px dua tombol teks tidak muat; keduanya jadi ikon 44px
-     dengan nama aksesibel tetap (teks tetap ada di DOM). */
+  /* Di bawah 380 px tetap tampilkan label: ikon keluar saja tidak cukup
+     menjelaskan tindakan keselamatan. Logo dipadatkan agar teks muat. */
+  .header {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+  .header .logo {
+    gap: 7px;
+  }
+  .header .logo-mark {
+    width: 24px;
+    height: 24px;
+  }
+  .header .logo-word {
+    font-size: 22px;
+  }
+  .header .mobile-menu-toggle {
+    padding-inline: 10px;
+  }
   .header .quick-exit {
-    font-size: 0;
-    gap: 0;
-    width: 44px;
+    font-size: 11px;
+    gap: 4px;
+    padding: 8px 9px;
     min-height: 44px;
-    padding: 0;
+    width: auto;
     justify-content: center;
   }
 
   .header .quick-exit svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
   }
 }
 
@@ -197,9 +234,9 @@
     margin-top: 7px;
   }
   .mobile-chat-actions button {
-    font-size: 11px;
-    min-height: 40px;
-    padding: 4px 10px;
+    font-size: 11.5px;
+    min-height: 44px;
+    padding: 6px 12px;
     border: 1px solid var(--border-strong);
     border-radius: 999px;
     color: var(--ink);
@@ -209,6 +246,6 @@
     margin-top: 5px;
   }
   .chat-panel .chat-input-area {
-    padding-bottom: 8px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
   }
 }

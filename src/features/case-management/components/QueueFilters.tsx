@@ -25,7 +25,7 @@ export function QueueFilters({
         <Search size={17} />
         <input
           aria-label="Cari aduan"
-          placeholder="Cari referensi atau isi cerita…"
+          placeholder="Cari aduan…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />

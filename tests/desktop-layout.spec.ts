@@ -1,5 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { screensDir } from "./qa-env";
+const SCREENS = screensDir("docs/qa-desain-awal/screens");
 for (const [width, height] of [
   [1280, 720],
   [1440, 900],
@@ -49,14 +51,14 @@ for (const [width, height] of [
       expect(r!.x + r!.width).toBeLessThanOrEqual(width + 1);
     }
     await page.screenshot({
-      path: `docs/qa-desain-awal/screens/desktop-home-${width}.png`,
+      path: `${SCREENS}/desktop-home-${width}.png`,
     });
     await page.goto("/user/lapor/formulir");
     await noOverflow();
     await inside(page.getByLabel("Cerita kejadian", { exact: true }));
     await inside(page.getByRole("button", { name: "Lanjut", exact: true }));
     await page.screenshot({
-      path: `docs/qa-desain-awal/screens/desktop-form-${width}.png`,
+      path: `${SCREENS}/desktop-form-${width}.png`,
     });
     await page
       .getByLabel("Cerita kejadian", { exact: true })
@@ -74,7 +76,7 @@ for (const [width, height] of [
     await noHorizontal();
     await inside(page.getByRole("button", { name: "Lengkapi aduan", exact: true }));
     await page.screenshot({
-      path: `docs/qa-desain-awal/screens/desktop-tracking-${width}.png`,
+      path: `${SCREENS}/desktop-tracking-${width}.png`,
     });
     await inside(page.getByRole("tab", { name: "Percakapan", exact: true }));
     await page.getByRole("tab", { name: "Percakapan", exact: true }).click();

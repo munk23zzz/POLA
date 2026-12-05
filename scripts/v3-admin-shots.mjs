@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const BASE = process.env.BASE_URL || "http://127.0.0.1:5195";
-const OUT = "docs/refs/v3/admin";
+const OUT = "docs/qa-dua-peran/screens/v3-admin-shots";
 fs.mkdirSync(OUT, { recursive: true });
 
 const widths = [
@@ -23,18 +23,21 @@ async function nav(page, url) {
 }
 
 async function login(page) {
-  await page.getByRole("button", { name: /^Masuk sebagai/ }).click();
+  await page.getByRole("button", { name: "Masuk ke ruang petugas" }).click();
   await page.waitForTimeout(400);
 }
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-const page = await ctx.newPage();
+let page = await ctx.newPage();
 
 for (const { w, h } of widths) {
   await page.setViewportSize({ width: w, height: h });
-  await page.goto(BASE + "/admin");
-  await page.waitForSelector("text=Workspace petugas");
+  await page.close();
+  page = await ctx.newPage();
+  await page.setViewportSize({ width: w, height: h });
+  await page.goto(BASE + "/petugas");
+  await page.waitForSelector("text=Masuk ke ruang petugas");
   await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(OUT, `login-${w}.png`) });
 
@@ -50,7 +53,7 @@ for (const { w, h } of widths) {
   await page.waitForTimeout(200);
   await page.screenshot({ path: path.join(OUT, `antrean-${w}.png`) });
 
-  await nav(page, "/admin/aduan/POLA-DEMO-2026-B");
+  await nav(page, "/petugas/aduan/POLA-2026-B");
   await page.waitForSelector(".staff-detail-grid");
   await page.screenshot({ path: path.join(OUT, `detail-${w}.png`) });
 
@@ -61,15 +64,9 @@ for (const { w, h } of widths) {
   report[`overflow_${w}`] = over;
 }
 
-// ---------- laporan / intelijen (supervisor)
+// ---------- laporan / intelijen
 await page.setViewportSize({ width: 1440, height: 900 });
-await page.goto(BASE + "/admin");
-await page.waitForSelector("text=Workspace petugas");
-await page.getByRole("button", { name: /^Masuk sebagai/ }).click();
-await page.waitForTimeout(400);
-await page.selectOption("aside select", "supervisor");
-await page.waitForTimeout(300);
-await nav(page, "/admin/intelijen");
+await nav(page, "/petugas/intelijen");
 await page.waitForSelector("text=Distribusi status penanganan");
 for (const { w, h } of widths) {
   await page.setViewportSize({ width: w, height: h });
@@ -84,28 +81,21 @@ for (const { w, h } of widths) {
 // ---------- halaman operasional lain (bukti QA tambahan)
 await page.setViewportSize({ width: 1440, height: 900 });
 for (const [route, name] of [
-  ["/admin/penugasan", "penugasan-1440"],
-  ["/admin/audit", "audit-1440"],
+  ["/petugas/penugasan", "penugasan-1440"],
+  ["/petugas/audit", "audit-1440"],
 ]) {
   await nav(page, route);
   await page.waitForTimeout(400);
   await page.screenshot({ path: path.join(OUT, `${name}.png`) });
 }
-await page.goto(BASE + "/admin");
-await page.waitForSelector("text=Workspace petugas");
-await page.getByRole("button", { name: /^Masuk sebagai/ }).click();
-await page.waitForTimeout(400);
-await page.selectOption("aside select", "teknis");
-await page.waitForTimeout(300);
-await nav(page, "/admin/pengaturan");
+await nav(page, "/petugas/pengaturan");
 await page.waitForTimeout(500);
-await page.screenshot({ path: path.join(OUT, "pengaturan-1440.png") });
+await page.screenshot({ path: path.join(OUT, "rute-tidak-tersedia-1440.png") });
 
 // ---------- pengukuran gaya (bukti kontrak)
 await page.setViewportSize({ width: 1440, height: 900 });
-await page.goto(BASE + "/admin");
-await page.waitForSelector("text=Workspace petugas");
-await login(page);
+await page.goto(BASE + "/petugas");
+
 await page.waitForSelector("table");
 report.kpi = await page.evaluate(() => {
   const b = document.querySelector('section[aria-label="Ringkasan antrean"] button');
@@ -170,7 +160,7 @@ report.focusRow = await page.evaluate(() => {
   };
 });
 
-await nav(page, "/admin/aduan/POLA-DEMO-2026-B");
+await nav(page, "/petugas/aduan/POLA-2026-B");
 await page.waitForSelector(".staff-detail-grid");
 report.detail = await page.evaluate(() => {
   const grid = document.querySelector(".staff-detail-grid");

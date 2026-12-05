@@ -52,6 +52,36 @@ export function Chat({
   const scrollRef = useRef<HTMLDivElement>(null);
   const follow = useRef(true);
   const [showLatest, setShowLatest] = useState(false);
+  /* Di ponsel, keyboard virtual memangkas tinggi layar. Saat itu terjadi,
+     saran cepat dan aksi sekunder dilipat agar pesan terakhir, lampiran,
+     dan tombol Kirim pesan tetap satu layar. */
+  const [compact, setCompact] = useState(false);
+  const [keyboard, setKeyboard] = useState(false);
+  const [viewportHeight, setViewportHeight] = useState<number | null>(null);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    const measure = () => {
+      const mobile = window.matchMedia("(max-width: 767px)").matches;
+      const h = vv?.height ?? window.innerHeight;
+      const short = mobile && (h < 760 || h < window.innerHeight * 0.72);
+      setCompact(short);
+      setKeyboard(mobile && (h < 620 || h < window.innerHeight * 0.6));
+      setViewportHeight(Math.round(h));
+    };
+    measure();
+    vv?.addEventListener("resize", measure);
+    window.addEventListener("resize", measure);
+    window.addEventListener("orientationchange", measure);
+    return () => {
+      vv?.removeEventListener("resize", measure);
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("orientationchange", measure);
+    };
+  }, []);
+  useEffect(() => {
+    if (compact && scrollRef.current)
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+  }, [compact]);
   useEffect(() => {
     if (follow.current && scrollRef.current)
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -293,7 +323,18 @@ export function Chat({
             ? ["Belum ingin menjelaskan"]
             : [];
   return (
-    <div className={classes("content-shell chat-layout chat-shell")}>
+    <div
+      className={classes(
+        "content-shell chat-layout chat-shell" +
+          (compact ? " is-compact" : "") +
+          (keyboard ? " is-keyboard" : ""),
+      )}
+      style={
+        keyboard && viewportHeight
+          ? { height: `${viewportHeight}px`, minHeight: 0 }
+          : undefined
+      }
+    >
       {rail}
       <main className={classes("chat-main")}>
       <section className={classes("chat-panel")}>

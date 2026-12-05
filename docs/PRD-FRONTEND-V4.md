@@ -1,5 +1,7 @@
 # POLA frontend V4 — implementasi demo
 
+> **Pembaruan 4 Desember 2026.** Rujukan peran, rute staf dan hasil uji di bawah mencatat versi sebelum migrasi. Untuk keputusan akses aktif dan bukti yang masih perlu dikumpulkan, gunakan [panduan Pelapor + Petugas](DUA-PERAN.md).
+
 Acuan utama: `resources/POLA_Proposal_Hackvidia_11_V4.docx`, terutama bagian 4.2–4.3, tahapan P0–P2 dan Lampiran A/B. Empat diagram sumber telah diperiksa, termasuk wireframe portal pelapor dan workspace petugas. Master 2 Desember tetap sumber pendukung. Tidak ada wawancara atau validasi layanan nyata pada pekerjaan ini.
 
 ## Masalah dan tujuan

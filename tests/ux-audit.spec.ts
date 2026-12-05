@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { SCREENS } from "./qa-env";
 
 test("mobile: menu publik, keyboard, akhir sesi dan composer terjangkau", async ({
   page,
@@ -24,7 +25,7 @@ test("mobile: menu publik, keyboard, akhir sesi dan composer terjangkau", async 
     page.getByRole("heading", { name: "Sampaikan dengan cara Anda." }),
   ).toBeVisible();
   await page.screenshot({
-    path: "docs/qa-desain-awal/screens/audit-mobile-form.png",
+    path: `${SCREENS}/audit-mobile-form.png`,
     fullPage: true,
   });
 });
@@ -61,8 +62,8 @@ test("tabs pelacakan menggunakan keyboard dan error formulir mendapat fokus", as
   await expect(page.getByRole("tab", { name: "Percakapan", exact: true })).toBeFocused();
 });
 test("admin menunjukkan batas tindakan sesuai status", async ({ page }) => {
-  await page.goto("/admin");
-  await page.getByRole("button", { name: "Masuk sebagai petugas" }).click();
+  await page.goto("/petugas");
+  await page.getByRole("button", { name: "Masuk ke ruang petugas" }).click();
   await page.getByRole("link", { name: "Tinjau POLA-2026", exact: true }).click();
   await expect(
     page.getByLabel("Tindakan", { exact: true }).locator('option[value="review"]'),
@@ -98,7 +99,7 @@ test("smoke, aksesibilitas dan reflow lintas halaman", async ({ page }) => {
       "/user/riwayat",
       "/user/bantuan",
       "/user/cara-melapor",
-      "/admin",
+      "/petugas",
     ]) {
       await page.goto(route);
       expect(

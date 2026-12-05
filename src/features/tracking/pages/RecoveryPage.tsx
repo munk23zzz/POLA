@@ -16,6 +16,7 @@ export function Recovery({
   const [code, setCode] = useState("");
   const [show, setShow] = useState(false);
   const [error, setError] = useState("");
+  const [missing, setMissing] = useState<{ reference?: string; code?: string }>({});
   const [tries, setTries] = useState(0);
   const [wait, setWait] = useState(0);
   useEffect(() => {
@@ -58,6 +59,19 @@ export function Recovery({
           onSubmit={(e) => {
             e.preventDefault();
             if (wait) return;
+            setMissing({});
+            setError("");
+            if (!reference.trim()) {
+              setMissing({ reference: "Masukkan nomor referensi aduan Anda." });
+              return;
+            }
+            if (!code.trim()) {
+              setMissing({ code: "Masukkan kode pemulihan yang Anda simpan." });
+              requestAnimationFrame(() =>
+                document.getElementById("recovery-code")?.focus(),
+              );
+              return;
+            }
             const c = reports.find(
               (c) => c.reference === reference.trim() && c.code === code.trim(),
             );
@@ -76,14 +90,28 @@ export function Recovery({
             }
           }}
         >
-          <Field label="Nomor referensi" value={reference} onChange={setReference} />
-          <label className={classes("field")}>
+          <Field
+            label="Nomor referensi"
+            value={reference}
+            error={missing.reference}
+            onChange={(v) => {
+              setReference(v);
+              setMissing((m) => ({ ...m, reference: undefined }));
+            }}
+          />
+          <label className={classes("field")} htmlFor="recovery-code">
             Kode pemulihan
             <div className={classes("secret-input")}>
               <input
+                id="recovery-code"
                 value={code}
                 type={show ? "text" : "password"}
-                onChange={(e) => setCode(e.target.value)}
+                onChange={(e) => {
+                  setCode(e.target.value);
+                  setMissing((m) => ({ ...m, code: undefined }));
+                }}
+                aria-invalid={!!missing.code}
+                aria-describedby={missing.code ? "recovery-code-error" : undefined}
                 autoComplete="off"
               />
               <button
@@ -96,16 +124,18 @@ export function Recovery({
               </button>
             </div>
           </label>
+          {missing.code && (
+            <p id="recovery-code-error" className={classes("error")} role="alert">
+              {missing.code}
+            </p>
+          )}
           {error && (
             <p className={classes("error")} role="alert">
               {error}
             </p>
           )}
           {wait > 0 && <p role="status">Coba kembali dalam {wait} detik.</p>}
-          <button
-            className={classes("primary full")}
-            disabled={!reference.trim() || !code.trim() || wait > 0}
-          >
+          <button className={classes("primary full")} disabled={wait > 0}>
             Buka aduan <ArrowRight size={17} />
           </button>
         </form>

@@ -35,6 +35,13 @@ export function App() {
       setAnimateRoute(true);
     }
   }, [location.pathname]);
+  useEffect(() => {
+    /* Navigasi SPA mempertahankan posisi gulir halaman sebelumnya. Pada
+       portal pelapor, pengguna bisa mendarat di kaki halaman baru setelah
+       menekan tautan footer. Setiap rute baru mulai dari atas. */
+    if (location.pathname.startsWith("/user"))
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [location.pathname]);
   const isChat = location.pathname.startsWith("/user/chat");
   const isHome = location.pathname === "/user" || location.pathname === "/user/";
   const showSidebar = !isStaff && !neutral && !isChat && !isHome;

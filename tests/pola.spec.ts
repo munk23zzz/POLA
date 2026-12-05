@@ -1,5 +1,7 @@
+import { spaRoute } from "./spa-route";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { SCREENS } from "./qa-env";
 test("chat sampai kirim, kunci, verifikasi dan kelengkapan", async ({ page }) => {
   await page.goto("/");
   await page
@@ -39,10 +41,10 @@ test("chat sampai kirim, kunci, verifikasi dan kelengkapan", async ({ page }) =>
   await page.getByLabel("Kode pemulihan", { exact: true }).fill(code);
   await page.getByRole("button", { name: "Buka aduan", exact: true }).click();
   await page.evaluate(() => {
-    history.pushState({}, "", "/admin");
+    history.pushState({}, "", "/petugas");
     window.dispatchEvent(new PopStateEvent("popstate"));
   });
-  await page.getByRole("button", { name: "Masuk sebagai petugas" }).click();
+  await page.getByRole("button", { name: "Masuk ke ruang petugas" }).click();
   await page.getByRole("link", { name: "Tinjau " + ref, exact: true }).click();
   await page.getByLabel("Tindakan", { exact: true }).selectOption("request");
   await page.getByLabel("Pertanyaan 1", { exact: true }).fill("Perkiraan waktu kejadian");
@@ -67,6 +69,25 @@ test("chat sampai kirim, kunci, verifikasi dan kelengkapan", async ({ page }) =>
     page.getByRole("heading", { name: "Pelengkapan diterima", exact: true }),
   ).toBeVisible();
   await expect(page.getByText(ref, { exact: true })).toBeVisible();
+  await spaRoute(page, "/petugas/aduan/" + ref);
+  await expect(page.getByRole("heading", { name: ref, exact: true })).toBeVisible();
+  await page.getByRole("button", {name: /Pelengkapan/}).first().click();
+  await expect(page.getByText("Sekitar minggu lalu", {exact:true})).toBeVisible();
+  await expect(page.getByText("Lokasi fiktif", {exact:true})).toBeVisible();
+  await page.getByLabel("Catatan internal review", {exact:true}).fill("CATATAN-PRIVAT-73");
+  await page.getByRole("button", {name:"Simpan review", exact:true}).click();
+  await page.getByLabel("Tindakan", {exact:true}).selectOption("status");
+  await page.getByLabel("Status berikutnya").selectOption("Dalam tindak lanjut");
+  await page.getByLabel("Pesan untuk pelapor").fill("Jawaban diterima, pendampingan dilanjutkan.");
+  await page.getByRole("button", {name:"Simpan status"}).click();
+  await expect(page.locator(".staff-case-heading")).toContainText("Dalam tindak lanjut");
+  await spaRoute(page, "/user/riwayat");
+  await page.getByLabel("Nomor referensi", {exact:true}).fill(ref);
+  await page.getByLabel("Kode pemulihan", {exact:true}).fill(code);
+  await page.getByRole("button", {name:"Buka aduan",exact:true}).click();
+  await expect(page.getByText("Jawaban diterima, pendampingan dilanjutkan.", {exact:true})).toBeVisible();
+  await expect(page.locator("body")).not.toContainText(/CATATAN-PRIVAT-73|Klarifikasi demo/);
+  await expect(page.locator('a[href*="/petugas"], a[href*="/admin"]')).toHaveCount(0);
 });
 test("form langsung, validasi, consent dan timeout", async ({ page }) => {
   await page.goto("/user/lapor/formulir");
@@ -139,12 +160,12 @@ test("desktop responsive, aksesibilitas, screenshot", async ({ page }) => {
   }
   await page.goto("/");
   await page.screenshot({
-    path: "docs/qa-desain-awal/screens/portal-beranda.png",
+    path: `${SCREENS}/portal-beranda.png`,
     fullPage: true,
   });
   await page.goto("/user/riwayat");
   await page.screenshot({
-    path: "docs/qa-desain-awal/screens/portal-riwayat.png",
+    path: `${SCREENS}/portal-riwayat.png`,
     fullPage: true,
   });
 });
@@ -246,7 +267,7 @@ test("chat fullscreen menjaga composer di viewport pada layar desktop", async ({
     expect(after!.y + after!.height).toBeLessThanOrEqual(height);
     if (width === 1440)
       await page.screenshot({
-        path: "docs/qa-desain-awal/screens/portal-chat-fullscreen.png",
+        path: `${SCREENS}/portal-chat-fullscreen.png`,
       });
   }
 });

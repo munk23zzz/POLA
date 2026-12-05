@@ -4,7 +4,7 @@ import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 
 const BASE = process.env.BASE || "http://127.0.0.1:5190";
-const OUT = "docs/refs/desktop-audit";
+const OUT = "docs/qa-dua-peran/screens/desktop-audit";
 const widths = [
   [1920, 1080],
   [1600, 900],
@@ -21,10 +21,10 @@ const userRoutes = [
   ["bantuan", "/user/bantuan"],
 ];
 const adminRoutes = [
-  ["admin", "/admin"],
-  ["admin-detail", "/admin/aduan/POLA-DEMO-2026"],
-  ["admin-audit", "/admin/audit"],
-  ["admin-sop", "/admin/sop"],
+  ["admin", "/petugas"],
+  ["admin-detail", "/petugas/aduan/POLA-2026"],
+  ["admin-audit", "/petugas/audit"],
+  ["admin-sop", "/petugas/sop"],
 ];
 
 mkdirSync(OUT, { recursive: true });
@@ -47,8 +47,8 @@ for (const [w, h] of widths) {
     console.log(name, w, "overflow", overflow);
   }
   // staff session
-  await page.goto(BASE + "/admin", { waitUntil: "networkidle" });
-  const demo = page.getByRole("button", { name: "Masuk sebagai petugas demo" });
+  await page.goto(BASE + "/petugas", { waitUntil: "networkidle" });
+  const demo = page.getByRole("button", { name: "Masuk ke ruang petugas" });
   if (await demo.count()) {
     await demo.first().click();
     await page.waitForTimeout(700);

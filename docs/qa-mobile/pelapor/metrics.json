@@ -1,0 +1,1007 @@
+{
+  "capturedAt": "2026-12-04T15:12:03.985Z",
+  "base": "http://127.0.0.1:5188/POLA",
+  "shots": [
+    "home.png",
+    "home-menu-open.png",
+    "chat-gate.png",
+    "chat-empty.png",
+    "chat-active.png",
+    "chat-active-focus.png",
+    "chat-keyboard-390x520.png",
+    "form-step1.png",
+    "form-error.png",
+    "form-step2.png",
+    "form-step3.png",
+    "review.png",
+    "review-consent.png",
+    "review-consent-checked.png",
+    "receipt.png",
+    "receipt-credentials.png",
+    "status-diterima.png",
+    "riwayat.png",
+    "riwayat-error.png",
+    "status-perlu-dilengkapi.png",
+    "supplement-form.png",
+    "supplement-review.png",
+    "bantuan.png",
+    "cara-melapor.png",
+    "sesi-berakhir.png",
+    "informasi-umum.png",
+    "halaman-tidak-ditemukan.png",
+    "widths/home-320x700.png",
+    "widths/chat-320x700.png",
+    "widths/form-320x700.png",
+    "widths/chat-430x932.png",
+    "widths/form-430x932.png",
+    "widths/chat-768x1024.png",
+    "widths/form-768x1024.png",
+    "widths/chat-active-320x700.png",
+    "widths/chat-active-768x1024.png",
+    "widths/form-720x450-zoom200.png"
+  ],
+  "routes": [
+    {
+      "label": "home",
+      "url": "/POLA/user",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 2396,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "home-menu-open",
+      "url": "/POLA/user",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 2396,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "chat-gate",
+      "url": "/POLA/user/chat",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 1063,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "chat-empty",
+      "url": "/POLA/user/chat",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 844,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [
+        {
+          "tag": "INPUT",
+          "text": "Pilih foto bukti",
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "overflowX": false
+    },
+    {
+      "label": "chat-active",
+      "url": "/POLA/user/chat",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 844,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [
+        {
+          "tag": "INPUT",
+          "text": "Pilih foto bukti",
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "overflowX": false
+    },
+    {
+      "label": "chat-active-focus",
+      "url": "/POLA/user/chat",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 844,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [
+        {
+          "tag": "INPUT",
+          "text": "Pilih foto bukti",
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "overflowX": false
+    },
+    {
+      "label": "form-step1",
+      "url": "/POLA/user/lapor/formulir",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 1934,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "form-error",
+      "url": "/POLA/user/lapor/formulir",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 2045,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "form-step2",
+      "url": "/POLA/user/lapor/formulir?langkah=2",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 1915,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "form-step3",
+      "url": "/POLA/user/lapor/formulir?langkah=3",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 1825,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [
+        {
+          "tag": "INPUT",
+          "text": "Pilih foto bukti",
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "overflowX": false
+    },
+    {
+      "label": "review",
+      "url": "/POLA/user/lapor/tinjau",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 2429,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [
+        {
+          "tag": "INPUT",
+          "text": "Pilih foto bukti",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 24,
+          "h": 24
+        }
+      ],
+      "overflowX": false
+    },
+    {
+      "label": "review-consent",
+      "url": "/POLA/user/lapor/tinjau",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 2429,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [
+        {
+          "tag": "INPUT",
+          "text": "Pilih foto bukti",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 24,
+          "h": 24
+        }
+      ],
+      "overflowX": false
+    },
+    {
+      "label": "review-consent-checked",
+      "url": "/POLA/user/lapor/tinjau",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 2395,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [
+        {
+          "tag": "INPUT",
+          "text": "Pilih foto bukti",
+          "w": 1,
+          "h": 1
+        },
+        {
+          "tag": "INPUT",
+          "text": "",
+          "w": 24,
+          "h": 24
+        }
+      ],
+      "overflowX": false
+    },
+    {
+      "label": "receipt",
+      "url": "/POLA/user/lapor/diterima",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 1579,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "receipt-credentials",
+      "url": "/POLA/user/lapor/diterima",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 1579,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "status-diterima",
+      "url": "/POLA/user/aduan/POLA-C16D37B9",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 2168,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "riwayat",
+      "url": "/POLA/user/riwayat",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 1508,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "riwayat-error",
+      "url": "/POLA/user/riwayat",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 1533,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "status-perlu-dilengkapi",
+      "url": "/POLA/user/aduan/POLA-2026",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 2476,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "supplement-form",
+      "url": "/POLA/user/aduan/POLA-2026/lengkapi",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 1336,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "supplement-review",
+      "url": "/POLA/user/aduan/POLA-2026/lengkapi",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 1239,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "bantuan",
+      "url": "/POLA/user/bantuan",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 1922,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "cara-melapor",
+      "url": "/POLA/user/cara-melapor",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 1943,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "sesi-berakhir",
+      "url": "/POLA/user/sesi-berakhir",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 987,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "informasi-umum",
+      "url": "/POLA/user/informasi-umum",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 934,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "halaman-tidak-ditemukan",
+      "url": "/POLA/user/tidak-ada",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "scrollHeight": 987,
+      "innerHeight": 844,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "home-320",
+      "url": "/POLA/user",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 2472,
+      "innerHeight": 700,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "chat-320",
+      "url": "/POLA/user/chat",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 1191,
+      "innerHeight": 700,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "form-320",
+      "url": "/POLA/user/lapor/formulir",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 2090,
+      "innerHeight": 700,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "riwayat-320",
+      "url": "/POLA/user/riwayat",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 1566,
+      "innerHeight": 700,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "home-360",
+      "url": "/POLA/user",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "scrollHeight": 2446,
+      "innerHeight": 800,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "chat-360",
+      "url": "/POLA/user/chat",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "scrollHeight": 1083,
+      "innerHeight": 800,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "form-360",
+      "url": "/POLA/user/lapor/formulir",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "scrollHeight": 1997,
+      "innerHeight": 800,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "riwayat-360",
+      "url": "/POLA/user/riwayat",
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "scrollHeight": 1508,
+      "innerHeight": 800,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "home-430",
+      "url": "/POLA/user",
+      "scrollWidth": 430,
+      "clientWidth": 430,
+      "scrollHeight": 2321,
+      "innerHeight": 932,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "chat-430",
+      "url": "/POLA/user/chat",
+      "scrollWidth": 430,
+      "clientWidth": 430,
+      "scrollHeight": 1023,
+      "innerHeight": 932,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "form-430",
+      "url": "/POLA/user/lapor/formulir",
+      "scrollWidth": 430,
+      "clientWidth": 430,
+      "scrollHeight": 1934,
+      "innerHeight": 932,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "riwayat-430",
+      "url": "/POLA/user/riwayat",
+      "scrollWidth": 430,
+      "clientWidth": 430,
+      "scrollHeight": 1508,
+      "innerHeight": 932,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "home-768",
+      "url": "/POLA/user",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 2005,
+      "innerHeight": 1024,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "chat-768",
+      "url": "/POLA/user/chat",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 1024,
+      "innerHeight": 1024,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "form-768",
+      "url": "/POLA/user/lapor/formulir",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 1893,
+      "innerHeight": 1024,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "riwayat-768",
+      "url": "/POLA/user/riwayat",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 1385,
+      "innerHeight": 1024,
+      "h1": 1,
+      "small": [],
+      "overflowX": false
+    },
+    {
+      "label": "home-1440",
+      "url": "/POLA/user",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 1547,
+      "innerHeight": 900,
+      "h1": 1,
+      "small": [
+        {
+          "tag": "A",
+          "text": "POLA — beranda",
+          "w": 123,
+          "h": 34
+        },
+        {
+          "tag": "A",
+          "text": "Cara melapor",
+          "w": 112,
+          "h": 33
+        },
+        {
+          "tag": "A",
+          "text": "Bantuan",
+          "w": 78,
+          "h": 33
+        },
+        {
+          "tag": "A",
+          "text": "Baca cara melapor",
+          "w": 150,
+          "h": 22
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Coba cerita contoh",
+          "w": 146,
+          "h": 40
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Isi formulir aduan",
+          "w": 155,
+          "h": 40
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Buka aduan sebelumnya",
+          "w": 203,
+          "h": 40
+        },
+        {
+          "tag": "A",
+          "text": "Mulai bercerita",
+          "w": 95,
+          "h": 34
+        },
+        {
+          "tag": "A",
+          "text": "Isi formulir aduan",
+          "w": 111,
+          "h": 34
+        },
+        {
+          "tag": "A",
+          "text": "Riwayat aduan",
+          "w": 95,
+          "h": 34
+        },
+        {
+          "tag": "A",
+          "text": "Cara melapor",
+          "w": 87,
+          "h": 34
+        },
+        {
+          "tag": "A",
+          "text": "Bantuan & privasi",
+          "w": 112,
+          "h": 34
+        }
+      ],
+      "overflowX": false
+    },
+    {
+      "label": "chat-1440",
+      "url": "/POLA/user/chat",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 900,
+      "innerHeight": 900,
+      "h1": 1,
+      "small": [
+        {
+          "tag": "A",
+          "text": "POLA — beranda",
+          "w": 96,
+          "h": 30
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Keluar Cepat",
+          "w": 127,
+          "h": 38
+        }
+      ],
+      "overflowX": false
+    },
+    {
+      "label": "form-1440",
+      "url": "/POLA/user/lapor/formulir",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 900,
+      "innerHeight": 900,
+      "h1": 1,
+      "small": [
+        {
+          "tag": "A",
+          "text": "Cara melapor",
+          "w": 227,
+          "h": 34
+        },
+        {
+          "tag": "A",
+          "text": "Bantuan",
+          "w": 227,
+          "h": 34
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Keluar Cepat",
+          "w": 227,
+          "h": 42
+        }
+      ],
+      "overflowX": false
+    },
+    {
+      "label": "riwayat-1440",
+      "url": "/POLA/user/riwayat",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "scrollHeight": 900,
+      "innerHeight": 900,
+      "h1": 1,
+      "small": [
+        {
+          "tag": "A",
+          "text": "Cara melapor",
+          "w": 227,
+          "h": 34
+        },
+        {
+          "tag": "A",
+          "text": "Bantuan",
+          "w": 227,
+          "h": 34
+        },
+        {
+          "tag": "BUTTON",
+          "text": "Keluar Cepat",
+          "w": 227,
+          "h": 42
+        }
+      ],
+      "overflowX": false
+    },
+    {
+      "label": "chat-active-320",
+      "url": "/POLA/user/chat",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 700,
+      "innerHeight": 700,
+      "h1": 1,
+      "small": [
+        {
+          "tag": "INPUT",
+          "text": "Pilih foto bukti",
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "overflowX": false
+    },
+    {
+      "label": "chat-active-768",
+      "url": "/POLA/user/chat",
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "scrollHeight": 1024,
+      "innerHeight": 1024,
+      "h1": 1,
+      "small": [
+        {
+          "tag": "INPUT",
+          "text": "Pilih foto bukti",
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "overflowX": false
+    }
+  ],
+  "widths": [
+    {
+      "width": 320,
+      "height": 700,
+      "route": "home",
+      "scrollWidth": 320,
+      "small": 0
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "route": "chat",
+      "scrollWidth": 320,
+      "small": 0
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "route": "form",
+      "scrollWidth": 320,
+      "small": 0
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "route": "riwayat",
+      "scrollWidth": 320,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "route": "home",
+      "scrollWidth": 360,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "route": "chat",
+      "scrollWidth": 360,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "route": "form",
+      "scrollWidth": 360,
+      "small": 0
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "route": "riwayat",
+      "scrollWidth": 360,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "route": "home",
+      "scrollWidth": 430,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "route": "chat",
+      "scrollWidth": 430,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "route": "form",
+      "scrollWidth": 430,
+      "small": 0
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "route": "riwayat",
+      "scrollWidth": 430,
+      "small": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "home",
+      "scrollWidth": 768,
+      "small": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "chat",
+      "scrollWidth": 768,
+      "small": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "form",
+      "scrollWidth": 768,
+      "small": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "riwayat",
+      "scrollWidth": 768,
+      "small": 0
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "home",
+      "scrollWidth": 1440,
+      "small": 12
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "chat",
+      "scrollWidth": 1440,
+      "small": 2
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "form",
+      "scrollWidth": 1440,
+      "small": 3
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "riwayat",
+      "scrollWidth": 1440,
+      "small": 3
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "route": "chat-active",
+      "scrollWidth": 320,
+      "small": 1,
+      "messagesHeight": 194
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "route": "chat-active",
+      "scrollWidth": 768,
+      "small": 1,
+      "messagesHeight": 547
+    },
+    {
+      "width": "720@200%",
+      "test": "home",
+      "sw": 720,
+      "cw": 720,
+      "sh": 1997,
+      "ih": 450,
+      "overflowX": false
+    },
+    {
+      "width": "720@200%",
+      "test": "chat",
+      "sw": 720,
+      "cw": 720,
+      "sh": 882,
+      "ih": 450,
+      "overflowX": false
+    },
+    {
+      "width": "720@200%",
+      "test": "form",
+      "sw": 720,
+      "cw": 720,
+      "sh": 1719,
+      "ih": 450,
+      "overflowX": false
+    },
+    {
+      "width": "720@200%",
+      "test": "riwayat",
+      "sw": 720,
+      "cw": 720,
+      "sh": 1329,
+      "ih": 450,
+      "overflowX": false
+    }
+  ],
+  "taps": [
+    {
+      "check": "Escape menutup menu dan mengembalikan fokus",
+      "focused": "Menu",
+      "pass": true
+    },
+    {
+      "check": "Keyboard virtual 390x520",
+      "disabled": true,
+      "field": {
+        "x": 29,
+        "y": 399,
+        "width": 332,
+        "height": 44,
+        "top": 399,
+        "right": 361,
+        "bottom": 443,
+        "left": 29
+      },
+      "attach": {
+        "x": 29,
+        "y": 455,
+        "width": 138,
+        "height": 44,
+        "top": 455,
+        "right": 167,
+        "bottom": 499,
+        "left": 29
+      },
+      "suggestions": "none",
+      "actions": "none",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

@@ -5,8 +5,6 @@ import {
   AuditPage,
   EscalationPage,
   SopPage,
-  AccountsPage,
-  SettingsPage,
   Forbidden,
 } from "@/features/administration/OperationsPages";
 import {
@@ -14,12 +12,12 @@ import {
   FindingsPage,
 } from "@/features/intelligence/IntelligencePages";
 import { CaseAnalysis, FollowUpPage } from "./CaseAnalysisPage";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import ui from "@/features/administration/Workspace.module.css";
 import { type Complaint } from "@/entities/complaint/model/types";
 import { classes } from "@/shared/styles/classes";
 import { Clock, Inbox, ShieldCheck } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { CaseTable } from "../components/CaseTable";
 import { QueueFilters } from "../components/QueueFilters";
@@ -52,6 +50,9 @@ export function Staff(props: Props) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("Semua");
   const c = scoped.find((r) => r.reference === reference);
+  useEffect(() => {
+    if (props.enabled) window.scrollTo({ top: 0, left: 0 });
+  }, [props.enabled]);
   if (!props.enabled) return <StaffDemoEntryPage enter={props.enter} />;
   const visible = scoped.filter(
     (r) =>
@@ -65,8 +66,8 @@ export function Staff(props: Props) {
     audit: <AuditPage />,
     eskalasi: <EscalationPage />,
     sop: <SopPage />,
-    pengguna: <AccountsPage />,
-    pengaturan: <SettingsPage />,
+    pengguna: <Forbidden />,
+    pengaturan: <Forbidden />,
     intelijen: <IntelligencePage />,
     temuan: <FindingsPage />,
   };
@@ -98,13 +99,7 @@ export function Staff(props: Props) {
           </span>
         </div>
         {panels[extension] ??
-          (role === "teknis" ? (
-            reference ? (
-              <Forbidden />
-            ) : (
-              <AccountsPage />
-            )
-          ) : reference ? (
+          (reference ? (
             c ? (
               suffix === "temuan" ? (
                 c.reference === "POLA-2026" ? (
@@ -113,6 +108,9 @@ export function Staff(props: Props) {
                   <div className={ui.page}>
                     <h1>Belum ada temuan untuk aduan ini</h1>
                     <p>Fixture temuan tersedia pada SYN-001.</p>
+                    <Link className={classes("staff-card-action")} to={"/petugas/aduan/" + c.reference}>
+                      Kembali ke detail aduan
+                    </Link>
                   </div>
                 )
               ) : suffix === "analisis" ? (
@@ -130,7 +128,7 @@ export function Staff(props: Props) {
               <div className={classes("staff-empty")}>
                 <h1>Aduan tidak tersedia</h1>
                 <p>Perubahan langsung tampil pada antrean.</p>
-                <button onClick={() => nav("/admin")}>Kembali ke antrean</button>
+                <button onClick={() => nav("/petugas")}>Kembali ke antrean</button>
               </div>
             )
           ) : (

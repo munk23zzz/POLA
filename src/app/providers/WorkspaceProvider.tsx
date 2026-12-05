@@ -34,16 +34,15 @@ function useWorkspaceState() {
   const [findings, setFindings] = useState(seed);
   const [sourceVersion, setSourceVersion] = useState(1);
   const [followUps, setFollowUps] = useState<FollowUp[]>([]);
-  const [p2, setP2] = useState(true);
-  const [hours, setHours] = useState("Senin–Jumat, 09.00–16.00");
-  const [accounts, setAccounts] = useState([
-    { name: "Nadia", role: "Petugas", active: true },
-    { name: "Raka", role: "Petugas", active: true },
-    { name: "Sari", role: "Supervisor", active: true },
-  ]);
-  const [audit, setAudit] = useState<{ title: string; note: string; date: string }[]>([]);
+  const p2 = true;
+  const [audit, setAudit] = useState<
+    { title: string; note: string; date: string; actor: string }[]
+  >([]);
   const log = (title: string, note: string) =>
-    setAudit((a) => [{ title, note, date: new Date().toLocaleString("id-ID") }, ...a]);
+    setAudit((a) => [
+      { title, note, actor: "Nadia · Petugas", date: new Date().toLocaleString("id-ID") },
+      ...a,
+    ]);
   return {
     findings,
     setFindings,
@@ -52,11 +51,6 @@ function useWorkspaceState() {
     followUps,
     setFollowUps,
     p2,
-    setP2,
-    hours,
-    setHours,
-    accounts,
-    setAccounts,
     audit,
     log,
   };

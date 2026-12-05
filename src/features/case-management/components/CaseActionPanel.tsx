@@ -1,4 +1,3 @@
-import { useSessionState } from "@/app/providers/SessionProvider";
 import { staffAction } from "@/entities/complaint/model/transitions";
 import { type Complaint, type StaffAction } from "@/entities/complaint/model/types";
 import { classes } from "@/shared/styles/classes";
@@ -19,7 +18,6 @@ export function CaseActionPanel({
   c: Complaint;
   update: (c: Complaint) => void;
 }) {
-  const { role } = useSessionState();
   const [mode, setMode] = useState<"review" | "request" | "status">(
     c.status === "Perlu dilengkapi" ? "status" : "review",
   );
@@ -40,9 +38,7 @@ export function CaseActionPanel({
             ? { kind: "request", questions: qs, note }
             : { kind: "status", status, note };
       const next = staffAction(c, a);
-      if (next.audit?.[0])
-        next.audit[0].actor =
-          role === "supervisor" ? "Supervisor" : "Nadia · Petugas";
+      if (next.audit?.[0]) next.audit[0].actor = "Nadia · Petugas";
       update(next);
       setSuccess(
         mode === "request"

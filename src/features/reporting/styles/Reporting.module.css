@@ -357,7 +357,7 @@
   background: transparent;
 }
 
-.step-rail > button > span {
+.step-rail > button > .step-number {
   width: 29px;
   height: 29px;
   border: 1px solid var(--border-strong);
@@ -386,7 +386,7 @@
   background: var(--ink);
 }
 
-.step-rail > button.active > span {
+.step-rail > button.active > .step-number {
   background: var(--ink);
   color: var(--surface);
   border-color: var(--ink);
@@ -1649,7 +1649,7 @@
     font-size: 13px;
   }
 
-  .step-rail > button > span {
+  .step-rail > button > .step-number {
     width: 24px;
     height: 24px;
     font-size: 11px;
@@ -1688,7 +1688,7 @@
   }
 
   /* Langkah yang sudah dilewati tetap terbaca sebagai "selesai". */
-  .form-workspace.content-shell .step-rail > button > span svg {
+  .form-workspace.content-shell .step-rail > button > .step-number svg {
     stroke-width: 2.5;
   }
 }
@@ -2151,7 +2151,7 @@
   z-index: -1;
 }
 
-.form-workspace .step-rail > button > span {
+.form-workspace .step-rail > button > .step-number {
   position: relative;
   z-index: 1;
 }
@@ -2164,12 +2164,12 @@
   background: var(--plum);
 }
 
-.form-workspace .step-rail > button.active > span {
+.form-workspace .step-rail > button.active > .step-number {
   background: var(--plum);
   border-color: var(--plum);
 }
 
-.form-workspace .step-rail > button.is-done > span {
+.form-workspace .step-rail > button.is-done > .step-number {
   background: var(--plum-wash);
   border-color: var(--plum-soft);
   color: var(--plum);
@@ -2454,5 +2454,326 @@
   }
   body:has(.portal-shell) .form-aside {
     grid-column: 2;
+  }
+}
+
+/* ---------- Ponsel pelapor: satu kolom baca, kontrol 44px ---------- */
+@media (max-width: 767px) {
+  .content-shell {
+    min-height: 0;
+    padding: 24px 18px 34px;
+  }
+
+  .page-title {
+    margin-bottom: 20px;
+  }
+
+  .page-title h1 {
+    margin: 8px 0 10px;
+    font-size: clamp(29px, 8.6vw, 34px);
+    line-height: 1.12;
+  }
+
+  .page-title p {
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  /* Formulir: judul halaman dan kartu tidak boleh mendorong field pertama
+     keluar dari layar. Rail langkah menjadi pil yang dapat digeser. */
+  .form-workspace.content-shell {
+    padding-top: 14px;
+  }
+
+  .form-workspace .page-title {
+    margin-bottom: 14px;
+  }
+
+  .form-workspace .page-title h1 {
+    font-size: 30px;
+  }
+
+  .form-workspace .page-title p {
+    max-width: 42ch;
+  }
+
+  .form-workspace .form-layout {
+    gap: 14px;
+  }
+
+  .form-workspace .workspace-label {
+    display: none;
+  }
+
+  .form-workspace .step-rail {
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    padding: 1px 0 3px;
+    overflow: visible;
+  }
+
+  .form-workspace .step-rail > button {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 1px solid var(--border-soft);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 12.5px;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .form-workspace .step-rail .step-name {
+    display: none;
+  }
+
+  .form-workspace .step-rail > button.active {
+    border-color: var(--plum-soft);
+  }
+
+  .form-workspace .step-rail > button > .step-number {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+  }
+
+  .form-workspace .step-rail p,
+  .form-workspace .step-rail .form-help {
+    display: none;
+  }
+
+  .form-card,
+  .review-document {
+    padding: 18px 16px;
+    border-radius: var(--r-card);
+  }
+
+  .form-card-head {
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+
+  .form-card-head .form-icon {
+    display: none;
+  }
+
+  .form-card-head small {
+    display: none;
+  }
+
+  .form-card-head h2 {
+    margin: 0 0 4px;
+    font-size: 22px;
+  }
+
+  .form-card-head p {
+    font-size: 13.5px;
+  }
+
+  .form-progress {
+    margin-bottom: 14px;
+  }
+
+  .form-navigation {
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+
+  .form-navigation button {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .form-workspace .form-guide {
+    padding: 16px;
+  }
+
+  /* Tinjauan: persetujuan dan Kirim aduan tetap satu blok di akhir urutan
+     baca, dengan sasaran sentuh yang cukup besar. */
+  .review-workspace .page-title {
+    margin-bottom: 16px;
+  }
+
+  .review-layout {
+    gap: 16px;
+  }
+
+  .review-document > h2,
+  .section-line h2 {
+    font-size: 21px;
+  }
+
+  .story-text {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .review-aside .consent-card {
+    padding: 20px 18px;
+  }
+
+  .consent-card h2 {
+    font-size: 19px;
+  }
+
+  .checkbox {
+    gap: 12px;
+    margin: 18px 0;
+    font-size: 14px;
+  }
+
+  .checkbox input {
+    width: 24px;
+    height: 24px;
+    margin-top: 0;
+  }
+
+  .consent-card > .primary.full {
+    min-height: 48px;
+  }
+
+  /* Pelacakan: tab dan tindakan berikutnya tidak perlu digeser ke samping. */
+  .tracking-workspace .page-title {
+    margin-bottom: 16px;
+  }
+
+  .case-header {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .case-header h2 {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+  }
+
+  .request-panel {
+    padding: 18px 16px;
+  }
+
+  .request-panel .primary {
+    min-height: 44px;
+  }
+
+  .timeline-panel {
+    padding: 18px 16px;
+  }
+
+  .case-record .tabs {
+    gap: 4px;
+    padding: 0 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .case-record .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .case-record .tabs button {
+    flex: none;
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .case-record [role="tabpanel"] {
+    padding: 18px 16px;
+  }
+
+  /* Riwayat dan struk */
+  .recovery-card {
+    padding: 22px 18px;
+  }
+
+  .recovery-card > form > .primary.full,
+  .receipt > .primary,
+  .credential-card > .full {
+    min-height: 48px;
+  }
+
+  .recovery-card .text-link {
+    min-height: 44px;
+    padding-block: 12px;
+  }
+
+  .receipt {
+    padding-top: 28px;
+  }
+
+  .credential-card {
+    padding: 20px 18px;
+  }
+
+  .code-row {
+    gap: 8px;
+  }
+
+  .code-row code {
+    min-width: 0;
+    font-size: 15px;
+  }
+
+  .receipt .soft-note {
+    padding: 14px 16px;
+  }
+
+  /* Artikel bantuan dan panduan */
+  .narrow .page-title h1 {
+    font-size: 30px;
+  }
+
+  .faq-list summary {
+    min-height: 48px;
+    padding-block: 14px;
+  }
+
+  .guide-steps > div {
+    gap: 12px;
+  }
+
+  .support-card .actions button,
+  .guide-steps + .actions button,
+  .prep + .actions button,
+  .narrow .actions button {
+    min-height: 44px;
+  }
+
+  .neutral a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 10px;
+  }
+
+  /* Reporting dimuat setelah HomePage; samakan sasaran sentuh tautan
+     alternatif beranda tanpa menyentuh modul beranda. */
+  .alternate-links button {
+    min-height: 44px;
+  }
+}
+
+/* Tablet 768–1023: formulir dan pelacakan tetap memakai sasaran 44 px. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .form-workspace .step-rail > button,
+  .form-navigation button,
+  .case-record .tabs button,
+  .request-panel .primary,
+  .consent-card > .primary.full {
+    min-height: 44px;
+  }
+  .form-workspace .form-help,
+  .case-aside > .text-link,
+  .alternate-links button {
+    min-height: 44px;
   }
 }

@@ -9,16 +9,20 @@ import {
 } from "./workspace";
 import { staffAction, answerRequest } from "./transitions";
 describe("V4 workflow boundaries", () => {
-  it("technical administrator cannot read reports; reassignment changes staff scope", () => {
+  it("Petugas keeps operational access after reassignment, without crossing tenants", () => {
     const c = fixture();
-    expect(visibleCases("teknis", [c])).toEqual([]);
-    expect(visibleCases("supervisor", [{ ...c, tenantId: "other" }])).toEqual([]);
-    expect(visibleCases("petugas", [c])).toHaveLength(1);
-    const reassigned = assignCase(c, "supervisor", "Raka", "Pemerataan kapasitas");
-    expect(visibleCases("petugas", [reassigned])).toHaveLength(0);
-    expect(visibleCases("supervisor", [reassigned])).toHaveLength(1);
+    expect(visibleCases("user", [c])).toEqual([]);
+    expect(visibleCases("petugas", [{ ...c, tenantId: "other" }])).toEqual([]);
+    const reassigned = assignCase(c, "petugas", "Raka", "Pemerataan kapasitas");
+    expect(visibleCases("petugas", [reassigned])).toHaveLength(1);
     expect(reassigned.audit?.[0].note).toContain("Pemerataan");
-    expect(() => assignCase(c, "petugas", "Raka", "alasan")).toThrow();
+    expect(reassigned.audit?.[0].actor).toBe("Nadia · Petugas");
+    expect(reassigned.audit?.slice(1)).toEqual(c.audit ?? []);
+    expect(() => assignCase(c, "user", "Raka", "alasan")).toThrow();
+    expect(() => assignCase(c, "petugas", "Raka", " ")).toThrow();
+    expect(() =>
+      assignCase({ ...c, tenantId: "other" }, "petugas", "Raka", "alasan"),
+    ).toThrow();
   });
   it("suppresses small batches and small groups without leaking counts", () => {
     expect(aggregate([fixture()])).toBeNull();

@@ -1,15 +1,14 @@
 import type { Complaint } from "./types";
-export type DemoRole = "petugas" | "supervisor" | "teknis";
+export type DemoRole = "user" | "petugas";
 export const roleNames: Record<DemoRole, string> = {
+  user: "Pelapor",
   petugas: "Petugas",
-  supervisor: "Supervisor",
-  teknis: "Admin teknis",
 };
+export function canUseStaffWorkspace(role: DemoRole) {
+  return role === "petugas";
+}
 export function canReadCase(role: DemoRole, c: Complaint) {
-  if (c.tenantId && c.tenantId !== "demo") return false;
-  return (
-    role === "supervisor" || (role === "petugas" && (c.assignee ?? "Nadia") === "Nadia")
-  );
+  return canUseStaffWorkspace(role) && (!c.tenantId || c.tenantId === "demo");
 }
 export function visibleCases(role: DemoRole, cases: Complaint[]) {
   return cases.filter((c) => canReadCase(role, c));
@@ -20,8 +19,7 @@ export function assignCase(
   assignee: string,
   reason: string,
 ): Complaint {
-  if (role !== "supervisor" || !canReadCase(role, c))
-    throw Error("Hanya supervisor dapat mengubah penugasan.");
+  if (!canReadCase(role, c)) throw Error("Hanya Petugas dapat mengubah penugasan.");
   if (!reason.trim()) throw Error("Tuliskan alasan penugasan.");
   if (!["Nadia", "Raka", "Belum ditugaskan"].includes(assignee))
     throw Error("Pilih petugas yang tersedia.");
@@ -32,7 +30,7 @@ export function assignCase(
       {
         title: "Penugasan diperbarui",
         date: new Date().toLocaleString("id-ID"),
-        actor: "Supervisor demo",
+        actor: "Nadia · Petugas",
         note: `${assignee}: ${reason.trim()}`,
       },
       ...(c.audit ?? []),

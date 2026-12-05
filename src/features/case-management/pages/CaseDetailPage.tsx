@@ -17,7 +17,7 @@ export function CaseDetail({
   update: (c: Complaint) => void;
 }) {
   const { section } = useParams();
-  const [tab, setTab] = useState(section === "bukti" ? "Bukti" : "Ringkasan");
+  const [tab, setTab] = useState(section === "bukti" ? "Lampiran" : "Ringkasan");
   return (
     <div className={classes("staff-detail")}>
       <CaseHeader c={c} />

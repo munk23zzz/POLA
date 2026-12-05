@@ -1,4 +1,6 @@
 # PRD POLA
+
+> **Pembaruan 4 Desember 2026.** Rujukan peran, rute staf dan hasil uji di bawah mencatat versi sebelum migrasi. Untuk keputusan akses aktif dan bukti yang masih perlu dikumpulkan, gunakan [panduan Pelapor + Petugas](DUA-PERAN.md).
 ## Public Oversight & Complaint Intelligence Platform
 
 **Versi:** 2.0 · **Tanggal:** 3 Desember 2026 · **Status:** rancangan produk untuk review dan implementasi bertahap.

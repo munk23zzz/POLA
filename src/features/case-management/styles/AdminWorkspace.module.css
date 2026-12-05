@@ -1665,10 +1665,12 @@ body:has(.staff-shell) .footer {
 
 @media (prefers-reduced-motion: reduce) {
   .staff-metrics button,
-  .staff-table-wrap tbody tr {
+  .staff-table-wrap tbody tr,
+  .staff-card-action {
     transition: none;
   }
-  .staff-metrics button:hover {
+  .staff-metrics button:hover,
+  .staff-card-action:active {
     transform: none;
   }
 }
@@ -1702,4 +1704,599 @@ body:has(.staff-shell) .footer {
   letter-spacing: 0.02em;
   color: color-mix(in srgb, var(--surface) 55%, transparent);
   text-align: center;
+}
+
+/* ---------------------------------------------- antrean kartu (ponsel) */
+
+/* Tabel tetap dipakai di layar lebar; di bawah 960px setiap aduan menjadi
+   satu kartu yang memuat referensi, status, penanggung jawab dan tindakan
+   tanpa geser horizontal. */
+.staff-cards {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.staff-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "top top"
+    "story story"
+    "meta action";
+  align-items: center;
+  gap: 8px 10px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.staff-card-top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.staff-card-ref {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.staff-card-story {
+  grid-area: story;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.staff-card-meta {
+  grid-area: meta;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.staff-card-owner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  min-width: 0;
+}
+
+.staff-card-owner .staff-owner {
+  margin-right: 0;
+  flex-shrink: 0;
+}
+
+.staff-card-evidence {
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-left: 30px;
+}
+
+.staff-card-action {
+  grid-area: action;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.staff-card-action:hover {
+  border-color: var(--ink);
+  background: var(--plum-wash);
+}
+
+.staff-card-action:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 960px) {
+  .staff-table-wrap {
+    display: none;
+  }
+  .staff-cards {
+    display: block;
+    border-top: 1px solid var(--border-soft);
+  }
+  .staff-route-tabs {
+    flex-wrap: wrap;
+    gap: 0 16px;
+    overflow: visible;
+  }
+  .staff-route-tabs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .staff-tabs {
+    flex-wrap: wrap;
+    gap: 0 16px;
+    overflow: visible;
+  }
+  .staff-tabs button {
+    min-height: 44px;
+  }
+}
+
+/* --------------------------------------------------- drawer petugas <=650 */
+
+.staff-nav-scrim {
+  display: none;
+}
+
+@media (max-width: 650px) {
+  /* Bilah kerja ringkas: identitas tetap di header, satu tombol menu dan
+     satu jalan keluar selalu terlihat. */
+  .staff-sidebar {
+    position: sticky;
+    top: 58px;
+    z-index: 25;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    height: auto;
+    padding: 6px 14px;
+    overflow: visible;
+    border-bottom: 1px solid color-mix(in srgb, var(--surface) 14%, transparent);
+  }
+
+  .staff-workspace-name,
+  .staff-sidebar-note,
+  .staff-person,
+  .staff-build-note {
+    display: none;
+  }
+
+  .staff-sidebar .staff-navigation-toggle {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    background: color-mix(in srgb, var(--surface) 8%, transparent);
+    color: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--surface) 24%, transparent);
+  }
+
+  .staff-sidebar .staff-session-end {
+    width: auto;
+    margin: 0;
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 12.5px;
+  }
+
+  .staff-nav-scrim.is-open {
+    display: block;
+    position: fixed;
+    inset: 114px 0 0;
+    z-index: 35;
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    background: rgb(36 18 71 / 45%);
+  }
+
+  .staff-navigation.expanded {
+    position: fixed;
+    top: 114px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 10px 14px calc(20px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    background: var(--ink);
+    box-shadow: 0 18px 40px rgb(36 18 71 / 30%);
+  }
+
+  .staff-navigation.expanded a {
+    min-height: 48px;
+    padding: 12px;
+    font-size: 14px;
+    background: transparent;
+  }
+
+  .staff-navigation.expanded a[aria-current="page"] {
+    background: var(--plum-wash);
+  }
+
+  /* Antrean: ringkasan status menjadi saringan ringkas, bukan empat kartu
+     statistik besar. */
+  .admin-logo {
+    min-height: 44px;
+  }
+
+  .staff-main {
+    padding: 0 14px 24px;
+  }
+
+  .staff-topbar {
+    display: none;
+  }
+
+  .staff-title {
+    margin: 12px 0 10px;
+  }
+
+  .staff-title h1 {
+    font-size: 24px;
+    margin: 0 0 4px;
+  }
+
+  .staff-title span {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .staff-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .staff-metrics button {
+    min-height: 44px;
+    padding: 7px 10px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    border-radius: 12px;
+  }
+
+  .staff-metrics span {
+    order: 1;
+    flex: 1;
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+
+  .staff-metrics strong {
+    order: 2;
+    font-size: 17px;
+  }
+
+  .staff-metrics small {
+    display: none;
+  }
+
+  .staff-queue {
+    border-radius: 14px;
+  }
+
+  .staff-queue-heading {
+    padding: 10px 14px 0;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .staff-queue-heading h2,
+  .staff-queue-heading p {
+    display: none;
+  }
+
+  .staff-queue-heading > span {
+    margin-left: 0;
+    font-size: 11.5px;
+    padding: 3px 9px;
+  }
+
+  .staff-filters {
+    flex-direction: row;
+    gap: 8px;
+    padding: 10px 14px 12px;
+  }
+
+  .staff-filters > label {
+    min-height: 44px;
+  }
+
+  .staff-filters input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .staff-filters select {
+    min-height: 44px;
+    max-width: 118px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+
+  .staff-card {
+    padding: 12px 14px;
+  }
+
+  /* Pagination dan pengurutan tetap terjangkau di bawah daftar. */
+  .staff-main .tabs,
+  .staff-main .controls {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  /* Gerbang staf: satu tombol, penjelasan tidak mendorong aksi ke bawah. */
+  .staff-entry {
+    margin: 12px 14px 24px;
+    padding: 22px 18px 20px;
+    gap: 10px;
+  }
+
+  .staff-entry h1 {
+    font-size: 24px;
+  }
+
+  .staff-entry-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Detail: semua tab terlihat tanpa geser; tab bagian dapat disentuh. */
+  .staff-back {
+    min-height: 44px;
+  }
+
+  .staff-case-heading {
+    margin: 6px 0 12px;
+  }
+
+  .staff-case-heading h1 {
+    font-size: 22px;
+  }
+
+  .staff-case-excerpt {
+    font-size: 14px;
+  }
+
+  .staff-status-line {
+    margin-top: 2px;
+  }
+
+  .staff-tabs {
+    flex-wrap: wrap;
+    gap: 0 14px;
+    padding: 0 14px;
+    overflow: visible;
+  }
+
+  .staff-tabs button {
+    min-height: 44px;
+    padding: 12px 0 10px;
+  }
+
+  .staff-action-panel {
+    scroll-margin-top: 130px;
+  }
+
+  .staff-route-tabs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* Ponsel landscape (tinggi <=500px): antrean tetap harus memperlihatkan
+   satu aduan yang bisa ditindak tanpa menggulir dulu. Ringkasan status
+   disembunyikan, judul dipadatkan, dan navigasi memakai drawer yang sama. */
+@media (max-width: 960px) and (max-height: 500px) {
+  .admin-header {
+    height: 58px;
+    padding: 0 16px;
+    gap: 10px;
+  }
+
+  .admin-logo {
+    min-height: 44px;
+  }
+
+  .admin-header-caption {
+    display: none;
+  }
+
+  .staff-shell {
+    display: block;
+  }
+
+  .staff-sidebar {
+    position: sticky;
+    top: 58px;
+    z-index: 25;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    height: auto;
+    padding: 6px 14px;
+    overflow: visible;
+    border-bottom: 1px solid color-mix(in srgb, var(--surface) 14%, transparent);
+  }
+
+  .staff-workspace-name,
+  .staff-sidebar-note,
+  .staff-person,
+  .staff-build-note {
+    display: none;
+  }
+
+  .staff-sidebar .staff-navigation-toggle {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    background: color-mix(in srgb, var(--surface) 8%, transparent);
+    color: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--surface) 24%, transparent);
+  }
+
+  .staff-sidebar .staff-session-end {
+    width: auto;
+    margin: 0;
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 12.5px;
+  }
+
+  .staff-nav-scrim.is-open {
+    display: block;
+    position: fixed;
+    inset: 114px 0 0;
+    z-index: 35;
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    background: rgb(36 18 71 / 45%);
+  }
+
+  .staff-navigation {
+    display: none;
+  }
+
+  .staff-navigation.expanded {
+    position: fixed;
+    top: 114px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 2px;
+    padding: 10px 14px calc(16px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    background: var(--ink);
+  }
+
+  .staff-navigation.expanded a {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+  }
+
+  .staff-main {
+    padding: 0 14px 18px;
+  }
+
+  .staff-topbar {
+    display: none;
+  }
+
+  .staff-title {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 8px 0;
+  }
+
+  .staff-title h1 {
+    font-size: 20px;
+    margin: 0;
+  }
+
+  .staff-title span {
+    display: none;
+  }
+
+  .staff-metrics,
+  .staff-queue-heading {
+    display: none;
+  }
+
+  .staff-queue {
+    border-radius: 12px;
+  }
+
+  .staff-filters {
+    flex-direction: row;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .staff-filters > label,
+  .staff-filters select {
+    min-height: 44px;
+  }
+
+  .staff-filters input {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .staff-filters select {
+    max-width: 150px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+
+  .staff-card {
+    grid-template-areas:
+      "top top"
+      "story story"
+      "meta action";
+    padding: 9px 12px;
+    gap: 5px 10px;
+  }
+
+  .staff-card-story {
+    -webkit-line-clamp: 1;
+  }
+
+  .staff-card-action {
+    min-height: 44px;
+  }
+
+  .staff-route-tabs a,
+  .staff-tabs button {
+    min-height: 44px;
+  }
 }

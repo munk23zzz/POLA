@@ -630,6 +630,110 @@ body:has(.chat-layout) :global(#main) {
     font-size: 10px;
     padding-bottom: 10px;
   }
+
+  /* Satu bilah atas yang dapat dijangkau, bukan dua baris kontrol kecil. */
+  .chat-shell .chat-rail {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: blur(14px) saturate(1.04);
+    padding: calc(6px + env(safe-area-inset-top)) 14px 6px;
+    gap: 2px 8px;
+  }
+  @supports not (backdrop-filter: blur(2px)) {
+    .chat-shell .chat-rail {
+      background: var(--surface);
+    }
+  }
+  .chat-brand {
+    min-height: 44px;
+  }
+  .chat-nav a,
+  .chat-nav button {
+    min-height: 44px;
+    padding: 10px 10px;
+    font-size: 13px;
+  }
+  .chat-exit {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+  .chat-panel .chat-heading {
+    padding: 10px 16px;
+    min-height: 64px;
+    gap: 10px;
+  }
+  .chat-header-controls {
+    gap: 8px;
+  }
+  .chat-header-controls > button {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 12px;
+  }
+  .chat-input-area .suggestions button {
+    min-height: 44px;
+    height: 44px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+  .chat-attachments summary {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+  .composer-bar button[type="submit"] {
+    min-height: 44px;
+    padding: 0 18px;
+  }
+  .chat-input-area form {
+    padding: 8px 12px 8px;
+  }
+  .chat-panel .chat-input-area textarea {
+    height: 48px;
+    min-height: 48px;
+    max-height: 96px;
+  }
+  .chat-panel .chat-input-area {
+    padding: 8px 14px max(10px, env(safe-area-inset-bottom));
+  }
+
+  /* Keyboard virtual aktif: lipat saran dan aksi sekunder. Pesan terakhir,
+     lampiran, kolom tulis, dan Kirim pesan tetap terlihat bersama. */
+  .chat-shell.is-compact .chat-notice,
+  .chat-shell.is-compact .mobile-chat-actions,
+  .chat-shell.is-compact .composer-note {
+    display: none;
+  }
+  .chat-shell.is-keyboard .suggestions,
+  .chat-shell.is-keyboard .chat-nav {
+    display: none;
+  }
+  .chat-shell.is-compact .chat-rail {
+    padding-bottom: 6px;
+  }
+  .chat-shell.is-compact .chat-heading {
+    min-height: 56px;
+    padding-block: 6px;
+  }
+  .chat-shell.is-compact .messages {
+    padding-top: 10px;
+    padding-bottom: 8px;
+  }
+  .chat-shell.is-compact .chat-input-area {
+    padding-top: 6px;
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+  .chat-shell.is-compact .chat-input-area textarea {
+    height: 44px;
+    min-height: 44px;
+    max-height: 80px;
+  }
+  .chat-shell.is-compact .chat-panel .chat-input-area form {
+    box-shadow: var(--shadow-1);
+  }
 }
 
 .chat-review-hint {
@@ -1211,6 +1315,35 @@ body:has(.chat-shell) {
   margin: 0 auto;
 }
 
+@media (max-width: 767px) {
+  .chat-gate-top {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    padding: calc(6px + env(safe-area-inset-top)) 0 8px;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(14px) saturate(1.04);
+  }
+  @supports not (backdrop-filter: blur(2px)) {
+    .chat-gate-top {
+      background: var(--paper);
+    }
+  }
+  .chat-gate-top-link {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .chat-gate-exit {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+  .chat-gate .chat-gate-actions .primary,
+  .chat-gate .chat-gate-actions > button:not(.primary) {
+    min-height: 48px;
+  }
+}
+
 .chat-gate-top .chat-brand {
   order: 0;
   padding: 0;
@@ -1281,5 +1414,48 @@ body:has(.chat-shell) {
   .chat-gate-page .chat-gate {
     align-items: flex-start;
     padding: 20px 0 0;
+  }
+}
+
+/* Sasaran sentuh gerbang: aturan dasar di atas ditulis setelah breakpoint,
+   jadi ukuran 44 px dikembalikan di sini. */
+@media (max-width: 767px) {
+  .chat-gate-top .chat-brand {
+    min-height: 44px;
+  }
+  .chat-gate-exit,
+  .chat-gate-top-link {
+    min-height: 44px;
+  }
+  .chat-gate-exit {
+    padding: 8px 12px;
+  }
+  .chat-shell .chat-exit,
+  .chat-shell .chat-nav a,
+  .chat-shell .chat-nav button {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+}
+
+/* Tablet: kontrol utama tetap 44 px walau rail masih memakai label. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .chat-shell .chat-exit,
+  .chat-shell .chat-brand,
+  .chat-header-controls > button,
+  .chat-input-area .suggestions button,
+  .chat-attachments summary,
+  .composer-bar button[type="submit"],
+  .chat-gate-top .chat-brand,
+  .chat-gate-exit,
+  .chat-gate-top-link {
+    min-height: 44px;
+  }
+  .chat-shell .chat-brand {
+    display: flex;
+    align-items: center;
+  }
+  .chat-input-area .suggestions button {
+    height: 44px;
   }
 }

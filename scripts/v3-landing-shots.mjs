@@ -4,7 +4,7 @@ import { chromium } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 
 const base = process.env.POLA_URL ?? "http://127.0.0.1:5196";
-const out = process.env.OUT ?? "docs/refs/v3/landing";
+const out = "docs/qa-dua-peran/screens/v3-landing";
 const prefix = process.env.PREFIX ?? "after";
 const sizes = [
   [1440, 900],

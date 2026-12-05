@@ -1,5 +1,7 @@
 # Progres — Desain Awal POLA (frontend)
 
+> **Pembaruan 4 Desember 2026.** Rujukan peran, rute staf dan hasil uji di bawah mencatat versi sebelum migrasi. Untuk keputusan akses aktif dan bukti yang masih perlu dikumpulkan, gunakan [panduan Pelapor + Petugas](../DUA-PERAN.md).
+
 Terakhir diperbarui: 4 Desember 2026 · worktree `pola-desain-awal` · branch `desain-awal-rapi`
 
 ## Ringkasan status

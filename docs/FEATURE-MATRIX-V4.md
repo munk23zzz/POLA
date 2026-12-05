@@ -1,5 +1,7 @@
 # Matriks fitur V4
 
+> **Pembaruan 4 Desember 2026.** Rujukan peran, rute staf dan hasil uji di bawah mencatat versi sebelum migrasi. Untuk keputusan akses aktif dan bukti yang masih perlu dikumpulkan, gunakan [panduan Pelapor + Petugas](DUA-PERAN.md).
+
 Status “kode” berarti diimplementasikan, bukan klaim telah lulus browser QA.
 
 | Fitur / sumber | Route | Peran | State / bukti uji | Status |

@@ -1,9 +1,8 @@
 import { chromium } from "playwright";
 const b = await chromium.launch({ args: ["--no-sandbox"] });
 const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
-await p.goto("http://127.0.0.1:5190/admin");
-await p.getByLabel("Pilih peran demo").selectOption("supervisor");
-await p.getByRole("button", { name: /Masuk sebagai/ }).click();
+await p.goto("http://127.0.0.1:5190/petugas");
+await p.getByRole("button", { name: "Masuk ke ruang petugas" }).click();
 await p.waitForTimeout(800);
 await p.getByRole("link", { name: "Penugasan", exact: true }).click();
 await p.waitForTimeout(1200);

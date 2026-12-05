@@ -1,3 +1,4 @@
+import { canUseStaffWorkspace } from "@/entities/complaint/model/workspace";
 import { Badge } from "@/entities/complaint/ui/ComplaintStatusBadge";
 import { type Complaint } from "@/entities/complaint/model/types";
 import { useSessionState } from "@/app/providers/SessionProvider";
@@ -21,7 +22,7 @@ export function CaseHeader({ c }: { c: Complaint }) {
   const { role } = useSessionState();
   return (
     <>
-      <NavLink className={classes("staff-back")} to="/admin">
+      <NavLink className={classes("staff-back")} to="/petugas">
         <ArrowLeft size={16} />
         Kembali ke antrean
       </NavLink>
@@ -45,30 +46,33 @@ export function CaseHeader({ c }: { c: Complaint }) {
           <Badge status={c.status} />
         </span>
       </header>
-      <nav className={ui.caseTabs} aria-label="Alur pemeriksaan">
+      <nav
+        className={`${ui.caseTabs} ${classes("staff-route-tabs")}`}
+        aria-label="Alur pemeriksaan"
+      >
         <NavLink
-          to={"/admin/aduan/" + c.reference}
+          to={"/petugas/aduan/" + c.reference}
           end
         >
           Review aduan
         </NavLink>
         <NavLink
-          to={"/admin/aduan/" + c.reference + "/bukti"}
+          to={"/petugas/aduan/" + c.reference + "/bukti"}
         >
           Verifikasi bukti
         </NavLink>
         <NavLink
-          to={"/admin/aduan/" + c.reference + "/analisis"}
+          to={"/petugas/aduan/" + c.reference + "/analisis"}
         >
           Analisis kasus
         </NavLink>
-        {c.reference === "POLA-2026" && role === "supervisor" && (
-          <NavLink to={"/admin/aduan/" + c.reference + "/temuan"}>
+        {c.reference === "POLA-2026" && canUseStaffWorkspace(role) && (
+          <NavLink to={"/petugas/aduan/" + c.reference + "/temuan"}>
             Temuan SYN-001
           </NavLink>
         )}
         <NavLink
-          to={"/admin/aduan/" + c.reference + "/tindak-lanjut"}
+          to={"/petugas/aduan/" + c.reference + "/tindak-lanjut"}
         >
           Tindak lanjut
         </NavLink>

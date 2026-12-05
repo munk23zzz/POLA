@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { SCREENS } from "./qa-env";
 async function route(page: any, path: string) {
   await page.evaluate((url: string) => {
     history.pushState({}, "", url);
@@ -14,8 +15,8 @@ async function reporter(page: any) {
 }
 const ref = "POLA-2026-B";
 async function enter(page: any) {
-  await page.goto("/admin");
-  await page.getByRole("button", { name: "Masuk sebagai petugas" }).click();
+  await page.goto("/petugas");
+  await page.getByRole("button", { name: "Masuk ke ruang petugas" }).click();
 }
 test("petugas ke pelapor: review, permintaan spesifik, jawaban, tindak lanjut dan tutup", async ({
   page,
@@ -52,7 +53,7 @@ test("petugas ke pelapor: review, permintaan spesifik, jawaban, tindak lanjut da
   await expect(
     page.getByRole("heading", { name: "Pelengkapan diterima", exact: true }),
   ).toBeVisible();
-  await route(page, "/admin/aduan/" + ref);
+  await route(page, "/petugas/aduan/" + ref);
   await page.getByRole("button", { name: "Pelengkapan", exact: false }).first().click();
   await expect(
     page.getByText("Belum ingat waktu tepatnya, sekitar minggu lalu.", { exact: true }),
@@ -99,7 +100,7 @@ test("antrean: cari, filter kosong, validasi, logout dan aksesibilitas", async (
   expect(result.violations).toEqual([]);
   await page.getByRole("button", { name: "Akhiri sesi" }).click();
   await expect(
-    page.getByRole("button", { name: "Masuk sebagai petugas" }),
+    page.getByRole("button", { name: "Masuk ke ruang petugas" }),
   ).toBeVisible();
 });
 test("layout dashboard dan detail responsif", async ({ page }) => {
@@ -119,7 +120,7 @@ test("layout dashboard dan detail responsif", async ({ page }) => {
     ).toBe(true);
     if (width === 1440)
       await page.screenshot({
-        path: "docs/qa-desain-awal/screens/admin-dashboard.png",
+        path: `${SCREENS}/petugas-dashboard.png`,
         fullPage: true,
       });
     await page.getByRole("link", { name: "Tinjau " + ref, exact: true }).click();
@@ -134,7 +135,7 @@ test("layout dashboard dan detail responsif", async ({ page }) => {
     ).toBeInViewport();
     if (width === 1440)
       await page.screenshot({
-        path: "docs/qa-desain-awal/screens/admin-detail.png",
+        path: `${SCREENS}/petugas-detail.png`,
         fullPage: true,
       });
   }
@@ -144,9 +145,9 @@ test("URL dan shell admin terpisah dari portal user", async ({ page }) => {
   await page.goto("/user");
   await expect(page).toHaveTitle("POLA — Portal Pelapor");
   await expect(page.locator(".admin-header")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Petugas demo" })).toHaveCount(0);
-  await page.goto("/admin");
-  await expect(page).toHaveTitle("Antrean aduan · POLA Admin");
+  await expect(page.getByRole("link", { name: "Petugas" })).toHaveCount(0);
+  await page.goto("/petugas");
+  await expect(page).toHaveTitle("Antrean aduan · POLA Petugas");
   await expect(page.locator(".admin-header")).toBeVisible();
   await expect(page.locator(".header")).toHaveCount(0);
   await expect(
@@ -154,5 +155,5 @@ test("URL dan shell admin terpisah dari portal user", async ({ page }) => {
   ).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Cara melapor" })).toHaveCount(0);
   await page.goto("/petugas");
-  await expect(page).toHaveURL(/\/admin$/);
+  await expect(page).toHaveURL(/\/petugas$/);
 });

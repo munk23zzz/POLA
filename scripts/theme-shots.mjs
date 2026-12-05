@@ -5,7 +5,7 @@ import { chromium } from "@playwright/test";
 import fs from "node:fs";
 
 const BASE = process.env.POLA_URL ?? "http://127.0.0.1:5193";
-const OUT = "docs/refs/theme-pass";
+const OUT = "docs/qa-dua-peran/screens/theme-shots";
 fs.mkdirSync(OUT, { recursive: true });
 
 const browser = await chromium.launch({ args: ["--no-sandbox"] });
@@ -111,16 +111,16 @@ for (const [w, h, tag] of [
 {
   const c = await ctx(1440, 900);
   const page = await c.newPage();
-  await page.goto(BASE + "/admin");
+  await page.goto(BASE + "/petugas");
   await page.waitForTimeout(500);
   await shot(page, "admin-masuk-1440");
-  await page.getByRole("button", { name: /Masuk sebagai/ }).click();
+  await page.getByRole("button", { name: "Masuk ke ruang petugas" }).click();
   await page.waitForTimeout(700);
   await shot(page, "admin-dashboard-1440");
   await page.getByRole("link", { name: /Antrean aduan/ }).click();
   await page.waitForTimeout(500);
   await shot(page, "admin-antrean-1440");
-  await page.getByRole("link", { name: "Tinjau POLA-DEMO-2026-B", exact: true }).click();
+  await page.getByRole("link", { name: "Tinjau POLA-2026-B", exact: true }).click();
   await page.waitForTimeout(700);
   await shot(page, "admin-detail-1440");
   await overflow(page, "admin detail 1440");
@@ -130,10 +130,10 @@ for (const [w, h, tag] of [
 {
   const c = await ctx(1024, 768);
   const page = await c.newPage();
-  await page.goto(BASE + "/admin");
-  await page.getByRole("button", { name: /Masuk sebagai/ }).click();
+  await page.goto(BASE + "/petugas");
+  await page.getByRole("button", { name: "Masuk ke ruang petugas" }).click();
   await page.waitForTimeout(600);
-  await page.getByRole("link", { name: "Tinjau POLA-DEMO-2026-B", exact: true }).click();
+  await page.getByRole("link", { name: "Tinjau POLA-2026-B", exact: true }).click();
   await page.waitForTimeout(600);
   await shot(page, "admin-detail-1024");
   await overflow(page, "admin detail 1024");
@@ -143,14 +143,14 @@ for (const [w, h, tag] of [
 {
   const c = await ctx(390, 844);
   const page = await c.newPage();
-  await page.goto(BASE + "/admin");
+  await page.goto(BASE + "/petugas");
   await page.waitForTimeout(400);
   await shot(page, "admin-masuk-390");
-  await page.getByRole("button", { name: /Masuk sebagai/ }).click();
+  await page.getByRole("button", { name: "Masuk ke ruang petugas" }).click();
   await page.waitForTimeout(600);
   await shot(page, "admin-dashboard-390");
   await overflow(page, "admin dashboard 390");
-  await page.getByRole("link", { name: "Tinjau POLA-DEMO-2026-B", exact: true }).click();
+  await page.getByRole("link", { name: "Tinjau POLA-2026-B", exact: true }).click();
   await page.waitForTimeout(600);
   await shot(page, "admin-detail-390");
   await overflow(page, "admin detail 390");

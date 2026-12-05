@@ -60,22 +60,22 @@ function useController() {
       [/^\/user\/cara-melapor/, "Cara melapor · POLA"],
       [/^\/user\/sesi-berakhir/, "Sesi berakhir · POLA"],
       [/^\/user\/informasi-umum/, "Informasi umum · POLA"],
-      [/^\/admin\/audit/, "Audit · POLA Admin"],
-      [/^\/admin\/sop/, "SOP · POLA Admin"],
-      [/^\/admin\/penugasan/, "Penugasan · POLA Admin"],
-      [/^\/admin\/intelijen/, "Intelijen agregat · POLA Admin"],
-      [/^\/admin\/temuan/, "Review temuan · POLA Admin"],
-      [/^\/admin\/pengguna/, "Pengguna · POLA Admin"],
-      [/^\/admin\/pengaturan/, "Pengaturan · POLA Admin"],
-      [/^\/admin\/aduan\/[^/]+\/analisis/, "Analisis aduan · POLA Admin"],
-      [/^\/admin\/aduan\/[^/]+\/bukti/, "Bukti aduan · POLA Admin"],
-      [/^\/admin\/aduan\/[^/]+/, "Detail aduan · POLA Admin"],
-      [/^\/admin/, "Antrean aduan · POLA Admin"],
+      [/^\/petugas\/audit/, "Audit · POLA Petugas"],
+      [/^\/petugas\/sop/, "SOP · POLA Petugas"],
+      [/^\/petugas\/penugasan/, "Penugasan · POLA Petugas"],
+      [/^\/petugas\/intelijen/, "Intelijen agregat · POLA Petugas"],
+      [/^\/petugas\/temuan/, "Review temuan · POLA Petugas"],
+      [/^\/petugas\/pengguna/, "Halaman tidak tersedia · POLA Petugas"],
+      [/^\/petugas\/pengaturan/, "Halaman tidak tersedia · POLA Petugas"],
+      [/^\/petugas\/aduan\/[^/]+\/analisis/, "Analisis aduan · POLA Petugas"],
+      [/^\/petugas\/aduan\/[^/]+\/bukti/, "Bukti aduan · POLA Petugas"],
+      [/^\/petugas\/aduan\/[^/]+/, "Detail aduan · POLA Petugas"],
+      [/^\/petugas/, "Antrean aduan · POLA Petugas"],
     ];
     document.title =
       titles.find(([re]) => re.test(loc.pathname))?.[1] ??
-      (loc.pathname.startsWith("/admin")
-        ? "POLA Admin — Workspace Petugas"
+      (/^\/(petugas|admin)(\/|$)/.test(loc.pathname)
+        ? "POLA Petugas — Workspace Petugas"
         : "POLA — Portal Pelapor");
   }, [loc.pathname]);
   function exit() {
@@ -111,7 +111,7 @@ function useController() {
     nav("/user/lapor/diterima");
   }
   const current = reports.find((c) => c.reference === access);
-  const isStaff = loc.pathname.startsWith("/admin");
+  const isStaff = /^\/(petugas|admin)(\/|$)/.test(loc.pathname);
   const neutral = loc.pathname === "/user/informasi-umum";
   return {
     draft,

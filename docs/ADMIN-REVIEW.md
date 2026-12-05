@@ -1,5 +1,7 @@
 # Review Admin POLA V4 — penilaian dan perbaikan
 
+> **Pembaruan 4 Desember 2026.** Rujukan peran, rute staf dan hasil uji di bawah mencatat versi sebelum migrasi. Untuk keputusan akses aktif dan bukti yang masih perlu dikumpulkan, gunakan [panduan Pelapor + Petugas](DUA-PERAN.md).
+
 Tanggal: 4 Desember 2026 · Lingkup: 10 rute admin pada 3 peran demo (petugas, supervisor, admin teknis).
 
 ## Metode

@@ -1,3 +1,4 @@
+import { canUseStaffWorkspace } from "@/entities/complaint/model/workspace";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -35,9 +36,9 @@ export function Forbidden() {
     <div className={s.page}>
       <div className={s.empty}>
         <LockKeyhole size={36} />
-        <h1>Akses dibatasi untuk peran ini</h1>
-        <p>Peran Anda tidak memiliki akses ke halaman ini.</p>
-        <Link className={s.action} to="/admin">
+        <h1>Halaman tidak tersedia</h1>
+        <p>Halaman ini tidak tersedia dalam ruang Petugas.</p>
+        <Link className={s.action} to="/petugas">
           Kembali ke ruang kerja
         </Link>
       </div>
@@ -46,13 +47,13 @@ export function Forbidden() {
 }
 export function AssignmentPage() {
   const { reports: allReports, setReports } = useDemoStore();
-  const reports = visibleCases("supervisor", allReports);
+  const reports = visibleCases("petugas", allReports);
   const { role } = useSessionState();
   const [selected, setSelected] = useState(reports[0]?.reference ?? "");
   const [owner, setOwner] = useState("Nadia");
   const [reason, setReason] = useState("");
   const [message, setMessage] = useState("");
-  if (role !== "supervisor") return <Forbidden />;
+  if (!canUseStaffWorkspace(role)) return <Forbidden />;
   return (
     <div className={s.page}>
       <PageHeading
@@ -111,7 +112,8 @@ export function AssignmentPage() {
               />
             </label>
             <p className={s.note}>
-              Petugas Nadia hanya melihat kasus yang ditugaskan kepadanya.
+              Penanggung jawab adalah individu. Semua Petugas dapat menangani aduan dalam
+              unit demo.
             </p>
             <button className={s.primary}>Simpan penugasan</button>
             {message && (
@@ -159,8 +161,8 @@ export function AuditPage() {
     ...visibleCases(role, reports).flatMap((c) =>
       (c.audit ?? []).map((a) => ({ ...a, reference: c.reference })),
     ),
-    ...(role === "supervisor"
-      ? audit.map((a) => ({ ...a, reference: "Workspace", actor: "Supervisor" }))
+    ...(canUseStaffWorkspace(role)
+      ? audit.map((a) => ({ ...a, reference: "Workspace", actor: a.actor }))
       : []),
   ].filter((a) =>
     `${a.title} ${a.note} ${a.reference}`.toLowerCase().includes(query.toLowerCase()),
@@ -221,7 +223,7 @@ export function AuditPage() {
 export function EscalationPage() {
   const { reports } = useDemoStore();
   const { role } = useSessionState();
-  if (role !== "supervisor") return <Forbidden />;
+  if (!canUseStaffWorkspace(role)) return <Forbidden />;
   const rows = visibleCases(role, reports).filter(
     (c) => c.status === "Perlu dilengkapi" || c.assignee === "Belum ditugaskan",
   );
@@ -229,7 +231,7 @@ export function EscalationPage() {
     <div className={s.page}>
       <PageHeading
         title="Perlu perhatian"
-        description="Daftar kebutuhan operasional untuk ditinjau supervisor. Bukan klasifikasi risiko otomatis atau layanan darurat."
+        description="Daftar kebutuhan operasional untuk ditinjau petugas. Bukan klasifikasi risiko otomatis atau layanan darurat."
       />
       <div className={s.panel}>
         {rows.length ? (
@@ -243,7 +245,7 @@ export function EscalationPage() {
                     : "Menunggu kelengkapan; tinjau kebutuhan pendampingan"}
                 </small>
               </div>
-              <Link className={s.action} to={"/admin/aduan/" + c.reference}>
+              <Link className={s.action} to={"/petugas/aduan/" + c.reference}>
                 Tinjau aduan <ArrowUpRight size={16} />
               </Link>
             </div>
@@ -302,130 +304,11 @@ export function SopPage() {
               <span className={s.badge}>Draft v1</span>
             </summary>
             <small>
-              Sumber: rancangan berdasarkan alur proposal V4. Memerlukan
-              validasi pengelola.
+              Sumber: rancangan berdasarkan alur proposal V4. Memerlukan validasi
+              pengelola.
             </small>
           </details>
         ))}
-    </div>
-  );
-}
-export function AccountsPage() {
-  const { role } = useSessionState();
-  const { accounts, setAccounts, log } = useWorkspace();
-  if (role !== "teknis") return <Forbidden />;
-  return (
-    <div className={s.page}>
-      <PageHeading
-        title="Pengguna"
-        description="Akun layanan. Menonaktifkan akun tidak mengakhiri sesi yang sedang aktif."
-      />
-      <section className={s.panel}>
-        {accounts.map((a) => (
-          <div className={s.row} key={a.name}>
-            <div className={s.avatar}>{a.name[0]}</div>
-            <div style={{ flex: 1 }}>
-              <strong>{a.name}</strong>
-              <small>
-                {a.active ? a.role : `${a.role} · ditangguhkan`}
-              </small>
-            </div>
-            <button
-              onClick={() => {
-                setAccounts((xs) =>
-                  xs.map((x) => (x.name === a.name ? { ...x, active: !x.active } : x)),
-                );
-                log("Status akun diubah", a.name);
-              }}
-            >
-              {a.active ? "Nonaktifkan" : "Aktifkan"}
-            </button>
-          </div>
-        ))}
-      </section>
-      <p className={s.note}>
-        Admin teknis tidak mendapat akses cerita, bukti, maupun identitas pelapor.
-      </p>
-    </div>
-  );
-}
-export function SettingsPage() {
-  const { role } = useSessionState();
-  const w = useWorkspace();
-  const [hours, setHours] = useState(w.hours);
-  const [p2, setP2] = useState(w.p2);
-  const [saved, setSaved] = useState(false);
-  if (role !== "teknis") return <Forbidden />;
-  return (
-    <div className={s.page}>
-      <PageHeading
-        title="Pengaturan"
-        description="Konfigurasi ruang kerja dan kebijakan layanan."
-      />
-      <form
-        className={s.panel}
-        onSubmit={(e) => {
-          e.preventDefault();
-          w.setHours(hours);
-          w.setP2(p2);
-          w.log("Konfigurasi disimpan", "Jam layanan dan flag P2 diperbarui");
-          setSaved(true);
-        }}
-      >
-        <h2>Unit pendampingan</h2>
-        <label>
-          Jam operasional
-          <input
-            required
-            value={hours}
-            onChange={(e) => {
-              setHours(e.target.value);
-              setSaved(false);
-            }}
-          />
-        </label>
-        <label style={{ display: "flex", alignItems: "center" }}>
-          <input
-            type="checkbox"
-            checked={p2}
-            onChange={(e) => {
-              setP2(e.target.checked);
-              setSaved(false);
-            }}
-          />
-          Aktifkan modul intelijen dan temuan (P2)
-        </label>
-        <p className={s.note}>
-          Perubahan mengikuti kebijakan pengelola layanan.
-        </p>
-        <button className={s.primary}>Simpan konfigurasi</button>
-        {saved && (
-          <p role="status" className={s.success}>
-            Konfigurasi tersimpan.
-          </p>
-        )}
-      </form>
-      <section className={s.panel}>
-        <h2>Kebijakan layanan</h2>
-        <div className={s.envList}>
-          <div>
-            <span>Mode data</span>
-            <span>Aduan sensitif</span>
-          </div>
-          <div>
-            <span>Pemrosesan</span>
-            <span>Berbasis peran</span>
-          </div>
-          <div>
-            <span>Retensi</span>
-            <span>Mengikuti kebijakan pengelola</span>
-          </div>
-          <div>
-            <span>Versi</span>
-            <span>POLA Frontend V4</span>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
